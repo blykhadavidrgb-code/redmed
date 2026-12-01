@@ -1,0 +1,308 @@
+// =====================================================
+// Головна / «ТОВ "РЕДМЕД" — офіційний дистриб'ютор» (Figma 1226:67451 · mobile 1271:76421)
+// Композиція праворуч — сцена 603×498 (px Figma), масштабується від ширини контейнера:
+// --u = 1px макета (container query units), розміри задаються через u(N).
+// Анімації: .is-anim (JS) → .is-inview — картки «влітають», далі плавно «плавають».
+// =====================================================
+
+@function u($n) {
+  @return calc(var(--u) * #{$n});
+}
+
+.home-about {
+  overflow-x: clip;
+
+  &__inner {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-120);
+  }
+
+  // ---------- Текст ----------
+  &__content {
+    position: relative;
+    isolation: isolate;
+    flex: 0 1 547px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--sp-64);
+  }
+
+  // Сітка з червоним світінням (Mask group 1226:67456): лінії 0.74px з кроком 67.7px
+  &__grid {
+    position: absolute;
+    left: -64px;
+    top: -175px;
+    z-index: -1;
+    width: 762px;
+    height: 750px;
+    pointer-events: none;
+    background:
+      linear-gradient(90deg, var(--color-gray-light) 0.75px, transparent 0.75px) 35.97px 0 / 67.7px 100%,
+      linear-gradient(180deg, var(--color-gray-light) 0.75px, transparent 0.75px) 0 35.97px / 100% 67.7px;
+    -webkit-mask-image:
+      radial-gradient(circle at 240px 300px, var(--color-black-48) 0, transparent 420px),
+      radial-gradient(circle at 529px 525px, var(--color-black-32) 0, transparent 260px);
+    mask-image:
+      radial-gradient(circle at 240px 300px, var(--color-black-48) 0, transparent 420px),
+      radial-gradient(circle at 529px 525px, var(--color-black-32) 0, transparent 260px);
+  }
+
+  &__text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-18);
+  }
+
+  &__title {
+    font-size: var(--fs-48);
+    font-weight: var(--fw-regular);
+    line-height: var(--lh-120);
+    color: var(--color-black);
+  }
+  &__accent {
+    display: block;
+    color: var(--color-red);
+  }
+
+  &__desc {
+    max-width: 560px;
+    font-size: var(--fs-18);
+    line-height: var(--lh-150);
+    color: var(--color-gray-dark);
+    b { font-weight: var(--fw-medium); color: var(--color-dark); }
+  }
+
+  &__btn { color: var(--color-black); }
+  @media (max-width: 1279px) { &__br { display: none; } }
+
+  // ---------- Композиція ----------
+  &__visual {
+    container-type: inline-size;
+    flex: 0 1 603px;
+    min-width: 0;
+  }
+
+  &__stage {
+    --u: calc(100cqw / 603);
+    position: relative;
+    width: 100%;
+    aspect-ratio: 603 / 498;
+  }
+
+  &__rings {
+    position: absolute;
+    left: u(57.76);
+    top: u(34.55);
+    width: u(481.6);
+    height: u(426.72);
+    max-width: none;
+    opacity: 1;
+    transform-origin: 48.65% 50%;
+  }
+
+  &__brand {
+    position: absolute;
+    max-width: none;
+    object-fit: contain;
+    pointer-events: none;
+    &--kaltek { left: u(413); top: u(407); width: u(80); height: u(33); opacity: 0.6; }
+    &--ebers { left: u(-8); top: u(168); width: u(87); height: u(30); opacity: 0.3; }
+    &--sensacore { left: u(408); top: u(67); width: u(114); height: u(30); opacity: 0.3; }
+    &--gilardoni { left: u(35); top: u(342); width: u(60); height: u(35); opacity: 0.3; }
+    &--alcor { left: u(475); top: u(321); width: u(59); height: u(25); opacity: 0.4; }
+  }
+
+  // Центральна плитка з лого RM
+  &__hub {
+    position: absolute;
+    left: u(197.03);
+    top: u(159);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: u(189.35);
+    height: u(180);
+    border: 1px solid transparent;
+    border-radius: u(48);
+    background:
+      linear-gradient(var(--color-white), var(--color-white)) padding-box,
+      linear-gradient(315deg, var(--color-red-light) 0%, var(--color-gray-lighter-3) 45%, var(--color-white) 100%) border-box;
+    box-shadow: 0 0 u(120) var(--color-red-16);
+  }
+  &__hub-core {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: u(122.35);
+    height: u(117.4);
+    border: 1px solid transparent;
+    border-radius: u(24);
+    background:
+      linear-gradient(var(--color-white), var(--color-white)) padding-box,
+      linear-gradient(160deg, var(--color-red-light) 0%, var(--color-red-lighter) 50%, var(--color-red-light) 100%) border-box;
+    box-shadow: 0 0 u(20) var(--color-red-8);
+    img { width: u(72.35); height: u(26); max-width: none; }
+  }
+
+  // Картки-статистика
+  &__stat {
+    --pad: #{u(19.8)};
+    --radius: #{u(14.4)};
+    --value: #{u(37.8)};
+    --label: #{u(16.2)};
+    --text: #{u(14)};
+    --box: #{u(36)};
+    --icon: #{u(18)};
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    gap: u(3.6);
+    padding: var(--pad);
+    --angle: 135deg;
+    border: 1px solid transparent;
+    border-radius: var(--radius);
+    background:
+      linear-gradient(var(--color-white), var(--color-white)) padding-box,
+      linear-gradient(var(--angle), var(--color-red-light) 0%, var(--color-gray-lighter-3) 55%, var(--color-gray-lighter-6) 100%) border-box;
+    filter: drop-shadow(0 u(10.8) u(13.5) var(--color-midnight-8));
+
+    &--years { left: u(21.2); top: 0; width: u(257.6); height: u(108); }
+    &--categories {
+      --pad: #{u(18.5)}; --radius: #{u(13.47)}; --value: #{u(36)}; --label: #{u(14)}; --text: #{u(13)}; --box: #{u(32.83)}; --icon: #{u(16)};
+      --angle: 45deg;
+      left: u(125); top: u(385); width: u(235.67); height: u(101); gap: u(6);
+    }
+    &--partners {
+      --pad: #{u(15.85)}; --radius: #{u(11.52)}; --value: #{u(30.8)}; --label: #{u(12)}; --text: #{u(12)}; --box: #{u(32.4)}; --icon: #{u(18)};
+      --angle: 225deg;
+      left: u(408); top: u(181); width: u(201.67); height: u(86.43); gap: u(5);
+    }
+  }
+  &__stat-top { display: flex; align-items: flex-start; justify-content: space-between; }
+  &__stat-value {
+    display: flex;
+    align-items: flex-end;
+    gap: u(6);
+    line-height: var(--lh-auto);
+    b {
+      font-size: var(--value);
+      font-weight: var(--fw-semibold);
+      letter-spacing: -0.08em;
+      line-height: 1.15;
+      color: var(--color-dark);
+    }
+    span {
+      padding-bottom: u(3);
+      font-size: var(--label);
+      line-height: var(--lh-150);
+      color: var(--color-gray-dark);
+    }
+  }
+  &__stat--categories &__stat-value b { font-weight: var(--fw-medium); letter-spacing: 0; }
+  &__stat--partners &__stat-value b { letter-spacing: 0; }
+  &__stat-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: var(--box);
+    height: var(--box);
+    border-radius: u(7.2);
+    background: var(--color-red-lighter-3);
+    color: var(--color-red);
+    .icon { width: var(--icon); height: var(--icon); }
+  }
+  &__stat-text {
+    font-size: var(--text);
+    line-height: var(--lh-120);
+    color: var(--color-gray-darken);
+    white-space: nowrap;
+    b { font-weight: var(--fw-medium); color: var(--color-dark); }
+  }
+  &__stat--categories &__stat-text b,
+  &__stat--partners &__stat-text b { font-weight: var(--fw-regular); }
+
+  // ---------- Анімації ----------
+  @media (prefers-reduced-motion: no-preference) {
+    &__stage.is-anim {
+      .home-about__stat,
+      .home-about__hub,
+      .home-about__brand,
+      .home-about__rings {
+        transition:
+          opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+          translate 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+          scale 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .home-about__stat { transition-delay: calc(0.25s + var(--i, 0) * 0.15s); }
+      .home-about__stat--years { --i: 0; }
+      .home-about__stat--partners { --i: 1; }
+      .home-about__stat--categories { --i: 2; }
+      .home-about__brand { transition-delay: 0.5s; }
+
+      &:not(.is-inview) {
+        .home-about__rings { opacity: 0; scale: 0.9; }
+        .home-about__hub { opacity: 0; scale: 0.85; }
+        .home-about__brand { opacity: 0; }
+        .home-about__stat { opacity: 0; translate: 0 u(32); }
+        .home-about__stat--years { translate: u(-24) u(24); }
+        .home-about__stat--partners { translate: u(28) 0; }
+      }
+
+      &.is-inview {
+        .home-about__stat { animation: home-about-float 6s ease-in-out 1.2s infinite; }
+        .home-about__stat--partners { animation-duration: 7s; animation-delay: 1.6s; }
+        .home-about__stat--categories { animation-duration: 6.5s; animation-delay: 2s; }
+        .home-about__hub { animation: home-about-pulse 4s ease-in-out 1s infinite; }
+      }
+    }
+  }
+
+  // ---------- Адаптив ----------
+  @media (max-width: 1279px) {
+    &__inner { gap: var(--sp-60); }
+    &__title { font-size: var(--fs-40); }
+    &__content { gap: var(--sp-48); }
+  }
+
+  @media (max-width: 1023px) {
+    &__inner {
+      flex-direction: column;
+      gap: var(--sp-48);
+    }
+    &__content {
+      flex: none;
+      align-items: center;
+      gap: var(--sp-24);
+      max-width: 640px;
+      text-align: center;
+    }
+    &__grid { display: none; }
+    &__text { gap: var(--sp-12); }
+    &__accent { display: inline; }
+    &__visual { flex: none; width: 100%; max-width: 603px; }
+  }
+
+  @media (max-width: 767px) {
+    &__title { font-size: var(--fs-28); }
+    &__desc { font-size: var(--fs-16); }
+    &__btn { --btn-bc: var(--color-gray-light); }
+
+    // Мобільна сцена 366×299: картки 62 і 43 — внизу
+    &__stat--categories { left: u(37.9); top: u(398.7); }
+    &__stat--partners { left: u(352.6); top: u(372.3); width: u(240.9); }
+  }
+}
+
+@keyframes home-about-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(calc(var(--u) * -8)); }
+}
+
+@keyframes home-about-pulse {
+  0%, 100% { box-shadow: 0 0 calc(var(--u) * 120) var(--color-red-16); }
+  50% { box-shadow: 0 0 calc(var(--u) * 150) var(--color-red-28); }
+}

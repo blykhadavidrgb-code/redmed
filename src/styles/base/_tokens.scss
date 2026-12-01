@@ -346,3 +346,17 @@
   --color-red-8: rgba(227, 8, 19, 0.08); // Хаб «RM» — внутрішня тінь
   --color-midnight-8: rgba(20, 30, 55, 0.08); // color/black/midnight-40-8%
 }
+
+// ---------- search: мультипошук ----------
+:root {
+  --shadow-search: 0 0 24px rgba(0, 0, 0, 0.12); // Випадаючий пошук (Figma 646:16906)
+  --gradient-search-backdrop: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.24) 100%);
+  --gradient-search-fade-x: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, #ffffff 100%);
+  --gradient-search-fade-y: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, #ffffff 70%);
+}
+
+// ---------- home-a: hero + «Наше обладнання» ----------
+:root {
+  --shadow-hero-photo: 0 12px 26px -3px rgba(0, 0, 0, 0.12); // Hero (мобайл) — фото сцени
+  --shadow-hero-chip: 0 7px 17px rgba(0, 0, 0, 0.08); // Hero (мобайл) — плашка характеристики
+}

@@ -1,0 +1,37 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="576" height="422" viewBox="0 0 576 422" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Frame 2147224770" opacity="0.8" clip-path="url(#clip0_0_38)">
+<circle id="Ellipse 181" opacity="0.5" cx="280.229" cy="267.87" r="104.75" stroke-width="1.3344" stroke="url(#paint0_linear_0_38)"/>
+<circle id="Ellipse 182" opacity="0.5" cx="280.228" cy="267.866" r="153.48" stroke-width="1.3344" stroke="url(#paint1_linear_0_38)"/>
+<circle id="Ellipse 183" opacity="0.5" cx="279.364" cy="267.003" r="202.703" stroke-width="1.3344" stroke="url(#paint2_linear_0_38)"/>
+<circle id="Ellipse 184" opacity="0.5" cx="280.229" cy="267.868" r="254.517" stroke-width="1.3344" stroke="url(#paint3_linear_0_38)"/>
+<g id="Ellipse 2985" opacity="0.08" filter="url(#filter0_f_0_38)">
+<ellipse cx="282" cy="390" rx="180" ry="164" fill="#E30813"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_f_0_38" x="-58" y="66" width="680" height="648" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="80" result="effect1_foregroundBlur_0_38"/>
+</filter>
+<linearGradient id="paint0_linear_0_38" x1="219.673" y1="181.448" x2="301.083" y2="329.564" gradientUnits="userSpaceOnUse">
+<stop stop-color="#E30813" stop-opacity="0.1"/>
+<stop offset="1" stop-color="white"/>
+</linearGradient>
+<linearGradient id="paint1_linear_0_38" x1="191.68" y1="141.493" x2="304.073" y2="377.999" gradientUnits="userSpaceOnUse">
+<stop stop-color="#E30813" stop-opacity="0.1"/>
+<stop offset="1" stop-color="white"/>
+</linearGradient>
+<linearGradient id="paint2_linear_0_38" x1="162.541" y1="100.277" x2="306.465" y2="415.077" gradientUnits="userSpaceOnUse">
+<stop stop-color="#E30813" stop-opacity="0.1"/>
+<stop offset="1" stop-color="white"/>
+</linearGradient>
+<linearGradient id="paint3_linear_0_38" x1="133.641" y1="58.6636" x2="348.925" y2="386.374" gradientUnits="userSpaceOnUse">
+<stop stop-color="#E30813" stop-opacity="0.1"/>
+<stop offset="1" stop-color="white"/>
+</linearGradient>
+<clipPath id="clip0_0_38">
+<rect width="576" height="422" fill="white"/>
+</clipPath>
+</defs>
+</svg>

@@ -1,1 +1,402 @@
-// Сторінкові стилі: search
+// =====================================================
+// Мультипошук — Figma секція 661:23200
+//   .search-pop      випадаючі результати під пошуком хедера (646:16660 / 661:17803)
+//                    і поле пошуку під хедером на планшеті / мобайлі (1140:61584)
+//   .search-group    група результатів (Категорії / Товари / Медіа) — спільна для pop і сторінки
+//   .search-empty    «Нічого не знайдено»
+//   .search-page     сторінка search.html (646:15552, 661:22690, mobile 1143:56807 / 1143:57179)
+// Компоненти UI-кіту: .search-field, .search-cat, .search-article, .card-product, .btn, .counter
+// =====================================================
+
+// Підсвітка збігу
+.search-hl {
+  background: none;
+  color: var(--color-red);
+}
+
+// =====================================================
+// Випадаючий пошук
+// =====================================================
+.search-pop {
+  --search-top: var(--header-h);
+  position: fixed;
+  inset: var(--search-top) 0 0 0;
+  z-index: 99; // під хедером (100), над сторінкою та bottom-nav (90)
+  display: flex;
+  flex-direction: column;
+  pointer-events: none;
+
+  &[hidden] { display: none; }
+
+  &__backdrop {
+    position: absolute;
+    inset: 0;
+    background: var(--gradient-search-backdrop);
+    backdrop-filter: var(--blur-4);
+    -webkit-backdrop-filter: var(--blur-4);
+    opacity: 0;
+    pointer-events: auto;
+    transition: opacity var(--transition);
+  }
+  &.is-open.has-panel &__backdrop { opacity: 1; }
+  &--bar:not(.has-panel) &__backdrop { background: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
+
+  // Поле під хедером (≤1279)
+  &__bar {
+    display: none;
+    position: relative;
+    width: 100%;
+    max-width: calc(var(--container) + var(--gutter) * 2);
+    margin-inline: auto;
+    padding: var(--sp-6) var(--gutter) 0;
+    pointer-events: none;
+  }
+  &__bar-inner {
+    display: flex;
+    justify-content: flex-end;
+  }
+  &__field.search-field--mobile {
+    width: 658px;
+    max-width: 100%;
+    pointer-events: auto;
+    opacity: 0;
+    transform: translateY(-6px);
+    transition: opacity var(--transition), transform var(--transition);
+  }
+  &--bar &__bar { display: block; }
+  &--bar.is-open &__field { opacity: 1; transform: none; }
+
+  &__wrap {
+    position: relative;
+    display: flex;
+    justify-content: flex-end;
+    width: 100%;
+    max-width: calc(var(--container) + var(--gutter) * 2);
+    min-height: 0;
+    margin-inline: auto;
+    padding: var(--sp-12) var(--gutter);
+  }
+
+  // Панель результатів 658 × ≤650
+  &__panel {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 658px;
+    max-width: 100%;
+    max-height: min(650px, calc(100dvh - var(--search-top) - var(--sp-24)));
+    overflow: hidden;
+    border-radius: var(--r-18);
+    background: var(--color-white);
+    box-shadow: var(--shadow-search);
+    pointer-events: auto;
+    opacity: 0;
+    transform: translateY(-8px);
+    transition: opacity var(--transition), transform var(--transition);
+
+    &[hidden] { display: none; }
+  }
+  &.is-open &__panel { opacity: 1; transform: none; }
+  &--bar &__panel { max-height: calc(100dvh - var(--search-top) - 44px - var(--sp-6) - var(--sp-24)); }
+
+  &__scroll {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-18);
+    min-height: 0;
+    padding: var(--sp-18) var(--sp-18) 70px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-color: var(--color-gray) var(--color-gray-light);
+    &::-webkit-scrollbar { width: 6px; }
+    &[hidden] { display: none; }
+  }
+
+  // «Побачити більше» на градієнті знизу
+  &__more {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    height: 89px;
+    padding-bottom: var(--sp-12);
+    background: var(--gradient-search-fade-y);
+    pointer-events: none;
+    .btn { pointer-events: auto; }
+    &[hidden] { display: none; }
+  }
+
+  // Групи всередині панелі
+  .search-group__products {
+    margin-right: calc(var(--sp-18) * -1);
+    padding-right: var(--sp-18);
+  }
+  .search-group[data-search-group='products'] {
+    position: relative;
+    &::after { // м’яке згасання праворуч
+      content: '';
+      position: absolute;
+      right: calc(var(--sp-18) * -1);
+      bottom: 0;
+      width: 100px;
+      height: 250px;
+      background: var(--gradient-search-fade-x);
+      pointer-events: none;
+    }
+  }
+  .search-group__articles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  // ---------- Адаптив ----------
+  @media (min-width: 1280px) {
+    &--bar { display: none; } // на десктопі є поле в хедері
+  }
+  @media (max-width: 767px) {
+    &__bar-inner { justify-content: stretch; }
+    &__field.search-field--mobile { width: 100%; }
+    &__wrap { padding: var(--sp-10) var(--gutter); }
+    &__panel { width: 100%; }
+    .search-group__articles { grid-template-columns: minmax(0, 1fr); gap: var(--sp-10); }
+  }
+}
+
+// Блокування скролу сторінки під мобільним пошуком
+.is-search-lock { overflow: hidden; }
+@media (min-width: 768px) { .is-search-lock { overflow: visible; } }
+
+// =====================================================
+// Група результатів (спільна)
+// =====================================================
+.search-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-12);
+  min-width: 0;
+
+  &[hidden] { display: none; }
+
+  &__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-12);
+  }
+  &__title {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-6);
+    font-size: var(--fs-18);
+    font-weight: var(--fw-medium);
+    line-height: var(--lh-tight);
+    color: var(--color-black);
+  }
+  &__arrows {
+    display: inline-flex;
+    gap: var(--sp-5);
+    .btn[hidden] { display: none; }
+  }
+
+  &__cats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-12);
+    .search-cat { max-width: 100%; white-space: normal; }
+    .search-cat__title { min-width: 0; }
+  }
+
+  // Слайдер товарів (картки 240px)
+  &__products.slider__track {
+    gap: var(--sp-12);
+    padding-block: var(--sp-2);
+    > .card-product { flex: 0 0 240px; width: 240px; scroll-snap-align: start; }
+  }
+
+  &__articles {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--sp-12);
+    .search-article {
+      width: auto;
+      height: auto;
+      min-height: 116px;
+      &[hidden] { display: none; }
+    }
+    .search-article__title { max-width: 260px; }
+  }
+
+  &__more { margin-top: var(--sp-2); }
+}
+
+// =====================================================
+// Нічого не знайдено
+// =====================================================
+.search-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+
+  &[hidden] { display: none; }
+
+  &__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--sp-18);
+    border-radius: var(--r-round);
+    background: var(--color-red-lighter);
+    .icon { width: 32px; height: 32px; }
+  }
+  &__title {
+    font-size: var(--fs-26);
+    font-weight: var(--fw-medium);
+    line-height: var(--lh-tight);
+    color: var(--color-black);
+  }
+  &__text {
+    max-width: 560px;
+    margin-top: var(--sp-8);
+    font-size: var(--fs-16);
+    line-height: var(--lh-150);
+    color: var(--color-gray);
+    a {
+      color: inherit;
+      transition: color var(--transition);
+      &:hover { color: var(--color-red); }
+    }
+  }
+
+  // У випадаючій панелі (661:17882)
+  &--pop {
+    padding: 100px var(--sp-18);
+    .search-empty__icon { margin-bottom: var(--sp-16); }
+    .search-empty__title { font-size: var(--fs-24); }
+  }
+
+  // На сторінці (661:23170)
+  &--page {
+    padding: 100px var(--gutter) var(--sp-120);
+    .search-empty__icon { margin-bottom: var(--sp-32); }
+  }
+  &__cta { margin-top: var(--sp-32); }
+
+  @media (max-width: 767px) {
+    &__title { font-size: var(--fs-22); }
+    &__text { font-size: var(--fs-15); }
+    &--pop { padding: var(--sp-60) var(--sp-18); }
+    &--page {
+      padding: 140px 0 var(--sp-120);
+      .search-empty__icon { margin-bottom: var(--sp-32); }
+    }
+    // «На головну» — закріплена над нижньою навігацією (1140:62235)
+    &__cta {
+      position: fixed;
+      z-index: 89;
+      left: var(--sp-34);
+      right: var(--sp-34);
+      bottom: calc(var(--sp-12) + 66px + var(--sp-6) + env(safe-area-inset-bottom, 0px));
+      margin: 0;
+      .btn { width: 100%; }
+    }
+  }
+}
+
+// =====================================================
+// Сторінка результатів
+// =====================================================
+.page-search .main { overflow-x: clip; }
+
+.search-crumbs {
+  padding-top: var(--sp-17);
+  &__list { display: flex; align-items: center; gap: var(--sp-4); min-width: 0; }
+  &__item {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-4);
+    min-width: 0;
+    font-size: var(--fs-12);
+    line-height: var(--lh-150);
+    color: var(--color-black);
+    > span { opacity: 0.5; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  }
+  &__home {
+    display: inline-flex;
+    color: var(--color-black);
+    transition: color var(--transition);
+    &:hover { color: var(--color-red); }
+  }
+  &__sep { width: 10px; height: 10px; transform: rotate(-90deg); }
+}
+
+.search-page {
+  padding-bottom: var(--sp-120);
+  &.is-empty { padding-bottom: 0; }
+
+  &__inner {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-24);
+    margin-top: var(--sp-32);
+  }
+  &__head { display: flex; flex-direction: column; gap: var(--sp-8); }
+  &__title {
+    font-size: var(--fs-42);
+    font-weight: var(--fw-medium);
+    line-height: var(--lh-120);
+    color: var(--color-black);
+    overflow-wrap: anywhere;
+  }
+  &__found {
+    font-size: var(--fs-16);
+    line-height: var(--lh-150);
+    color: var(--color-gray);
+  }
+
+  &__results {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-24);
+    &[hidden] { display: none; }
+  }
+
+  // Слайдер товарів виходить за праву межу контейнера
+  .search-group__products.slider__track {
+    margin-right: calc(50% - 50vw);
+    padding-right: var(--gutter);
+    scroll-padding-left: 0;
+  }
+
+  @media (max-width: 1023px) {
+    &__title { font-size: var(--fs-32); }
+    .search-group__articles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  @media (max-width: 767px) {
+    padding-bottom: var(--sp-60);
+    &__inner { gap: var(--sp-32); margin-top: var(--sp-16); }
+    &__head { gap: var(--sp-6); }
+    &__title {
+      font-size: var(--fs-24);
+      line-height: var(--lh-120);
+    }
+    &__title-q { display: block; }
+    &__found { font-size: var(--fs-12); }
+    &__results { gap: var(--sp-32); }
+
+    .search-group__products.slider__track {
+      gap: var(--sp-10);
+      margin-inline: calc(var(--gutter) * -1);
+      padding-inline: var(--gutter);
+      scroll-padding-left: var(--gutter);
+    }
+    .search-group__articles { grid-template-columns: minmax(0, 1fr); gap: var(--sp-10); }
+    .search-group__articles .search-article { min-height: 104px; }
+    .search-group__articles .search-article__title { max-width: none; }
+    .card-product:not(.card-product--compact) .card-product__title { font-size: var(--fs-16); }
+  }
+}
+
+.search-crumbs { @media (max-width: 767px) { padding-top: var(--sp-16); } }

@@ -81,7 +81,7 @@
     &__head { gap: var(--sp-10); max-width: 354px; }
     &__title { font-size: var(--fs-24); }
     &__subtitle {
-      max-width: 300px;
+      max-width: 240px;
       font-size: var(--fs-14);
       line-height: var(--lh-150);
     }
@@ -148,13 +148,6 @@
     width: 100%;
   }
 
-  // Група чипів з помилкою (обовʼязковий вибір)
-  [data-chip-group].is-error .chip { border-color: var(--color-red); }
-  &__group-error {
-    font-size: var(--fs-caption);
-    line-height: var(--lh-120);
-    color: var(--color-red);
-  }
 
   &__submit {
     display: flex;
@@ -163,26 +156,7 @@
     gap: var(--sp-22);
   }
 
-  &__btn {
-    min-width: 197px;
-    &.is-loading {
-      pointer-events: none;
-      color: transparent;
-      &::after {
-        content: '';
-        position: absolute;
-        top: 50%;
-        left: 50%;
-        width: 22px;
-        height: 22px;
-        margin: -11px 0 0 -11px;
-        border: 2px solid var(--color-white-40);
-        border-top-color: var(--color-white);
-        border-radius: 50%;
-        animation: popup-spin 0.7s linear infinite;
-      }
-    }
-  }
+  &__btn { min-width: 197px; }
 
   &__consent {
     font-size: var(--fs-14);
@@ -238,6 +212,36 @@
       font-size: var(--fs-13);
       line-height: var(--lh-120);
     }
+  }
+}
+
+// Група чипів з помилкою (обовʼязковий вибір) — для будь-якої form[data-request-form]
+form[data-request-form] [data-chip-group].is-error .chip { border-color: var(--color-red); }
+.popup-form__group-error {
+  margin-top: var(--sp-6);
+  font-size: var(--fs-caption);
+  line-height: var(--lh-120);
+  color: var(--color-red);
+}
+
+// Стан відправки кнопки submit
+form[data-request-form] [type='submit'].is-loading {
+  pointer-events: none;
+  opacity: 1;
+  color: transparent;
+  > * { opacity: 0; }
+  &::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 22px;
+    height: 22px;
+    margin: -11px 0 0 -11px;
+    border: 2px solid var(--color-white-40);
+    border-top-color: var(--color-white);
+    border-radius: 50%;
+    animation: popup-spin 0.7s linear infinite;
   }
 }
 
@@ -420,7 +424,7 @@
     &__item { align-items: flex-start; gap: var(--sp-12); }
     &__name { flex: 1 1 auto; align-items: center; line-height: var(--lh-150); }
     &__line { display: none; }
-    &__value { max-width: 50%; }
+    &__value { max-width: 50%; line-height: var(--lh-150); }
     &__actions { gap: var(--sp-16); }
     &__btns { flex-direction: column; gap: var(--sp-8); }
     &__btn { flex: none; width: 100%; --btn-gap: var(--sp-6); }

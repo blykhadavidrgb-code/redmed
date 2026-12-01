@@ -1,1 +1,75 @@
-<!-- home-hero -->
+{{!-- Головна / Hero (Figma 1226:67262 desktop, 1271:76232 mobile) + стрічка логотипів брендів (автоматичний слайдер) --}}
+<section class="home-hero" aria-labelledby="home-hero-title">
+  <div class="container home-hero__inner">
+    <div class="home-hero__content">
+      <div class="home-hero__text">
+        <h1 class="home-hero__title" id="home-hero-title">
+          <span class="home-hero__title-accent">Офіційний дистрибʼютор</span>
+          <span class="home-hero__title-light">медичного обладнання</span>
+          <span class="home-hero__title-strong">по всій Україні</span>
+        </h1>
+        <p class="home-hero__subtitle">
+          Холодильне й лабораторне обладнання та техніка <br class="home-hero__br" />для служби крові від світових лідерів —
+          <span class="home-hero__subtitle-muted">надійні рішення для вашого медзакладу</span>
+        </p>
+      </div>
+
+      <div class="home-hero__rating-m">{{> card-rating size="s"}}</div>
+
+      {{!-- Мобільна сцена: три фото, кола та плашки характеристик --}}
+      <div class="home-hero__scene" aria-hidden="true">
+        <img class="home-hero__scene-arcs" src="/src/assets/img/home/hero-m-arcs.svg" alt="" />
+        <span class="home-hero__scene-photo home-hero__scene-photo--lab"><img src="/src/assets/img/home/hero-m-lab.jpg" alt="" loading="lazy" /></span>
+        <span class="home-hero__scene-photo home-hero__scene-photo--fridges"><img src="/src/assets/img/home/hero-m-fridges.jpg" alt="" loading="lazy" /></span>
+        <span class="home-hero__scene-photo home-hero__scene-photo--ward"><img src="/src/assets/img/home/hero-m-ward.jpg" alt="" loading="lazy" /></span>
+        <span class="home-hero__chip home-hero__chip--scene-volume">{{{icon "ui-box-14"}}}<span class="home-hero__chip-label">Корисний об'єм</span><b class="home-hero__chip-value">55 л.</b></span>
+        <span class="home-hero__chip home-hero__chip--scene-temp">{{{icon "ui-thermometer-14"}}}<span class="home-hero__chip-label">Температура, °C</span><b class="home-hero__chip-value">+2…+8</b></span>
+      </div>
+
+      <div class="home-hero__actions">
+        <button class="btn btn--fill btn--h55 home-hero__request" type="button" data-modal-open="request" aria-haspopup="dialog"><span class="btn__label">Залишити заявку</span></button>
+        <div class="home-hero__catalog">{{> link-arrow circle=true class="link-arrow--circle link-arrow--16" label="Переглянути каталог" href="./catalog.html"}}</div>
+      </div>
+
+      <ul class="home-hero__stats" role="list">
+        <li class="home-hero__stat">
+          <p class="home-hero__stat-value"><b>19</b> <span>років</span></p>
+          <p class="home-hero__stat-text">на ринку <b>медичного обладнання</b></p>
+        </li>
+        <li class="home-hero__stat">
+          <p class="home-hero__stat-value"><b>43</b> <span>категорії</span></p>
+          <p class="home-hero__stat-text">обладнання <b>в асортименті</b></p>
+        </li>
+        <li class="home-hero__stat">
+          <p class="home-hero__stat-value"><b>62</b> <span>партнери</span></p>
+          <p class="home-hero__stat-text">та виробники <b>з усього світу</b></p>
+        </li>
+      </ul>
+    </div>
+
+    {{!-- Десктопний колаж --}}
+    <div class="home-hero__collage">
+      <img class="home-hero__ward" src="/src/assets/img/home/hero-ward.webp" alt="Лікарняна палата з функціональним ліжком та медичним обладнанням" width="414" height="531" fetchpriority="high" />
+      <img class="home-hero__lab" src="/src/assets/img/home/hero-lab.jpg" alt="Лабораторія служби крові з центрифугами" width="249" height="307" />
+      <span class="home-hero__chip home-hero__chip--volume" aria-hidden="true">{{{icon "ui-box-14"}}}<span class="home-hero__chip-label">Корисний об'єм</span><b class="home-hero__chip-value">55 л.</b></span>
+      <span class="home-hero__chip home-hero__chip--temp" aria-hidden="true">{{{icon "ui-thermometer-14"}}}<span class="home-hero__chip-label">Температура, °C</span><b class="home-hero__chip-value">+2…+8</b></span>
+      <div class="home-hero__rating">{{> card-rating}}</div>
+      <div class="home-hero__product">{{> card-hero-product accent="Холодильники" title="для зберігання крові" href="./category.html"}}</div>
+    </div>
+  </div>
+
+  {{!-- Логотипи брендів: автоматичний безкінечний слайдер (home-a.js дублює набір для безшовної прокрутки) --}}
+  <div class="home-brands" data-marquee aria-label="Бренди, які ми представляємо">
+    <ul class="home-brands__track" data-marquee-track role="list">
+      <li class="home-brands__item"><a class="brand-logo" href="./maker.html" aria-label="ALCOR Scientific"><img class="brand-logo__gray" src="/src/assets/img/brands/alcor-gray.png" alt="ALCOR Scientific" width="150" height="78" loading="lazy" /><img class="brand-logo__color" src="/src/assets/img/brands/alcor-color.png" alt="" width="150" height="78" loading="lazy" /></a></li>
+      <li class="home-brands__item"><a class="brand-logo" href="./maker.html" aria-label="DIESSE"><img class="brand-logo__gray" src="/src/assets/img/brands/diesse-gray.png" alt="DIESSE" width="150" height="78" loading="lazy" /><img class="brand-logo__color" src="/src/assets/img/brands/diesse-color.png" alt="" width="150" height="78" loading="lazy" /></a></li>
+      <li class="home-brands__item"><a class="brand-logo" href="./maker.html" aria-label="SENSACORE"><img class="brand-logo__gray" src="/src/assets/img/brands/sensacore-gray.png" alt="SENSACORE" width="150" height="78" loading="lazy" /><img class="brand-logo__color" src="/src/assets/img/brands/sensacore-color.png" alt="" width="150" height="78" loading="lazy" /></a></li>
+      <li class="home-brands__item"><a class="brand-logo" href="./maker.html" aria-label="Dong Duong"><img class="brand-logo__gray" src="/src/assets/img/brands/dong-duong-gray.png" alt="Dong Duong" width="150" height="78" loading="lazy" /><img class="brand-logo__color" src="/src/assets/img/brands/dong-duong-color.png" alt="" width="150" height="78" loading="lazy" /></a></li>
+      <li class="home-brands__item"><a class="brand-logo" href="./maker.html" aria-label="SMEG Instruments"><img class="brand-logo__gray" src="/src/assets/img/brands/smeg-gray.png" alt="SMEG Instruments" width="150" height="78" loading="lazy" /><img class="brand-logo__color" src="/src/assets/img/brands/smeg-color.png" alt="" width="150" height="78" loading="lazy" /></a></li>
+      <li class="home-brands__item"><a class="brand-logo" href="./maker.html" aria-label="Gilardoni"><img class="brand-logo__gray" src="/src/assets/img/brands/gilardoni-gray.png" alt="Gilardoni" width="150" height="78" loading="lazy" /><img class="brand-logo__color" src="/src/assets/img/brands/gilardoni-color.png" alt="" width="150" height="78" loading="lazy" /></a></li>
+      <li class="home-brands__item"><a class="brand-logo" href="./maker.html" aria-label="Kaltek"><img class="brand-logo__gray" src="/src/assets/img/brands/kaltek-gray.png" alt="Kaltek" width="150" height="78" loading="lazy" /><img class="brand-logo__color" src="/src/assets/img/brands/kaltek-color.png" alt="" width="150" height="78" loading="lazy" /></a></li>
+      <li class="home-brands__item"><a class="brand-logo" href="./maker.html" aria-label="Ebers"><img class="brand-logo__gray" src="/src/assets/img/brands/ebers-gray.png" alt="Ebers" width="150" height="78" loading="lazy" /><img class="brand-logo__color" src="/src/assets/img/brands/ebers-color.png" alt="" width="150" height="78" loading="lazy" /></a></li>
+      <li class="home-brands__item"><a class="brand-logo" href="./maker.html" aria-label="DEKO MedTech"><img class="brand-logo__gray" src="/src/assets/img/brands/deko-gray.png" alt="DEKO MedTech" width="150" height="78" loading="lazy" /><img class="brand-logo__color" src="/src/assets/img/brands/deko-color.png" alt="" width="150" height="78" loading="lazy" /></a></li>
+    </ul>
+  </div>
+</section>

@@ -1,1 +1,42 @@
-<!-- home-equipment -->
+{{!-- Головна / «Наше обладнання» (Figma 1226:67338 desktop, 1271:76311 mobile).
+     Сітка 3 колонки; темна картка «Повний каталог» завжди остання. Ширина картки каталогу
+     підлаштовується під кількість напрямів автоматично (:has), або явно модифікатором сітки:
+       .home-equipment__grid--cat-2  каталог на 2 клітинки (варіант «2 клітинки», 1226:67730)
+       .home-equipment__grid--cat-3  каталог на всю ширину, горизонтальний банер («3 клітинки», 1226:67866) --}}
+<section class="section home-equipment" aria-labelledby="home-equipment-title">
+  <div class="home-equipment__inner">
+    <div class="section-head home-equipment__head">
+      <h2 class="section-title home-equipment__title" id="home-equipment-title">Наше обладнання</h2>
+      <p class="section-subtitle home-equipment__subtitle">Від забору крові до стерилізації <br class="home-equipment__br-m" />та зберігання — <br class="home-equipment__br-d" /><b>рішення для кожного етапу</b> <br class="home-equipment__br-m" />роботи медичного закладу</p>
+    </div>
+
+    <ul class="home-equipment__grid" role="list">
+      <li class="home-equipment__cell">{{> card-direction title="<b>Обладнання для суб'єктів</b> <br class='home-equipment__br-d' /><span>системи крові та лікарняних</span> <br class='home-equipment__br-d' />банків крові" img="/src/assets/img/home/eq-blood.webp" href="./category.html"}}</li>
+      <li class="home-equipment__cell">{{> card-direction title="Холодильне обладнання <br class='home-equipment__br-m' /><span>та системи дистанційного</span> температурного моніторингу" img="/src/assets/img/home/eq-fridges.webp" href="./category.html"}}</li>
+      <li class="home-equipment__cell">{{> card-direction title="Лабораторне <br class='home-equipment__br-d' />обладнання та <br class='home-equipment__br-d' />витратні <span>матеріали</span>" img="/src/assets/img/home/eq-lab.webp" href="./category.html"}}</li>
+      <li class="home-equipment__cell">{{> card-direction title="Обладнання <br class='home-equipment__br-d' />для стерилізаційних <br class='home-equipment__br-d' />відділень <span>медичних установ</span>" img="/src/assets/img/home/eq-steril.webp" href="./category.html"}}</li>
+      <li class="home-equipment__cell">{{> card-direction title="Медичне обладнання <br class='home-equipment__br-d' /><span>та витратні матеріали</span> <br class='home-equipment__br-d' />для трансплантації органів" img="/src/assets/img/home/eq-transplant.webp" href="./category.html"}}</li>
+
+      <li class="home-equipment__cell home-equipment__cell--catalog">
+        <article class="equip-catalog">
+          <span class="equip-catalog__bg" aria-hidden="true"></span>
+          <span class="equip-catalog__bg-2" aria-hidden="true"></span>
+          <img class="equip-catalog__decor" src="/src/assets/img/home/catalog-decor.svg" alt="" aria-hidden="true" />
+          <div class="equip-catalog__content">
+            <div class="equip-catalog__text">
+              <h3 class="equip-catalog__title">Повний каталог <span>медичного обладнання</span> для вашого закладу</h3>
+              <p class="equip-catalog__desc">Від <b>базового</b> оснащення <br class="equip-catalog__br" />до спеціалізованих <b>професійних рішень</b></p>
+            </div>
+            <ul class="equip-catalog__chips" role="list">
+              <li class="equip-catalog__chip">{{{icon "ui-box-16"}}}<span><b>1000+</b> позицій</span></li>
+              <li class="equip-catalog__chip">{{{icon "ui-grid-16-v2"}}}<span><b>40+</b> категорій</span></li>
+              <li class="equip-catalog__chip">{{{icon "ui-zap-16"}}}<span><b>Швидкий</b> підбір</span></li>
+              <li class="equip-catalog__chip">{{{icon "ui-award-16"}}}<span><b>Сертифіковані</b> товари</span></li>
+            </ul>
+          </div>
+          {{> btn class="btn--outline-inverse btn--h56 equip-catalog__btn" label="Перейти до каталогу" href="./catalog.html" circle=true}}
+        </article>
+      </li>
+    </ul>
+  </div>
+</section>

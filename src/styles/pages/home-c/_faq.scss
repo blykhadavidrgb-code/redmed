@@ -23,6 +23,7 @@
     color: var(--color-gray-darken);
     b { font-weight: var(--fw-medium); color: var(--color-dark); }
   }
+  &__br { @media (max-width: 1023px) { display: none; } }
 
   &__list { grid-area: list; align-self: start; }
 

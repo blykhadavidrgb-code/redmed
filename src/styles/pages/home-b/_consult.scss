@@ -1,0 +1,27 @@
+// =====================================================
+// Головна / Банер консультації (Figma 1226:67580 · mobile 1271:76524)
+// Сам банер — компонент .banner-consult з UI-кіту; тут лише мобільна компоновка з макета головної (по центру).
+// =====================================================
+
+.home-consult {
+  @media (max-width: 767px) {
+    .container { padding-inline: var(--sp-6); }
+
+    .banner-consult {
+      align-items: center;
+      padding: var(--sp-48) var(--sp-24);
+      border-radius: var(--r-26);
+      text-align: center;
+
+      &__icon-wrap,
+      &__icon { width: 68px; height: 68px; }
+      &__icon { border-radius: var(--r-16); }
+      &__icon-wrap::before,
+      &__icon-wrap::after { width: 90px; height: 90px; margin: -45px 0 0 -45px; border-radius: var(--r-14); }
+      &__icon img { width: 38px; height: 40.4px; }
+      &__text { width: 100%; align-items: center; }
+      &__title { font-size: var(--fs-26); span { display: inline; } }
+      &__desc { font-size: var(--fs-14); }
+    }
+  }
+}

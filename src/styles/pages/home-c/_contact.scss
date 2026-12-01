@@ -1,0 +1,156 @@
+// Головна — «Підберемо обладнання для вашого закладу?» + форма (Figma 1226:67664 / mobile 1271:76669)
+.home-contact {
+  padding-inline: var(--sp-12);
+
+  &__panel {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-40);
+    max-width: 1416px;
+    margin-inline: auto;
+    padding: var(--sp-60) calc(var(--gutter) - var(--sp-12));
+    border-radius: var(--r-64);
+    background: var(--color-gray-lighter-2-90);
+  }
+
+  // ---------- Ліва колонка ----------
+  &__info { flex: 0 1 527px; min-width: 0; display: flex; flex-direction: column; gap: var(--sp-48); }
+  &__heading { display: flex; flex-direction: column; gap: var(--sp-18); }
+  &__title {
+    font-size: var(--fs-48);
+    font-weight: var(--fw-regular);
+    line-height: var(--lh-120);
+    color: var(--color-black);
+  }
+  &__title-light { display: block; }
+  &__lead {
+    max-width: 435px;
+    font-size: var(--fs-18);
+    line-height: var(--lh-150);
+    color: var(--color-gray-darken);
+    b { font-weight: var(--fw-medium); color: var(--color-dark); }
+  }
+
+  &__contacts { display: flex; flex-direction: column; align-items: flex-start; gap: var(--sp-32); }
+  &__contact { display: flex; flex-direction: column; gap: var(--sp-2); &--social { gap: var(--sp-6); } }
+  &__label { font-size: var(--fs-16); line-height: var(--lh-150); color: var(--color-gray-darken); }
+  &__phone,
+  &__mail {
+    font-weight: var(--fw-medium);
+    line-height: var(--lh-120);
+    color: var(--color-black);
+    transition: color var(--transition);
+    &:hover { color: var(--color-red); }
+  }
+  &__phone { font-size: var(--fs-32); }
+  &__mail { font-size: var(--fs-24); }
+  &__social { gap: var(--sp-14); }
+
+  // ---------- Картка з формою ----------
+  &__card {
+    flex: 0 1 636px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--sp-42);
+    padding: var(--sp-20); // + рамка 12 = 32 (у Figma обведення всередині)
+    border: var(--sp-12) solid var(--color-white-22);
+    border-radius: var(--r-32);
+    background: var(--color-white) padding-box;
+    box-shadow: var(--shadow-32);
+  }
+  &__form-title {
+    font-size: var(--fs-28);
+    font-weight: var(--fw-medium);
+    line-height: var(--lh-120);
+    text-align: center;
+    color: var(--color-black);
+    b { font-weight: var(--fw-medium); }
+  }
+  &__form-muted { color: var(--color-gray-darken); }
+
+  &__form { width: 100%; max-width: 572px; display: flex; flex-direction: column; align-items: center; gap: var(--sp-36); }
+  &__fields {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: end;
+    gap: var(--sp-24) var(--sp-12);
+  }
+  &__group { display: flex; flex-direction: column; align-items: flex-start; gap: var(--sp-8); min-width: 0; }
+  &__group--interest { grid-column: 1 / -1; gap: var(--sp-10); padding-inline: var(--sp-23); }
+  &__group-label { font-size: var(--fs-14); font-weight: var(--fw-medium); line-height: var(--lh-120); color: var(--color-black); }
+  &__messengers { display: flex; align-items: center; gap: var(--sp-8); }
+  &__messenger.btn-messenger--telegram[aria-pressed='true'] { padding: 0 var(--sp-16) 0 var(--sp-10); gap: var(--sp-6); }
+  &__messenger .btn-messenger__label { font-size: var(--fs-13); font-weight: var(--fw-regular); line-height: var(--lh-120); }
+  &__chips { width: 100%; display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--sp-8); }
+
+  &__submit { display: flex; flex-direction: column; align-items: center; gap: var(--sp-22); }
+  &__consent {
+    font-size: var(--fs-14);
+    line-height: var(--lh-150);
+    text-align: center;
+    color: var(--color-gray-darken);
+    a {
+      font-weight: var(--fw-medium);
+      line-height: var(--lh-140);
+      color: var(--color-dark);
+      text-decoration: underline;
+      text-underline-position: from-font;
+      transition: color var(--transition);
+      &:hover { color: var(--color-red); }
+    }
+  }
+
+  @media (max-width: 1279px) {
+    &__panel { gap: var(--sp-32); }
+    &__title { font-size: var(--fs-40); }
+    &__group--interest { padding-inline: 0; }
+    &__chips { justify-content: flex-start; }
+  }
+
+  @media (max-width: 1023px) {
+    &__panel { flex-direction: column; align-items: stretch; padding: var(--sp-48) var(--gutter); border-radius: var(--r-40); }
+    &__info { flex: none; }
+    &__contacts { flex-direction: row; flex-wrap: wrap; align-items: flex-end; gap: var(--sp-24) var(--sp-40); }
+    &__card { flex: none; }
+  }
+
+  @media (max-width: 767px) {
+    padding-inline: 0;
+
+    &__panel { gap: var(--sp-32); padding: var(--sp-48) var(--sp-6) var(--sp-14); border-radius: var(--r-24); }
+    &__info { gap: var(--sp-32); padding-inline: var(--sp-6); align-items: center; text-align: center; }
+    &__heading { gap: var(--sp-16); align-items: center; }
+    &__title { font-size: var(--fs-30); font-weight: var(--fw-medium); }
+    &__title-light { display: inline; font-weight: var(--fw-light); }
+    &__lead { font-size: var(--fs-14); b { line-height: var(--lh-150); } }
+    &__contacts { flex-direction: column; align-items: center; gap: var(--sp-24); }
+    &__contact { align-items: center; }
+    &__label { font-size: var(--fs-13); }
+    &__phone { font-size: var(--fs-22); font-weight: var(--fw-semibold); }
+    &__mail { font-size: var(--fs-20); }
+
+    &__card { gap: var(--sp-28); padding: var(--sp-28) 0; border-radius: var(--r-20); }
+    &__form-title {
+      font-size: var(--fs-24);
+    }
+    &__form-muted { font-weight: var(--fw-regular); }
+    &__form { gap: var(--sp-28); }
+    &__fields { grid-template-columns: minmax(0, 1fr); gap: var(--sp-32); }
+    &__group { gap: var(--sp-10); }
+    &__group--messenger { margin-top: calc(var(--sp-4) * -1); }
+    &__group--interest { margin-top: calc(var(--sp-4) * -1); }
+    &__group-label { font-size: var(--fs-16); }
+    &__messenger { --msg-size: 42px; }
+    &__messenger.btn-messenger--telegram[aria-pressed='true'] { padding: 0 var(--sp-20) 0 var(--sp-14); gap: var(--sp-9); }
+    &__messenger .btn-messenger__label { font-size: var(--fs-14); font-weight: var(--fw-medium); line-height: var(--lh-150); }
+    &__chips { justify-content: flex-start; }
+
+    &__submit { width: 100%; gap: var(--sp-16); }
+    &__btn { width: 100%; }
+    &__consent { font-size: var(--fs-13); line-height: var(--lh-120); a { line-height: var(--lh-auto); } }
+  }
+}

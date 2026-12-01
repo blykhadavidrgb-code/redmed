@@ -1,1 +1,18 @@
-<!-- page-404 -->
+{{!-- Сторінка 404 — Figma 844:43739 (desktop), 1162:59795 / 1163:67383 (mobile) --}}
+{{> system-crumbs label="Сторінку не знайдено" }}
+<section class="page404" aria-labelledby="page404-title">
+  <div class="page404__inner container">
+    <div class="page404__media">
+      <img class="page404__img" src="/src/assets/img/system/404.jpg" srcset="/src/assets/img/system/404-sm.jpg 604w, /src/assets/img/system/404.jpg 1208w" sizes="(max-width: 767px) 260px, 604px" width="604" height="340" alt="Футуристична композиція з медичного обладнання у формі цифр 404" />
+    </div>
+    <div class="page404__body">
+      <div class="page404__text">
+        <h1 class="page404__title" id="page404-title">Сторінку не знайдено</h1>
+        <p class="page404__desc">Можливо, ви ввели неправильну адресу або сторінка була перенесена за новим посиланням. Скористайтеся навігацією або поверніться на головну сторінку <strong>ТОВ "РЕДМЕД"</strong></p>
+      </div>
+      <div class="page404__actions">
+        {{> btn href="./index.html" class="btn--fill btn--h55 page404__btn" label="Повернутися на головну"}}
+      </div>
+    </div>
+  </div>
+</section>

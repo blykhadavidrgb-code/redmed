@@ -1,0 +1,74 @@
+// =====================================================
+// Головна / «Відгуки наших клієнтів» (Figma 1226:67593 · mobile 1271:76536)
+// Слайдер data-slider: desktop — 3 картки + стрілки по боках; mobile — картки 310px, стрілки й пагінація знизу.
+// =====================================================
+
+.home-reviews {
+  &__head {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--sp-8);
+    margin-bottom: var(--sp-48);
+    text-align: center;
+  }
+  &__title {
+    font-size: var(--fs-56);
+    font-weight: var(--fw-medium);
+    line-height: var(--lh-120);
+    color: var(--color-black);
+  }
+  &__subtitle {
+    max-width: 618px;
+    font-size: var(--fs-18);
+    line-height: var(--lh-150);
+    color: var(--color-gray-dark);
+    b { font-weight: var(--fw-medium); color: var(--color-dark); }
+  }
+
+  &__row { display: flex; align-items: center; gap: var(--sp-12); }
+  &__side { flex-shrink: 0; display: flex; width: 46px; }
+  &__track {
+    --slider-gap: var(--sp-12);
+    flex: 1 1 auto;
+    min-width: 0;
+    padding-block: var(--sp-8);
+    margin-block: calc(var(--sp-8) * -1);
+  }
+  &__slide { display: flex; }
+
+  &__nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: var(--sp-38);
+  }
+  &__nav-arrow { display: none; }
+  &__dots { width: 200px; }
+  [hidden] { display: none !important; }
+
+  @media (max-width: 1023px) {
+    &__track { --slider-per-view: 2; }
+  }
+
+  @media (max-width: 767px) {
+    &__head { gap: var(--sp-10); margin-bottom: var(--sp-28); }
+    &__title { font-size: var(--fs-28); }
+    &__title-light { font-weight: var(--fw-regular); }
+    &__subtitle { font-size: var(--fs-14); }
+
+    &__side { display: none; }
+    &__track {
+      margin-inline: calc(var(--gutter) * -1);
+      padding-inline: var(--gutter);
+      scroll-padding-inline: var(--gutter);
+    }
+    &__slide { flex: 0 0 310px; }
+    .card-review__text { font-size: var(--fs-13); }
+
+    &__nav { justify-content: space-between; gap: var(--sp-16); margin-top: var(--sp-18); }
+    &__nav-arrow { display: flex; }
+    &__nav .slider-arrow { width: 35px; height: 35px; .icon { width: 12.87px; height: 12.87px; } }
+    &__dots .slider-pag__item { height: 3px; }
+  }
+}

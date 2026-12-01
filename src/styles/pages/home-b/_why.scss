@@ -1,0 +1,162 @@
+// =====================================================
+// Головна / «Чому обирають нас?» (Figma 1226:67548 · mobile 1271:76488)
+// Desktop: 4 колонки з роздільниками; hover — фото збільшується (130 → 160), затемнення зникає.
+// ≤1023: білі картки у слайдері (data-slider) + стрілки й пагінація знизу.
+// =====================================================
+
+.home-why {
+  &__panel {
+    max-width: 1416px;
+    margin-inline: auto;
+    padding: var(--sp-82) var(--sp-60);
+    border-radius: var(--r-64);
+    background: var(--color-gray-lighter-2-70);
+  }
+  @media (max-width: 1439px) {
+    &__panel { margin-inline: var(--sp-12); }
+  }
+
+  &__head {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--sp-8);
+    margin-bottom: var(--sp-82);
+    text-align: center;
+  }
+  &__title {
+    font-size: var(--fs-56);
+    font-weight: var(--fw-medium);
+    line-height: var(--lh-120);
+    color: var(--color-black);
+  }
+  &__subtitle {
+    max-width: 618px;
+    font-size: var(--fs-18);
+    line-height: var(--lh-150);
+    color: var(--color-gray-dark);
+    b { font-weight: var(--fw-medium); color: var(--color-black); }
+  }
+
+  // ---------- Колонки ----------
+  &__track { --slider-gap: 49px; align-items: flex-start; }
+  &__item {
+    position: relative;
+    flex: 1 1 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-36);
+    min-height: 290px;
+    // Роздільник 1px (gray-light → прозорий)
+    & + &::before {
+      content: '';
+      position: absolute;
+      left: -25px;
+      top: 0;
+      width: 1px;
+      height: 290px;
+      background: linear-gradient(180deg, var(--color-gray-light) 0%, transparent 74%);
+    }
+  }
+  &__body { display: flex; flex-direction: column; gap: var(--sp-12); }
+  &__item-title {
+    font-size: var(--fs-20);
+    font-weight: var(--fw-medium);
+    line-height: var(--lh-120);
+    color: var(--color-dark);
+  }
+  &__item-text {
+    font-size: var(--fs-16);
+    line-height: var(--lh-150);
+    color: var(--color-gray-dark);
+    b { font-weight: var(--fw-medium); color: var(--color-dark); }
+  }
+
+  &__media {
+    position: relative;
+    height: 130px;
+    overflow: hidden;
+    border-radius: var(--r-16);
+    transition: height 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 50%, var(--color-black-32) 100%);
+      transition: opacity var(--transition);
+    }
+  }
+  &__item:nth-child(1) &__media img { object-position: 50% 0; }
+  &__item:nth-child(2) &__media img { object-position: 50% 19%; }
+  &__item:nth-child(3) &__media img { object-position: 50% 73%; }
+
+  @media (hover: hover) and (min-width: 1024px) {
+    &__item:hover &__media { height: 160px; }
+    &__item:hover &__media::after { opacity: 0; }
+  }
+
+  &__nav { display: none; }
+  [hidden] { display: none !important; }
+
+  // ---------- Адаптив ----------
+  @media (max-width: 1279px) {
+    &__panel { padding-inline: var(--sp-32); }
+    &__track { --slider-gap: 33px; }
+    &__item + &__item::before { left: -17px; }
+  }
+
+  @media (max-width: 1023px) {
+    &__panel {
+      padding: var(--sp-48) 0 var(--sp-28);
+      border-radius: var(--r-32);
+    }
+    &__head { gap: var(--sp-10); margin-bottom: var(--sp-28); padding-inline: var(--gutter); }
+    &__track {
+      --slider-gap: var(--sp-8);
+      align-items: stretch;
+      padding-inline: var(--gutter);
+      scroll-padding-inline: var(--gutter);
+    }
+    &__item {
+      flex: 0 0 262px;
+      gap: var(--sp-16);
+      min-height: 330px;
+      padding: var(--sp-6) var(--sp-6) var(--sp-22);
+      border: 1px solid var(--color-gray-light-60);
+      border-radius: var(--r-20);
+      background: var(--color-white);
+      & + &::before { display: none; }
+    }
+    &__body { order: 2; gap: var(--sp-10); padding-inline: var(--sp-12); }
+    &__media {
+      order: 1;
+      flex-shrink: 0;
+      height: 171px;
+      border-radius: var(--r-14);
+      &::after { display: none; }
+    }
+    &__item-title { font-size: var(--fs-18); line-height: var(--lh-auto); }
+    &__item-text { font-size: var(--fs-14); }
+    &__br { display: none; }
+
+    &__nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--sp-16);
+      margin-top: var(--sp-26);
+      padding-inline: var(--gutter);
+    }
+    &__dots { width: 130px; }
+  }
+
+  @media (max-width: 767px) {
+    &__panel { margin-inline: 0; border-radius: var(--r-18); }
+    &__title { font-size: var(--fs-28); }
+    &__title-light { font-weight: var(--fw-regular); }
+    &__subtitle { font-size: var(--fs-14); }
+    &__nav .slider-arrow { width: 35px; height: 35px; .icon { width: 12.87px; height: 12.87px; } }
+    &__dots .slider-pag__item { height: 3px; }
+  }
+}
