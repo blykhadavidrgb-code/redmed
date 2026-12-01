@@ -1,1 +1,26 @@
-<!-- page-category -->
+{{!-- Категорія каталогу — Figma 1239:71634 / 1239:72220 (фільтри + чіпи), 1239:71051 (вигляд «список»),
+  mobile 1156:58339, 1156:59065, шторка фільтрів 1157:59624 / 1159:63532.
+  Логіка: src/js/pages/catalog.js · стилі: src/styles/pages/_catalog.scss --}}
+<div class="catalog catalog--category" data-catalog="category" data-per-page="16">
+  {{> catalog-crumbs catalogLink=true parent="Лабораторне обладнання та витратні матеріали" parentHref="./catalog.html?dir=lab" current="Центрифуги лабораторні та медичні"}}
+
+  <div class="container">
+    <header class="catalog-head">
+      <h1 class="catalog-head__title">Центрифуги лабораторні та медичні</h1>
+      <p class="catalog-head__desc">Професійні рішення для заготівлі, обробки, зберігання та транспортування компонентів крові</p>
+    </header>
+
+    <div class="catalog-layout">
+      {{> catalog-filters}}
+      <section class="catalog-layout__main" aria-label="Товари категорії" data-catalog-top>
+        {{> catalog-toolbar filters=true}}
+        {{> catalog-results perPage="16" perPage2="32" perPage3="48"}}
+      </section>
+    </div>
+  </div>
+</div>
+
+<div class="catalog-after">
+  {{> home-contact}}
+  {{> home-seo}}
+</div>

@@ -1,0 +1,123 @@
+// Каталог — хлібні крихти, заголовок, картки напрямів / підкатегорій
+.catalog-crumbs {
+  padding-top: var(--sp-18);
+
+  &__list { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-6) var(--sp-8); }
+  &__item {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-8);
+    min-width: 0;
+    font-size: var(--fs-caption);
+    line-height: var(--lh-tight);
+    color: var(--color-black);
+    a { color: inherit; transition: color var(--transition); &:hover { color: var(--color-red); } }
+    &[aria-current='page'] { color: var(--color-gray); min-width: 0; span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } }
+  }
+  &__home { display: inline-flex; color: var(--color-dark); .icon { width: 14px; height: 14px; } }
+  &__sep { width: 10px; height: 10px; flex-shrink: 0; transform: rotate(-90deg); color: var(--color-dark); }
+
+  @media (max-width: 767px) {
+    padding-top: var(--sp-12);
+    &__list { flex-wrap: nowrap; overflow: hidden; }
+    &__item {
+      flex-shrink: 0;
+      font-size: var(--fs-14);
+      &:nth-child(n + 3) { flex-shrink: 1; }
+      a, span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    }
+    &__home .icon { width: 16px; height: 16px; }
+  }
+}
+
+.catalog-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-6);
+  margin-top: var(--sp-28);
+
+  &__title { font-size: var(--fs-32); font-weight: var(--fw-medium); line-height: var(--lh-tight); color: var(--color-black); }
+  &__desc { font-size: var(--fs-small); line-height: var(--lh-tight); color: var(--color-gray-dark); }
+
+  @media (max-width: 767px) {
+    gap: var(--sp-10);
+    margin-top: var(--sp-24);
+    &__title { font-size: var(--fs-26); }
+    &__desc { font-size: var(--fs-15); line-height: var(--lh-140); }
+  }
+}
+
+// ---------- Картки напрямів ----------
+.catalog-dirs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--sp-16);
+  margin-top: var(--sp-28);
+
+  @media (max-width: 1023px) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  @media (max-width: 767px) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-8); margin-top: var(--sp-24); }
+}
+
+.catalog-dir {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-8);
+  height: 100%;
+  min-height: 272px;
+  padding: var(--sp-18) var(--sp-24) var(--sp-18);
+  border: 1px solid var(--color-gray-lighter-3);
+  border-radius: var(--r-16);
+  background: var(--color-gray-lighter-2-60);
+  text-align: center;
+  transition: border-color var(--transition), box-shadow var(--transition), background var(--transition);
+
+  &__img {
+    width: 100%;
+    max-width: 247px;
+    height: auto;
+    aspect-ratio: 247 / 180;
+    object-fit: contain;
+    transition: transform 0.4s ease;
+  }
+  &__title {
+    font-size: var(--fs-subtitle);
+    line-height: 1.28;
+    color: var(--color-black);
+    transition: color var(--transition);
+    b { display: block; font-weight: var(--fw-medium); }
+    // «<b>Холодильне</b> обладнання» — жирне слово першим рядком
+  }
+
+  &:hover {
+    border-color: var(--color-gray-light);
+    background: var(--color-white);
+    box-shadow: var(--shadow-32);
+    .catalog-dir__img { transform: scale(1.04); }
+    .catalog-dir__title { color: var(--color-red); }
+  }
+  &:focus-visible { outline: 2px solid var(--color-red); outline-offset: 2px; }
+
+  @media (max-width: 767px) {
+    min-height: 142px;
+    gap: var(--sp-4);
+    padding: var(--sp-10) var(--sp-8) var(--sp-12);
+    border-radius: var(--r-16);
+    &__img { max-width: 124px; }
+    &__title { font-size: var(--fs-15); line-height: var(--lh-tight); }
+  }
+}
+
+// ---------- «Всі товари» ----------
+.catalog-all {
+  margin-top: var(--sp-24);
+  &__title { font-size: var(--fs-24); font-weight: var(--fw-medium); line-height: var(--lh-tight); color: var(--color-black); }
+  @media (max-width: 767px) { margin-top: var(--sp-32); &__title { font-size: var(--fs-20); } }
+}
+
+// ---------- Секції під каталогом ----------
+.catalog-after {
+  margin-top: var(--sp-80);
+  .home-contact { margin-top: 0; }
+  @media (max-width: 767px) { margin-top: var(--sp-60); }
+}

@@ -1,0 +1,90 @@
+// Каталог — сітка / список товарів (кіт .card-product), порожній стан, пагінація
+.cat-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--sp-16);
+  margin-top: var(--sp-18);
+
+  .catalog--category & { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-16) var(--sp-18); }
+
+  @media (max-width: 1279px) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    .catalog--category & { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-16); }
+  }
+  @media (max-width: 1023px) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  @media (max-width: 767px) {
+    &,
+    .catalog--category & { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-8); }
+    margin-top: var(--sp-16);
+  }
+
+  // ---------- Список (Figma 1239:71051) ----------
+  &--list,
+  .catalog--category &--list { grid-template-columns: minmax(0, 1fr); gap: var(--sp-12); }
+
+  &--list .card-product--row {
+    gap: var(--sp-24);
+    .card-product__main { gap: var(--sp-24); }
+    .card-product__media { width: 140px; height: 110px; padding: var(--sp-8); border-radius: var(--r-10); }
+    .card-product__fav { width: 24px; height: 24px; padding: var(--sp-4); .icon { width: 14px; height: 14px; } }
+    .card-product__body { gap: var(--sp-6); }
+    .card-product__category { font-size: var(--fs-caption); }
+    .card-product__title { font-size: var(--fs-subtitle); line-height: var(--lh-tight); -webkit-line-clamp: 3; }
+    .card-product__more { height: 38px; padding: 0 var(--sp-18); }
+  }
+}
+
+// Заголовок картки в сітці каталогу — 120% (макет)
+.cat-grid .card-product__title { line-height: var(--lh-tight); }
+
+// «Додати до запиту» з підписом (рядок списку)
+.card-product__cart--label {
+  width: auto;
+  height: 38px;
+  gap: var(--sp-6);
+  padding: 0 var(--sp-18);
+  font-size: var(--fs-small-d);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-tight);
+  white-space: nowrap;
+  .icon { width: 16px; height: 16px; }
+}
+
+.cat-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-10);
+  margin-top: var(--sp-18);
+  padding: var(--sp-48) var(--sp-24);
+  border: 1px dashed var(--color-gray-light);
+  border-radius: var(--r-16);
+  text-align: center;
+  &[hidden] { display: none; }
+  &__title { font-size: var(--fs-20); font-weight: var(--fw-medium); color: var(--color-black); }
+  &__text { margin-bottom: var(--sp-8); font-size: var(--fs-14); color: var(--color-gray-dark); }
+}
+
+.cat-pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-16);
+  margin-top: var(--sp-24);
+
+  &[hidden] { display: none; }
+  &__size { justify-content: flex-start; }
+  &__count { margin-left: var(--sp-8); font-size: var(--fs-caption); color: var(--color-gray); }
+  &__nav { margin-left: auto; button { cursor: pointer; } }
+  &__nav[hidden] { display: none; }
+
+  @media (max-width: 767px) {
+    flex-direction: column-reverse;
+    gap: var(--sp-16);
+    margin-top: var(--sp-24);
+    &__size { display: none; }
+    &__nav { margin-inline: auto; }
+  }
+}

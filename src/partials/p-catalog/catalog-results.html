@@ -1,0 +1,32 @@
+{{!-- Обрані фільтри (чіпи) + сітка товарів + пагінація. Параметри: perPage, sizes (рядок через кому не підтримується — 3 опції) --}}
+<div class="cat-chips" data-catalog-chips hidden>
+  <ul class="cat-chips__list" data-chips-list></ul>
+  <button class="cat-chips__reset" type="button" data-filters-reset>Скинути все</button>
+</div>
+<p class="visually-hidden" data-catalog-status aria-live="polite"></p>
+<div class="cat-grid" data-catalog-grid></div>
+<div class="cat-empty" data-catalog-empty hidden>
+  <p class="cat-empty__title">Нічого не знайдено</p>
+  <p class="cat-empty__text">Спробуйте змінити параметри фільтра або пошуковий запит.</p>
+  <button class="btn btn--outline btn--h43" type="button" data-filters-reset>Скинути фільтри</button>
+</div>
+<div class="cat-pager" data-catalog-pager>
+  <div class="pagination-size cat-pager__size">
+    <span>Показувати по:</span>
+    <label class="pagination-size__select">
+      <span data-select-value>{{perPage}}</span>{{{icon "chevron-down-14"}}}
+      <select aria-label="Кількість товарів на сторінці" data-catalog-per-page>
+        <option value="{{perPage}}" selected>{{perPage}}</option><option value="{{perPage2}}">{{perPage2}}</option><option value="{{perPage3}}">{{perPage3}}</option>
+      </select>
+    </label>
+    <span class="cat-pager__count" data-catalog-count></span>
+  </div>
+  <nav class="pagination cat-pager__nav" aria-label="Сторінки каталогу" data-catalog-pagination></nav>
+</div>
+
+<template data-card-tpl="grid">{{> card-product title="__TITLE__" img="" href="./product.html"}}</template>
+<template data-card-tpl="list">{{> card-product variant="row" category="__CAT__" title="__TITLE__" img="" href="./product.html"}}</template>
+<template data-icon-tpl="close">{{{icon "ui-close-11"}}}</template>
+<template data-icon-tpl="check">{{{icon "ui-check-12"}}}</template>
+<template data-icon-tpl="chevron">{{{icon "chevron-down-14"}}}</template>
+<template data-icon-tpl="basket">{{{icon "ui-basket-16"}}}</template>

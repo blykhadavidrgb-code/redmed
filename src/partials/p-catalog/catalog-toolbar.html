@@ -1,0 +1,22 @@
+{{!-- Панель над товарами: пошук, (кнопка «Фільтри» — мобайл), сортування, вигляд сітка/список. Параметри: filters=true --}}
+<div class="cat-toolbar{{#if filters}} cat-toolbar--filters{{/if}}">
+  <form class="search-field cat-toolbar__search" role="search" data-catalog-search>
+    {{{icon "i-search"}}}
+    <input class="search-field__input" type="search" name="q" placeholder="Пошук товару, бренду, категорії" aria-label="Пошук товару в каталозі" autocomplete="off" />
+  </form>
+  {{#if filters}}
+  <button class="cat-toolbar__filters" type="button" data-filters-open aria-controls="catalog-filters" aria-expanded="false">
+    {{{icon "filter"}}}<span>Фільтри</span><span class="cat-toolbar__filters-count" data-filters-count hidden>0</span>
+  </button>
+  {{/if}}
+  <div class="cat-sort" data-catalog-sort>
+    <button class="cat-sort__toggle" type="button" aria-haspopup="listbox" aria-expanded="false" data-sort-toggle>
+      <span data-sort-value>За популярністю</span>{{{icon "chevron-down-14"}}}
+    </button>
+    <ul class="cat-sort__menu" role="listbox" aria-label="Сортування" data-sort-menu></ul>
+  </div>
+  <div class="cat-view" role="group" aria-label="Вигляд списку товарів">
+    <button class="cat-view__btn is-active" type="button" aria-pressed="true" aria-label="Сіткою" data-view="grid">{{{icon "ui-grid-16"}}}</button>
+    <button class="cat-view__btn" type="button" aria-pressed="false" aria-label="Списком" data-view="list">{{{icon "ui-list-16"}}}</button>
+  </div>
+</div>

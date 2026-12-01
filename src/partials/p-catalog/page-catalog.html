@@ -1,1 +1,32 @@
-<!-- page-catalog -->
+{{!-- Каталог (усі напрями) — Figma 2017:114066 / 2042:65596 (напрям: catalog.html?dir=lab), mobile 2017:115588.
+  Логіка: src/js/pages/catalog.js · стилі: src/styles/pages/_catalog.scss --}}
+<div class="catalog" data-catalog="all" data-per-page="20">
+  {{> catalog-crumbs current="Каталог"}}
+
+  <div class="container">
+    <header class="catalog-head">
+      <h1 class="catalog-head__title" data-catalog-title>Каталог товарів</h1>
+      <p class="catalog-head__desc">Професійні рішення для заготівлі, обробки, зберігання та транспортування компонентів крові</p>
+    </header>
+
+    <ul class="catalog-dirs" data-catalog-dirs>
+      <li><a class="catalog-dir" href="./category.html"><img class="catalog-dir__img" src="/src/assets/img/catalog/dir-blood.webp" alt="" width="247" height="180" loading="lazy" /><span class="catalog-dir__title">Обладнання <b>для системи крові</b></span></a></li>
+      <li><a class="catalog-dir" href="./category.html"><img class="catalog-dir__img" src="/src/assets/img/catalog/dir-cold.webp" alt="" width="247" height="180" loading="lazy" /><span class="catalog-dir__title"><b>Холодильне</b> обладнання</span></a></li>
+      <li><a class="catalog-dir" href="./catalog.html?dir=lab"><img class="catalog-dir__img" src="/src/assets/img/catalog/dir-lab.webp" alt="" width="247" height="180" loading="lazy" /><span class="catalog-dir__title"><b>Лабораторне</b> обладнання</span></a></li>
+      <li><a class="catalog-dir" href="./category.html"><img class="catalog-dir__img" src="/src/assets/img/catalog/dir-steril.webp" alt="" width="247" height="180" loading="lazy" /><span class="catalog-dir__title">Обладнання <b>для стерилізації</b></span></a></li>
+      <li><a class="catalog-dir" href="./category.html"><img class="catalog-dir__img" src="/src/assets/img/catalog/dir-transplant.webp" alt="" width="247" height="180" loading="lazy" /><span class="catalog-dir__title">Обладнання <b>для трансплантології</b></span></a></li>
+      <li><a class="catalog-dir" href="./category.html"><img class="catalog-dir__img" src="/src/assets/img/catalog/dir-dental.webp" alt="" width="247" height="180" loading="lazy" /><span class="catalog-dir__title"><b>Стоматологічне</b> обладнання</span></a></li>
+    </ul>
+
+    <section class="catalog-all" aria-labelledby="catalog-all-title" data-catalog-top>
+      <h2 class="catalog-all__title" id="catalog-all-title">Всі товари</h2>
+      {{> catalog-toolbar}}
+      {{> catalog-results perPage="20" perPage2="40" perPage3="60"}}
+    </section>
+  </div>
+</div>
+
+<div class="catalog-after">
+  {{> home-contact}}
+  {{> home-seo}}
+</div>

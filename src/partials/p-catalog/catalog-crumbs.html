@@ -1,0 +1,9 @@
+{{!-- Хлібні крихти каталогу. Параметри: current (поточна сторінка), parent / parentHref (необов'язково). JS може дописати рівень ([data-catalog-crumbs]) --}}
+<nav class="catalog-crumbs container" aria-label="Хлібні крихти">
+  <ol class="catalog-crumbs__list" data-catalog-crumbs>
+    <li class="catalog-crumbs__item"><a class="catalog-crumbs__home" href="./index.html" aria-label="Головна">{{{icon "home-14"}}}</a></li>
+    {{#if catalogLink}}<li class="catalog-crumbs__item">{{{icon "chevron-down-10" class="catalog-crumbs__sep"}}}<a href="./catalog.html">Каталог</a></li>{{/if}}
+    {{#if parent}}<li class="catalog-crumbs__item">{{{icon "chevron-down-10" class="catalog-crumbs__sep"}}}<a href="{{parentHref}}">{{parent}}</a></li>{{/if}}
+    <li class="catalog-crumbs__item" aria-current="page">{{{icon "chevron-down-10" class="catalog-crumbs__sep"}}}<span data-catalog-crumb-current>{{current}}</span></li>
+  </ol>
+</nav>

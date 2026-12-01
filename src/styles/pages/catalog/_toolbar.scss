@@ -1,0 +1,193 @@
+// Каталог — панель: пошук, кнопка фільтрів (мобайл), сортування, вигляд; чіпи обраних фільтрів
+.cat-toolbar {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-8);
+  margin-top: var(--sp-18);
+
+  .catalog-layout__main > & { margin-top: 0; }
+
+  &__search { flex: 0 1 380px; width: auto; height: 36px; margin-right: auto; }
+
+  // «Фільтри» — лише ≤1023px
+  &__filters {
+    position: relative;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    gap: var(--sp-8);
+    height: 38px;
+    padding: 0 var(--sp-18);
+    border-radius: var(--r-round);
+    background: var(--color-red);
+    color: var(--color-white);
+    font-size: var(--fs-14);
+    font-weight: var(--fw-medium);
+    line-height: var(--lh-tight);
+    transition: background var(--transition);
+    .icon { width: 16px; height: 16px; }
+    &:hover { background: var(--color-red-dark); }
+    &:active { background: var(--color-red-darken); }
+  }
+  &__filters-count {
+    position: absolute;
+    top: -6px;
+    right: -2px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 var(--sp-4);
+    border: 2px solid var(--color-white);
+    border-radius: var(--r-round);
+    background: var(--color-blue);
+    font-size: var(--fs-micro);
+    line-height: 1;
+    &[hidden] { display: none; }
+  }
+
+  @media (max-width: 1023px) {
+    &--filters { flex-wrap: wrap; }
+    &--filters &__search { flex: 1 1 100%; margin-right: 0; }
+    &__filters { display: inline-flex; flex: 1 1 0; }
+    &--filters .cat-sort { flex: 1 1 0; }
+    &--filters .cat-sort__toggle { width: 100%; }
+  }
+  @media (max-width: 767px) {
+    gap: var(--sp-8);
+    margin-top: var(--sp-16);
+    &__search { flex: 1 1 0; height: 38px; }
+    &--filters &__search { margin-bottom: var(--sp-4); }
+    &__filters { height: 38px; font-size: var(--fs-15); }
+    .cat-view { display: none; }
+  }
+}
+
+// ---------- Сортування ----------
+.cat-sort {
+  position: relative;
+  flex-shrink: 0;
+
+  &__toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--sp-6);
+    height: 38px;
+    padding: 0 var(--sp-16) 0 var(--sp-17);
+    border: 1px solid var(--color-gray-light);
+    border-radius: var(--r-round);
+    background: var(--color-white);
+    font-size: var(--fs-caption);
+    font-weight: var(--fw-medium);
+    line-height: var(--lh-tight);
+    color: var(--color-black);
+    white-space: nowrap;
+    transition: border-color var(--transition);
+    .icon { width: 14px; height: 14px; color: var(--color-gray); transition: transform var(--transition); }
+    &:hover { border-color: var(--color-gray-50); }
+  }
+  &.is-open &__toggle { border-color: var(--color-red); .icon { transform: rotate(180deg); color: var(--color-red); } }
+
+  &__menu {
+    position: absolute;
+    top: calc(100% + var(--sp-6));
+    right: 0;
+    z-index: 20;
+    display: none;
+    min-width: 100%;
+    padding: var(--sp-6);
+    border: 1px solid var(--color-gray-light);
+    border-radius: var(--r-16);
+    background: var(--color-white);
+    box-shadow: var(--shadow-popup-10);
+  }
+  &.is-open &__menu { display: block; }
+
+  &__option {
+    display: block;
+    width: 100%;
+    padding: var(--sp-10) var(--sp-12);
+    border-radius: var(--r-10);
+    font-size: var(--fs-caption-l);
+    line-height: var(--lh-tight);
+    text-align: left;
+    white-space: nowrap;
+    color: var(--color-dark);
+    transition: background var(--transition), color var(--transition);
+    &:hover { background: var(--color-gray-lighter-2); }
+    &.is-active { color: var(--color-red); background: var(--color-red-lighter-50); }
+  }
+
+  @media (max-width: 767px) {
+    &__toggle { height: 38px; font-size: var(--fs-14); font-weight: var(--fw-regular); padding: 0 var(--sp-16); }
+    &__option { font-size: var(--fs-14); }
+  }
+}
+
+// ---------- Вигляд сітка / список ----------
+.cat-view {
+  display: flex;
+  flex-shrink: 0;
+  height: 38px;
+  padding: var(--sp-2);
+  border: 1px solid var(--color-gray-light);
+  border-radius: var(--r-round);
+  background: var(--color-white);
+
+  &__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: var(--r-round);
+    color: var(--color-gray);
+    transition: background var(--transition), color var(--transition);
+    .icon { width: 16px; height: 16px; }
+    .icon path { fill: currentColor; }
+    &:hover { color: var(--color-dark); }
+    &.is-active { background: var(--color-red-lighter); color: var(--color-red); }
+  }
+}
+
+// ---------- Чіпи обраних фільтрів ----------
+.cat-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-8);
+  margin-top: var(--sp-18);
+
+  &[hidden] { display: none; }
+  &__list { display: contents; }
+  &__reset {
+    padding: var(--sp-4) var(--sp-8);
+    font-size: var(--fs-caption-l);
+    line-height: var(--lh-tight);
+    color: var(--color-gray-darken);
+    transition: color var(--transition);
+    &:hover { color: var(--color-red); }
+  }
+  @media (max-width: 767px) { margin-top: var(--sp-12); }
+}
+
+.cat-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-6);
+  height: 32px;
+  padding: 0 var(--sp-12) 0 var(--sp-16);
+  border: 1px solid var(--color-gray-light);
+  border-radius: var(--r-round);
+  background: var(--color-white);
+  font-size: var(--fs-caption-l);
+  line-height: var(--lh-tight);
+  color: var(--color-gray-darken);
+  transition: border-color var(--transition), color var(--transition);
+  .icon { width: 11px; height: 11px; color: var(--color-gray); transition: color var(--transition); }
+  &:hover { border-color: var(--color-red-light); color: var(--color-black); .icon { color: var(--color-red); } }
+  // Останній доданий (бренд) — підсвічений, як у макеті
+  li:last-child > & { color: var(--color-black); .icon { color: var(--color-red); } }
+}

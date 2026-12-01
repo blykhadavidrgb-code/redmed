@@ -1,1 +1,8 @@
-// Сторінкові стилі: catalog
+// =====================================================
+// Сторінкові стилі: каталог (catalog.html) і категорія (category.html)
+// Figma «Каталог» 1239:70515. Картки товарів — кіт .card-product, пагінація — кіт .pagination
+// =====================================================
+@use 'catalog/head';
+@use 'catalog/toolbar';
+@use 'catalog/filters';
+@use 'catalog/grid';

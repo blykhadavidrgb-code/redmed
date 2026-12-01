@@ -1,0 +1,60 @@
+{{!-- Фільтри категорії: десктоп — сайдбар (зміни застосовуються одразу), ≤1023px — шторка знизу
+  (Figma 1157:59624): «Застосувати» / «Закрити» / «Скинути все». Опції чекбоксів рендерить catalog.js з catalog-data.js --}}
+<aside class="cat-filters" id="catalog-filters" data-catalog-filters aria-label="Фільтри">
+  <div class="cat-filters__overlay" data-filters-close aria-hidden="true"></div>
+  <div class="cat-filters__panel" role="dialog" aria-modal="false" aria-labelledby="cat-filters-title" tabindex="-1">
+    <span class="cat-filters__handle" aria-hidden="true"></span>
+    <div class="cat-filters__head">
+      <h2 class="cat-filters__title" id="cat-filters-title">Фільтри <span class="counter" data-filters-count hidden>0</span></h2>
+      <button class="cat-filters__reset" type="button" data-filters-reset>Скинути все</button>
+    </div>
+    <form class="cat-filters__body" data-filters-form novalidate>
+      <div class="cat-fgroup is-open" data-accordion-item>
+        <button class="cat-fgroup__head is-open" type="button" data-accordion-trigger aria-expanded="true">Виробники{{{icon "ui-chevron-up-20"}}}</button>
+        <div class="cat-fgroup__panel accordion__panel" data-accordion-panel><div class="cat-fgroup__inner" data-filter-options="brand"></div></div>
+      </div>
+      <div class="cat-fgroup is-open" data-accordion-item>
+        <button class="cat-fgroup__head is-open" type="button" data-accordion-trigger aria-expanded="true">Модифікація контейнера{{{icon "ui-chevron-up-20"}}}</button>
+        <div class="cat-fgroup__panel accordion__panel" data-accordion-panel><div class="cat-fgroup__inner" data-filter-options="container"></div></div>
+      </div>
+      <div class="cat-fgroup is-open" data-accordion-item>
+        <button class="cat-fgroup__head is-open" type="button" data-accordion-trigger aria-expanded="true">Пристрій для вакуумних пробірок{{{icon "ui-chevron-up-20"}}}</button>
+        <div class="cat-fgroup__panel accordion__panel" data-accordion-panel><div class="cat-fgroup__inner" data-filter-options="port"></div></div>
+      </div>
+      <div class="cat-fgroup" data-accordion-item>
+        <button class="cat-fgroup__head" type="button" data-accordion-trigger aria-expanded="false">Максимальна відцентрова сила{{{icon "ui-chevron-up-20"}}}</button>
+        <div class="cat-fgroup__panel accordion__panel" data-accordion-panel hidden><div class="cat-fgroup__inner" data-filter-options="force"></div></div>
+      </div>
+      <div class="cat-fgroup is-open" data-accordion-item>
+        <button class="cat-fgroup__head is-open" type="button" data-accordion-trigger aria-expanded="true">Максимальна швидкість (кіл-сть об/хв){{{icon "ui-chevron-up-20"}}}</button>
+        <div class="cat-fgroup__panel accordion__panel" data-accordion-panel>
+          <div class="cat-fgroup__inner cat-fgroup__inner--range">
+            <label class="cat-num"><span class="cat-num__pre">від</span><input class="cat-num__input" type="text" inputmode="numeric" name="speedFrom" placeholder="5 000" aria-label="Швидкість від, об/хв" /></label>
+            <label class="cat-num"><span class="cat-num__pre">до</span><input class="cat-num__input" type="text" inputmode="numeric" name="speedTo" placeholder="18 000" aria-label="Швидкість до, об/хв" /></label>
+          </div>
+        </div>
+      </div>
+      <div class="cat-fgroup is-open" data-accordion-item>
+        <button class="cat-fgroup__head is-open" type="button" data-accordion-trigger aria-expanded="true">Вартість товару{{{icon "ui-chevron-up-20"}}}</button>
+        <div class="cat-fgroup__panel accordion__panel" data-accordion-panel>
+          <div class="cat-fgroup__inner cat-fgroup__inner--price">
+            <div class="cat-fgroup__row">
+              <label class="cat-num"><span class="cat-num__pre">від</span><input class="cat-num__input" type="text" inputmode="numeric" name="priceFrom" placeholder="50 000" aria-label="Ціна від, ₴" /><span class="cat-num__unit">₴</span></label>
+              <label class="cat-num"><span class="cat-num__pre">до</span><input class="cat-num__input" type="text" inputmode="numeric" name="priceTo" placeholder="12 000 000" aria-label="Ціна до, ₴" /><span class="cat-num__unit">₴</span></label>
+            </div>
+            <div class="cat-slider" data-price-slider>
+              <span class="cat-slider__track" aria-hidden="true"><span class="cat-slider__fill" data-slider-fill></span></span>
+              <input class="cat-slider__input" type="range" min="50000" max="12000000" step="10000" value="50000" aria-label="Мінімальна ціна" data-slider-min />
+              <input class="cat-slider__input" type="range" min="50000" max="12000000" step="10000" value="12000000" aria-label="Максимальна ціна" data-slider-max />
+            </div>
+            <div class="cat-slider__legend"><span>50 тис</span><span>12 000 000 млн</span></div>
+          </div>
+        </div>
+      </div>
+    </form>
+    <div class="cat-filters__foot">
+      <button class="btn btn--outline btn--h51 btn--fs16" type="button" data-filters-close>Закрити</button>
+      <button class="btn btn--fill btn--h51 btn--fs16" type="button" data-filters-apply>Застосувати</button>
+    </div>
+  </div>
+</aside>
