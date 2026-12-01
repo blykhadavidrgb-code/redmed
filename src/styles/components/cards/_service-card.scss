@@ -145,7 +145,7 @@
     &__content { flex: 1 1 0; min-width: 0; justify-content: space-between; padding: var(--sp-12) 0; }
     &__title { font-size: var(--fs-text); b { display: inline !important; color: var(--color-dark) !important; } }
     &__desc { display: none; }
-    &__more { font-size: var(--fs-caption-l); line-height: normal; white-space: normal; }
+    &__more { display: inline; font-size: var(--fs-caption-l); line-height: normal; white-space: normal; .icon { display: inline-block; vertical-align: middle; margin-left: var(--sp-2); } }
 
     &:hover, &.is-hover, &:active, &.is-active {
       border-color: var(--color-gray-light);

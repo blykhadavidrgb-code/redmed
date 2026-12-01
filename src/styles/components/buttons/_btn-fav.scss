@@ -1,0 +1,42 @@
+@use 'mixins' as *;
+
+// =====================================================
+// .btn-fav — мала кругла кнопка «Вибране» 30px (Figma «Btn icon / Small»)
+//   <button class="btn-fav" aria-pressed="false" data-toggle-pressed>
+//     {{{icon "i-heart" class="btn-fav__off"}}}{{{icon "heart-fill-16" class="btn-fav__on"}}}</button>
+//   Default: серце gray → Hover: gray-dark → Active (.is-active / aria-pressed="true"): заповнене синє.
+// =====================================================
+
+.btn-fav {
+  @include reset;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--color-gray-light);
+  border-radius: var(--r-round);
+  background-color: var(--color-white);
+  color: var(--color-gray);
+  transition: color var(--transition), opacity var(--transition);
+
+  &__on {
+    display: none;
+    color: var(--color-blue);
+  }
+
+  @include hover { color: var(--color-gray-dark); }
+
+  @mixin pressed {
+    .btn-fav__off { display: none; }
+    .btn-fav__on { display: block; }
+  }
+  @include active { @include pressed; }
+  &[aria-pressed='true'] { @include pressed; }
+
+  @include disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}

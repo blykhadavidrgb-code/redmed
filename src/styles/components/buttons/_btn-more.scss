@@ -1,0 +1,33 @@
+@use 'mixins' as *;
+
+// =====================================================
+// .btn-more — «Показати більше / менше» (Figma «Btn відкрити»)
+//   Small Medium 14 Black + шеврон 14 (gray) → Hover/Active: текст і шеврон red.
+//   .is-open — шеврон догори. JS: [data-more-toggle] змінює текст і aria-expanded.
+//   <button class="btn-more" data-more-toggle data-label-open="Показати менше">
+//     <span class="btn-more__label">Показати більше</span>{{{icon "chevron-down-14" class="btn-more__icon"}}}</button>
+// =====================================================
+
+.btn-more {
+  @include text-btn;
+  gap: var(--sp-6);
+  color: var(--color-black);
+  font-size: var(--fs-14);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-120);
+
+  .icon { color: var(--color-gray); }
+
+  &.is-open .icon { transform: rotate(180deg); }
+
+  @include hover {
+    color: var(--color-red);
+    .icon { color: var(--color-red); }
+  }
+  @include active {
+    color: var(--color-red);
+    .icon { color: var(--color-red); }
+  }
+
+  @include text-btn-nested;
+}

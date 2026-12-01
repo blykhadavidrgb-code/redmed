@@ -1,0 +1,62 @@
+@use 'mixins' as *;
+
+// =====================================================
+// .link-contact — телефон / пошта з червоною іконкою (Figma «Контакт / Посилання»)
+//   Іконка 14 (phone-14 / mail-14) + Small Medium 14/150% Black, gap 6.
+//   --service — іконка 16 (phone-16 / mail-16), gap 8 (Figma «Контакт / Сервіс»)
+//   Hover: текст red → Active: текст та іконка red-darken → Disabled 50%
+//
+// .link-contact-lg — великі контакти (Figma «Контакт / Великий»)
+//   Medium 32 (телефон) · --email Medium 24. Black → red → red-darken.
+// =====================================================
+
+.link-contact {
+  @include reset;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-6);
+  color: var(--color-black);
+  font-size: var(--fs-14);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-150);
+  white-space: nowrap;
+  transition: color var(--transition), opacity var(--transition);
+
+  .icon {
+    flex-shrink: 0;
+    color: var(--color-red);
+    transition: color var(--transition);
+  }
+
+  &--service { gap: var(--sp-8); }
+
+  @include hover { color: var(--color-red); }
+  @include active {
+    color: var(--color-red-darken);
+    .icon { color: var(--color-red-darken); }
+  }
+  @include disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.link-contact-lg {
+  @include reset;
+  display: inline-block;
+  color: var(--color-black);
+  font-size: var(--fs-h4-s);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-120);
+  white-space: nowrap;
+  transition: color var(--transition), opacity var(--transition);
+
+  &--email { font-size: var(--fs-h6); }
+
+  @include hover { color: var(--color-red); }
+  @include active { color: var(--color-red-darken); }
+  @include disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}

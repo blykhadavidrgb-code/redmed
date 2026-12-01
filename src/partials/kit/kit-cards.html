@@ -1,1 +1,230 @@
 <!-- kit-cards: демо компонентів групи cards -->
+
+<div class="kit-block">
+  <p class="kit-block__title">Карточка товару · card-product</p>
+  <p class="kit-block__desc">Варіанти: стандартна (240), компактна, велика мобільна, мобільна (169), рядок. Сердечко і кошик — перемикачі (клікабельні). Hover: тінь, збільшення фото, червоний заголовок.</p>
+  <div class="kit-states">
+    <span class="kit-states__label">Default</span>
+    <span class="kit-states__label">Hover</span>
+    <span class="kit-states__label">Active (в обраному + у запиті)</span>
+    <span class="kit-states__label">Ціна / бейдж</span>
+    {{> card-product title="Поворотно-відкидний ротор (90 º) 11805 зі аеродинамічним щитом" img="/src/assets/img/products/rotor-11805.png"}}
+    {{> card-product title="Поворотно-відкидний ротор (90 º) 11805 зі аеродинамічним щитом" img="/src/assets/img/products/rotor-11805.png" class="is-hover"}}
+    {{> card-product title="Поворотно-відкидний ротор (90 º) 11805 зі аеродинамічним щитом" img="/src/assets/img/products/rotor-11805.png" fav=true inRequest=true}}
+    {{> card-product title="Центрифуга для банків крові SIGMA 8KBS" img="/src/assets/img/products/centrifuge-sigma.png" badge="Новинка" priceRequest=true}}
+  </div>
+  <div class="kit-cards-grid" style="--kit-card-w: 240px; margin-top: var(--sp-28)">
+    <div class="kit-cards-grid__cell"><span class="kit-cards-grid__label">Компактна</span>{{> card-product variant="compact" title="Центрифуга для банків крові SIGMA 6-16КS на 4 стакани по 1000 мл. для четверних контейнерів з кров’ю" img="/src/assets/img/products/centrifuge-sigma-6-16ks.png"}}</div>
+    <div class="kit-cards-grid__cell"><span class="kit-cards-grid__label">Велика мобільна</span>{{> card-product variant="large" title="Центрифуга для банків крові SIGMA 6-16КS на 4 стакани по 1000 мл. для четверних контейнерів з кров’ю" img="/src/assets/img/products/centrifuge-sigma-6-16ks.png" price="3 100 000 ₴"}}</div>
+    <div class="kit-cards-grid__cell" style="max-width: 169px"><span class="kit-cards-grid__label">Мобільна (169)</span>{{> card-product variant="mobile" title="Поворотно-відкидний ротор (90 º) 11805 зі аеродинамічним щитом" img="/src/assets/img/products/rotor-11805.png"}}</div>
+  </div>
+  <div style="max-width: 648px; margin-top: var(--sp-24)">
+    <span class="kit-cards-grid__label">Рядок (648)</span>
+    {{> card-product variant="row" category="Холодильне обладнання" title="Термосумка на 10 л для перевезення вакцин" img="/src/assets/img/products/thermobag-10l.png"}}
+  </div>
+</div>
+
+<div class="kit-block">
+  <p class="kit-block__title">Вибране / Товар · card-fav</p>
+  <p class="kit-block__desc">Desktop (684) / Mobile (≤767px перебудовується в колонку). «Додати до запиту» — перемикач, кошик видаляє картку.</p>
+  <div style="display: grid; gap: var(--sp-16); max-width: 684px">
+    {{> card-fav title="Холодильник медичний HYC-68" img="/src/assets/img/products/centrifuge-sigma.png"}}
+    {{> card-fav title="Холодильник медичний HYC-68" img="/src/assets/img/products/centrifuge-sigma.png" inRequest=true}}
+  </div>
+</div>
+
+<div class="kit-block">
+  <p class="kit-block__title">Товар у кошику · card-cart</p>
+  <p class="kit-block__desc">З ціною / без ціни / Disabled. На мобайлі — кількість, ціна і видалення під назвою. Лічильник працює.</p>
+  <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 539px), 539px)); gap: var(--sp-16) var(--sp-40)">
+    {{#> card-cart title="Центрифуга для банків крові SIGMA 8KВS на 6 стаканів для 12-ти потрійних контейнерів" img="/src/assets/img/products/centrifuge-sigma.png" price="3 100 000 ₴"}}<span class="card-option">6-16КS</span><span class="card-option is-active">8KBS</span>{{/card-cart}}
+    {{#> card-cart title="Центрифуга для банків крові SIGMA 8KВS на 6 стаканів для 12-ти потрійних контейнерів" img="/src/assets/img/products/centrifuge-sigma.png" price="3 100 000 ₴" class="is-disabled"}}<span class="card-option">6-16КS</span><span class="card-option is-active">8KBS</span>{{/card-cart}}
+    {{#> card-cart title="Центрифуга для банків крові SIGMA 8KВS на 6 стаканів для 12-ти потрійних/четверних контейнерів з кров’ю" img="/src/assets/img/products/centrifuge-sigma.png"}}<span class="card-option">6-16КS</span><span class="card-option is-active">8KBS</span>{{/card-cart}}
+    {{#> card-cart title="Центрифуга для банків крові SIGMA 8KВS на 6 стаканів для 12-ти потрійних/четверних контейнерів з кров’ю" img="/src/assets/img/products/centrifuge-sigma.png" class="is-disabled"}}<span class="card-option">6-16КS</span><span class="card-option is-active">8KBS</span>{{/card-cart}}
+  </div>
+</div>
+
+<div class="kit-block">
+  <p class="kit-block__title">Інформація про товар · card-product-info</p>
+  <p class="kit-block__desc">Статус, мін. замовлення, опції (клікабельні), ціна, дії. Ширина 700 на десктопі, гумова.</p>
+  <div style="max-width: 700px">
+    {{> card-product-info title="Центрифуга для банків крові SIGMA 8KВS на 6 стаканів для 12-ти потрійних/четверних контейнерів з кров’ю" sku="10954" country="Німеччина" model="8KBS" container="Потрійні/четверні" price="3 100 000 ₴"}}
+  </div>
+  <div class="kit-row" style="margin-top: var(--sp-20)">
+    <span class="card-chip-min">Мін. замовлення для обладнання: <b>1шт.</b></span>
+    <span class="card-chip-min">Мін. замовлення для матеріалів: <b>50шт.</b></span>
+    <span class="card-status">В наявності</span>
+  </div>
+</div>
+
+<div class="kit-block">
+  <p class="kit-block__title">Product (hero) · card-hero-product</p>
+  <p class="kit-block__desc">Міні-картка напряму з червоною круглою стрілкою (332). Hover: тінь, стрілка обертається.</p>
+  <div class="kit-cards-grid" style="--kit-card-w: 332px">
+    <div class="kit-cards-grid__cell"><span class="kit-cards-grid__label">Default</span>{{> card-hero-product accent="Холодильники" title="для зберігання крові"}}</div>
+    <div class="kit-cards-grid__cell"><span class="kit-cards-grid__label">Hover</span>{{> card-hero-product accent="Холодильники" title="для зберігання крові" class="is-hover"}}</div>
+  </div>
+</div>
+
+<div class="kit-block">
+  <p class="kit-block__title">Напрям / Картка · card-direction</p>
+  <p class="kit-block__desc">461×480 (пропорція зберігається). Hover: червона рамка, кола, фото збільшується. Мобайл (≤767): фото зверху, текст знизу.</p>
+  <div class="kit-cards-grid" style="--kit-card-w: 461px">
+    <div class="kit-cards-grid__cell"><span class="kit-cards-grid__label">Default</span>{{> card-direction title="Холодильне обладнання<br />та системи дистанційного температурного моніторингу" img="/src/assets/img/cards/direction-fridges.png"}}</div>
+    <div class="kit-cards-grid__cell"><span class="kit-cards-grid__label">Hover</span>{{> card-direction title="Холодильне обладнання<br />та системи дистанційного температурного моніторингу" img="/src/assets/img/cards/direction-blood.png" class="is-hover"}}</div>
+  </div>
+</div>
+
+<div class="kit-block">
+  <p class="kit-block__title">Сервіс / Картка · card-service</p>
+  <p class="kit-block__desc">Широка (461×480) і вузька (342×480). Hover: червона рамка, акцент заголовка червоний, кола. Мобайл: горизонтальна, Active — червоне посилання.</p>
+  <div class="kit-cards-grid" style="--kit-card-w: 461px">
+    <div class="kit-cards-grid__cell"><span class="kit-cards-grid__label">Широка · Default</span>{{> card-service accent="Кваліфікований" title="ремонт обладнання" text="Усунення поломок<br />з <b>оригінальними</b> запчастинами" img="/src/assets/img/cards/service-repair.png"}}</div>
+    <div class="kit-cards-grid__cell"><span class="kit-cards-grid__label">Широка · Hover</span>{{> card-service accent="Діагностика" title="та профілактика" text="<b>Планові огляди</b> та тестування<br />медичного обладнання" img="/src/assets/img/cards/service-monitoring.png" class="is-hover"}}</div>
+  </div>
+  <div class="kit-cards-grid" style="--kit-card-w: 342px; margin-top: var(--sp-24)">
+    <div class="kit-cards-grid__cell"><span class="kit-cards-grid__label">Вузька · Default</span>{{> card-service narrow=true accent="Екстрена" title="підтримка наших клієнтів" text="<b>Швидкий виїзд</b> для відновлення роботи обладнання" img="/src/assets/img/cards/service-emergency.png"}}</div>
+    <div class="kit-cards-grid__cell"><span class="kit-cards-grid__label">Вузька · Hover</span>{{> card-service narrow=true accent="Діагностика" title="та профілактика" text="<b>Планові огляди</b> та тестування<br />медичного обладнання" img="/src/assets/img/cards/service-emergency.png" class="is-hover"}}</div>
+  </div>
+</div>
+
+<div class="kit-block">
+  <p class="kit-block__title">Перевага / Картка · card-advantage</p>
+  <p class="kit-block__desc">287 завширшки. Hover: фото збільшується (130 → 160), затемнення зникає.</p>
+  <div class="kit-cards-grid" style="--kit-card-w: 287px">
+    <div class="kit-cards-grid__cell"><span class="kit-cards-grid__label">Default</span>{{> card-advantage title="Галузева експертиза" text="<b>Допомагаємо підібрати</b><br />обладнання під конкретні<br />задачі вашого закладу" img="/src/assets/img/cards/advantage-expertise.jpg"}}</div>
+    <div class="kit-cards-grid__cell"><span class="kit-cards-grid__label">Hover</span>{{> card-advantage title="Офіційний дистриб'ютор" text="Працюємо напряму<br />з виробниками — гарантуємо<br /><b>оригінальність та сертифікацію</b>" img="/src/assets/img/cards/advantage-certificates.jpg" class="is-hover"}}</div>
+  </div>
+</div>
+
+<div class="kit-block">
+  <p class="kit-block__title">Крок / Картка · card-step</p>
+  <p class="kit-block__desc">Фігурна картка 254×365. Hover: червоний контур, кола і світіння. Мобайл — горизонтальна.</p>
+  <div class="kit-cards-grid" style="--kit-card-w: 254px">
+    <div class="kit-cards-grid__cell"><span class="kit-cards-grid__label">Default</span>{{> card-step num="2" title="Діагностика" text="Протягом <b>7 днів</b> проводимо діагностику обладнання"}}</div>
+    <div class="kit-cards-grid__cell"><span class="kit-cards-grid__label">Hover</span>{{> card-step num="3" title="Узгодження" text="Надсилаємо<br /><b>акт обстеження</b><br />з висновками<br />та вартістю робіт" class="is-hover"}}</div>
+  </div>
+</div>
+
+<div class="kit-block">
+  <p class="kit-block__title">Стаття · card-article</p>
+  <p class="kit-block__desc">V1 велика (650), V2 горизонтальна (634), V3 новина (424), новина-рядок (mobile V2, 366), V4 міні (432). Hover: тінь, фото збільшується, заголовок червоний.</p>
+  <div class="kit-cards-grid" style="--kit-card-w: 634px">
+    <div class="kit-cards-grid__cell"><span class="kit-cards-grid__label">V1 · Default</span>{{> card-article tag="Спеціалісту" title="Як правильно обирати контейнери для взяття донорської крові" excerpt="Вибір контейнерів для донорської крові безпосередньо впливає на безпеку заготівлі, якість збереження компонентів та зручність роботи медичного персоналу. У статті розглядаємо, на що звертати увагу при підборі." img="/src/assets/img/cards/article-blood-bags.jpg"}}</div>
+    <div class="kit-cards-grid__cell"><span class="kit-cards-grid__label">V1 · Hover</span>{{> card-article tag="Спеціалісту" title="Як правильно обирати контейнери для взяття донорської крові" excerpt="Вибір контейнерів для донорської крові безпосередньо впливає на безпеку заготівлі, якість збереження компонентів та зручність роботи медичного персоналу." img="/src/assets/img/cards/article-blood-bags.jpg" class="is-hover"}}</div>
+    <div class="kit-cards-grid__cell"><span class="kit-cards-grid__label">V2 · горизонтальна</span>{{> card-article variant="horizontal" tag="Стаття" title="Температурний режим зберігання крові: що потрібно знати лабораторії" excerpt="Пояснюємо, чому точний контроль температури критично важливий для збереження компонентів крові та як обрати відповідне обладнання." img="/src/assets/img/cards/article-lab-fridge.jpg"}}</div>
+  </div>
+  <div class="kit-cards-grid" style="--kit-card-w: 424px; margin-top: var(--sp-24)">
+    <div class="kit-cards-grid__cell"><span class="kit-cards-grid__label">V3 · новина</span>{{> card-article variant="news" tag="Новини" title="Постачання морозильників −80°C до обласного центру крові" excerpt="Нове холодильне та морозильне обладнання для зберігання компонентів крові вже доступне для замовлення." date="14 квітня 2026" img="/src/assets/img/cards/article-blood-bags.jpg"}}</div>
+    <div class="kit-cards-grid__cell"><span class="kit-cards-grid__label">V3 · Hover</span>{{> card-article variant="news" tag="Новини" title="Постачання морозильників −80°C до обласного центру крові" excerpt="Нове холодильне та морозильне обладнання для зберігання компонентів крові вже доступне для замовлення." date="14 квітня 2026" img="/src/assets/img/cards/article-blood-bags.jpg" class="is-hover"}}</div>
+    <div class="kit-cards-grid__cell"><span class="kit-cards-grid__label">Новина-рядок (mobile V2)</span>{{> card-article variant="news-row" tag="Новини" title="РЕДМЕД презентував нові рішення для центрів крові на медичній конференції" date="14 квітня 2026" img="/src/assets/img/cards/article-lab-fridge.jpg"}}</div>
+    <div class="kit-cards-grid__cell"><span class="kit-cards-grid__label">V4 · міні</span>{{> card-article variant="mini" title="Онлайн-курси, які стосуються трансфузіології та гематології" img="/src/assets/img/cards/article-thumb-courses.png"}}{{> card-article variant="mini" title="Наукова література" img="/src/assets/img/cards/article-thumb-literature.png" class="is-hover"}}</div>
+  </div>
+</div>
+
+<div class="kit-block">
+  <p class="kit-block__title">Документи · card-doc-file, card-doc, card-section-title</p>
+  <p class="kit-block__desc">Буклет: Default / Hover (Завантажити) / Locked / Locked Hover (Надіслати запит). Рядок документа: Default / Hover / Active / Disabled.</p>
+  {{> card-section-title title="Заводська документація" note="(доступно тільки за запитом)"}}
+  <div class="kit-cards-grid" style="--kit-card-w: 149px; margin: var(--sp-20) 0 var(--sp-28)">
+    {{> card-doc-file title="Буклет SIGMA 8KBS"}}
+    {{> card-doc-file title="Буклет SIGMA 8KBS" class="is-hover"}}
+    {{> card-doc-file title="Буклет SIGMA 8KBS" locked=true}}
+    {{> card-doc-file title="Буклет SIGMA 8KBS" locked=true class="is-hover"}}
+  </div>
+  <div class="kit-states" style="grid-template-columns: repeat(2, minmax(300px, 604px))">
+    <span class="kit-states__label">Default</span>
+    <span class="kit-states__label">Hover</span>
+    {{> card-doc title="Паспорт медичного обладнання"}}
+    {{> card-doc title="Паспорт медичного обладнання" class="is-hover"}}
+    <span class="kit-states__label">Active</span>
+    <span class="kit-states__label">Disabled</span>
+    {{> card-doc title="Паспорт медичного обладнання" class="is-active"}}
+    {{> card-doc title="Паспорт медичного обладнання" class="is-disabled"}}
+  </div>
+</div>
+
+<div class="kit-block">
+  <p class="kit-block__title">Відгук · card-review</p>
+  <p class="kit-block__desc">Desktop 391 / Mobile 310 (менші відступи, текст 13, менші лапки).</p>
+  <div class="kit-cards-grid" style="--kit-card-w: 391px">
+    {{> card-review name="Тетяна Мороз" role="завідувачка лабораторії" org="[Назва лабораторії]" text="Обладнання працює стабільно вже понад рік, жодних нарікань. Сервісна служба REDMED оперативно проконсультувала при встановленні."}}
+  </div>
+</div>
+
+<div class="kit-block">
+  <p class="kit-block__title">Звʼязатися з фахівцем · card-specialist</p>
+  <p class="kit-block__desc">Кругла кнопка дзвінка (згорнутий стан) і розгорнута картка (511).</p>
+  <div class="kit-row" style="align-items: flex-start">
+    <button class="card-specialist-call" type="button" aria-label="Звʼязатися з фахівцем">{{{icon "phone-21"}}}</button>
+    <button class="card-specialist-call is-hover" type="button" aria-label="Звʼязатися з фахівцем">{{{icon "phone-21"}}}</button>
+    {{> card-specialist name="Олена" role="Відділ продажу холодильного обладнання" phone="+38 (067) 363-80-10" email="sales@redmedua.com"}}
+  </div>
+</div>
+
+<div class="kit-block">
+  <p class="kit-block__title">Відділ / Картка · card-dept</p>
+  <p class="kit-block__desc">Desktop: картка 426 з рамкою. Mobile (≤767): рядок з нижньою лінією.</p>
+  <div class="kit-cards-grid" style="--kit-card-w: 426px">
+    {{> card-dept title="Відділ продажу стерилізаційного обладнання" phone="+38 (050) 355-10-28" phone2="+38 (067) 343-58-57" email="fs.ukraine@gmail.com" email2="avtoclav@redmedua.com"}}
+    {{> card-dept title="Відділ продажу лабораторного обладнання" phone="+38 (067) 343-58-57" messengers=true email="mk@redmedua.com" email2="lab@redmedua.com" email3="lab2@redmedua.com"}}
+    {{> card-dept title="Відділ логістики" phone="+38 (096) 600-90-40" messengers=true email="logistics@redmedua.com"}}
+  </div>
+</div>
+
+<div class="kit-block">
+  <p class="kit-block__title">Виробник / Картка · card-maker</p>
+  <p class="kit-block__desc">Default / Hover (на мобайлі — Active). Логотип — плейсхолдер або зображення.</p>
+  <div class="kit-cards-grid" style="--kit-card-w: 424px">
+    <div class="kit-cards-grid__cell"><span class="kit-cards-grid__label">Default</span>{{> card-maker name="Airtraq" country="Іспанія" flag="pl"}}</div>
+    <div class="kit-cards-grid__cell"><span class="kit-cards-grid__label">Hover / Active</span>{{> card-maker name="Airtraq" country="Іспанія" flag="pl" class="is-hover"}}</div>
+    <div class="kit-cards-grid__cell"><span class="kit-cards-grid__label">З логотипом</span>{{> card-maker name="Sigma" country="Німеччина" flagIcon="flag-de" logo="/src/assets/img/cards/logos/sigma.png"}}</div>
+  </div>
+</div>
+
+<div class="kit-block">
+  <p class="kit-block__title">Обладнання / Картка · card-equipment</p>
+  <p class="kit-block__desc">321 завширшки на сірому фоні.</p>
+  <div class="kit-cards-grid kit-cards-grid--gray" style="--kit-card-w: 321px">
+    <div class="kit-cards-grid__cell"><span class="kit-cards-grid__label">Default</span>{{> card-equipment title="Контейнери<br />для заготівлі крові" brands="Jiaxing Tianhe, RAVIMED"}}</div>
+    <div class="kit-cards-grid__cell"><span class="kit-cards-grid__label">Hover</span>{{> card-equipment title="Контейнери<br />для заготівлі крові" brands="Jiaxing Tianhe, RAVIMED" class="is-hover"}}</div>
+    <div class="kit-cards-grid__cell"><span class="kit-cards-grid__label">Active</span>{{> card-equipment title="Контейнери<br />для заготівлі крові" brands="Jiaxing Tianhe, RAVIMED" class="is-active"}}</div>
+    <div class="kit-cards-grid__cell"><span class="kit-cards-grid__label">Disabled</span>{{> card-equipment title="Контейнери<br />для заготівлі крові" brands="Jiaxing Tianhe, RAVIMED" class="is-disabled"}}</div>
+  </div>
+</div>
+
+<div class="kit-block">
+  <p class="kit-block__title">Рейтинг Google · card-rating</p>
+  <p class="kit-block__desc">Розміри L (десктоп) / M (мобайл «Про компанію») / S (мобайл). Клікабельний.</p>
+  <div class="kit-row" style="gap: var(--sp-48)">
+    {{> card-rating}}
+    {{> card-rating size="m"}}
+    {{> card-rating size="s"}}
+  </div>
+</div>
+
+<div class="kit-block">
+  <p class="kit-block__title">Contact Card · card-contact</p>
+  <p class="kit-block__desc">Картки контактів на темному фоні (332): телефон / пошта / адреса.</p>
+  <div class="kit-cards-grid kit-cards-grid--dark" style="--kit-card-w: 332px">
+    {{> card-contact type="phone" label="Гаряча лінія" value="+38 (067) 363-80-10" href="tel:+380673638010" value2="+38 (067) 343-58-57" href2="tel:+380673435857"}}
+    {{> card-contact type="mail" label="Загальна пошта" value="tov.redmed@gmail.com" href="mailto:tov.redmed@gmail.com"}}
+    {{> card-contact type="address" label="Юридична адреса" value="01042 м. Київ, р-н Печерський, вул. Джона Маккейна, буд. 40" noteLabel="Склад:" note="м. Біла Церква"}}
+  </div>
+</div>
+
+<div class="kit-block">
+  <p class="kit-block__title">Card / Stat · card-stat</p>
+  <p class="kit-block__desc">Етапи історії компанії (366). Точка таймлайну зліва / справа, логотипи партнерів.</p>
+  <div class="kit-cards-grid" style="--kit-card-w: 366px; padding: 0 var(--sp-10)">
+    {{#> card-stat year="2008" title="Заснування компанії та старт поставок" logo1="/src/assets/img/cards/logos/ravimed.png" logoW1="110"}}Заснування компанії <b>ТОВ РЕДМЕД</b>, початок роботи з інноваційними контейнерами для крові <b>RAVIMED (Польща)</b>, успішне завоювання перших позицій на вітчизняному ринку.{{/card-stat}}
+    {{#> card-stat year="2016" title="Запуск власного виробництва" dot="right"}}<b>Розширення асортименту продукції</b>, запуск власного сертифікованого виробництва термосумок для медичного транспортування та зберігання.{{/card-stat}}
+    {{#> card-stat year="2017" title="Нові ексклюзивні угоди" logo1="/src/assets/img/cards/logos/abmedical.png" logoW1="67" logo2="/src/assets/img/cards/logos/vasini.jpg" logoW2="90"}}Укладання довгострокових ексклюзивних контрактів з <b>AB Medical (Корея)</b> та <b>Vasini Strumenti (Італія)</b>, розширення каталогу лабораторного обладнання.{{/card-stat}}
+    {{#> card-stat year="2018" title="Європейські партнерства" dot="right" logo1="/src/assets/img/cards/logos/sigma.png" logoW1="69" logo2="/src/assets/img/cards/logos/strub.png" logoW2="41" logo3="/src/assets/img/cards/logos/bio.png" logoW3="56"}}Підписання партнерських угод з брендами <b>Sigma, Strub (Німеччина)</b> та <b>Bioelettronica (Італія)</b>, посилення інженерно-технологічної складової.{{/card-stat}}
+    {{#> card-stat year="2020" title="Протистояння викликам пандемії" logo1="/src/assets/img/cards/logos/coolermed.png" logoW1="44" logo2="/src/assets/img/cards/logos/sms.png" logoW2="81"}}Підписання важливих контрактів з <b>COOLERMED (Туреччина)</b> та <b>SMS (Польща)</b>, забезпечення українських лікарень критично необхідним обладнанням під час пандемії.{{/card-stat}}
+    {{#> card-stat year="2021" title="Новий вектор у трансплантології" dot="right" logo1="/src/assets/img/cards/logos/lmb.png" logoW1="63"}}Початок стратегічного партнерства з <b>Lmb Technologie (Німеччина)</b>, вихід на ринок спеціалізованих товарів та витратних матеріалів для трансплантації органів.{{/card-stat}}
+    {{#> card-stat year="2022" title="Стабільність в умовах війни" logo1="/src/assets/img/cards/logos/clst.png" logoW1="63"}}<b>Безперебійна робота компанії</b> та підтримка медичної системи України під час воєнного стану. Укладання контракту з <b>Cryo Life Science (Австрія)</b>.{{/card-stat}}
+    {{#> card-stat year="2023" title="Глобальне масштабування" dot="right" logo1="/src/assets/img/cards/logos/frimed.png" logoW1="55" logo2="/src/assets/img/cards/logos/hermle.png" logoW2="49" logo3="/src/assets/img/cards/logos/haier.jpg" logoW3="26"}}Диверсифікація поставок та партнерство з іноземними гігантами <b>FriMed (Італія), HERMLE (Німеччина), Haier Biomedical (КНР).</b>{{/card-stat}}
+    {{#> card-stat year="2024" title="Новітні інновації" logo1="/src/assets/img/cards/logos/kaltek.jpg" logoW1="63" logo2="/src/assets/img/cards/logos/ebers.jpg" logoW2="63" logo3="/src/assets/img/cards/logos/deko.jpg" logoW3="49"}}Укладання контрактів з передовими технологічними розробниками <b>KALTEK, EBERS (Іспанія) та DEKO MedTech (Фінляндія)</b> для впровадження інноваційних рішень в українську медицину.{{/card-stat}}
+  </div>
+</div>

@@ -8,6 +8,7 @@
   width: 100%;
   aspect-ratio: 254 / 365;
   padding: var(--sp-28);
+  border-radius: var(--r-28);
   overflow: hidden;
   isolation: isolate;
 
@@ -18,10 +19,10 @@
     position: absolute;
     inset: 0;
     z-index: -2;
-    background: url('../../../assets/img/cards/step-bg.svg') center / 100% 100% no-repeat;
+    background: url('/src/assets/img/cards/step-bg.svg') center / 100% 100% no-repeat;
     transition: opacity var(--transition);
   }
-  &::after { background-image: url('../../../assets/img/cards/step-bg-hover.svg'); opacity: 0; }
+  &::after { background-image: url('/src/assets/img/cards/step-bg-hover.svg'); opacity: 0; }
 
   &__arcs,
   &__glow {

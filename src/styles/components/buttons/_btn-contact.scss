@@ -1,0 +1,42 @@
+@use 'mixins' as *;
+
+// =====================================================
+// .btn-contact — кнопка «Зв'язок» у хедері (Figma «Btn & border»)
+//   38px, червона рамка, телефон 16 + Caption Medium 12 + шеврон 14 (.btn-contact__chevron).
+//   Hover/Active: фон red-lighter-2-20; Active (.is-active / aria-expanded="true") — шеврон догори.
+// =====================================================
+
+.btn-contact {
+  @include reset;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-6);
+  height: 38px;
+  padding: 0 var(--sp-10);
+  border: 1px solid var(--color-red);
+  border-radius: var(--r-round);
+  color: var(--color-red);
+  font-size: var(--fs-12);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-120);
+  white-space: nowrap;
+  transition: background-color var(--transition), opacity var(--transition);
+
+  .icon { flex-shrink: 0; }
+
+  &__chevron { transition: transform var(--transition); }
+
+  @include hover { background-color: var(--color-red-lighter-2-20); }
+  @include active {
+    background-color: var(--color-red-lighter-2-20);
+    .btn-contact__chevron { transform: rotate(180deg); }
+  }
+  &[aria-expanded='true'] {
+    background-color: var(--color-red-lighter-2-20);
+    .btn-contact__chevron { transform: rotate(180deg); }
+  }
+  @include disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}

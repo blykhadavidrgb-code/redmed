@@ -1,0 +1,16 @@
+@use 'mixins' as *;
+
+// =====================================================
+// .btn-hint — іконка-підказка 16 (help-circle-16), відкриває тултіп
+//   Gray → Hover red → Active red-darken.
+// =====================================================
+
+.btn-hint {
+  @include text-btn;
+  color: var(--color-gray);
+
+  @include hover { color: var(--color-red); }
+  @include active { color: var(--color-red-darken); }
+
+  @include text-btn-nested;
+}

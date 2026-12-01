@@ -1,0 +1,6 @@
+{{!-- Поле вводу. Параметри: label, placeholder, value, name, type, required, state="is-hover|is-focus|is-error|is-disabled", error --}}
+<label class="field{{#if state}} {{state}}{{/if}}">
+  {{#if label}}<span class="field__label">{{label}}{{#if required}}<span class="field__req">*</span>{{/if}}</span>{{/if}}
+  <input class="field__control" type="{{#if type}}{{type}}{{else}}text{{/if}}" name="{{name}}" placeholder="{{placeholder}}"{{#if value}} value="{{value}}"{{/if}}{{#if required}} required{{/if}}{{#if (eq state "is-disabled")}} disabled{{/if}} />
+  <span class="field__error">{{#if error}}{{error}}{{else}}Заповніть це поле{{/if}}</span>
+</label>

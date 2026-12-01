@@ -1,0 +1,2 @@
+{{!-- «Показати більше / менше». Параметри: class, open (true — розгорнуто). JS: [data-more-toggle]. {{> btn-more}} --}}
+<button class="btn-more{{#if open}} is-open{{/if}} {{class}}" type="button" data-more-toggle data-label="Показати більше" data-label-open="Показати менше" aria-expanded="{{#if open}}true{{else}}false{{/if}}"{{#if disabled}} disabled{{/if}}><span class="btn-more__label">{{#if open}}Показати менше{{else}}Показати більше{{/if}}</span>{{{icon "chevron-down-14"}}}</button>

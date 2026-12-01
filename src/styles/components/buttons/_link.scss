@@ -1,0 +1,65 @@
+@use 'mixins' as *;
+
+// =====================================================
+// Текстові посилання
+//
+// .link-inverse   — телефон/пошта на темному фоні (Figma «Посилання / Інверсне»)
+//                   Medium 18 (≤767px — 16) gray-light → Hover white → Active red. --m — примусово 16.
+// .link-underline — підкреслене посилання в тексті (Figma «Посилання / Підкреслене»)
+//                   Medium 14 (≤767px — 13) Black → Hover/Active red. --m — примусово 13.
+// .link-inline    — пошта/телефон усередині тексту (Figma «Посилання / В тексті»)
+//                   Medium 16/150% Dark (≤767px — 14) → Hover red → Active red-darken. --m — 14.
+// Disabled для всіх — 50%.
+// =====================================================
+
+.link-inverse,
+.link-underline,
+.link-inline {
+  @include reset;
+  display: inline;
+  font-weight: var(--fw-medium);
+  transition: color var(--transition), opacity var(--transition);
+
+  @include disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.link-inverse {
+  color: var(--color-gray-light);
+  font-size: var(--fs-18);
+  line-height: var(--lh-120);
+
+  &--m { font-size: var(--fs-16); }
+  @media (max-width: 767px) { font-size: var(--fs-16); }
+
+  @include hover { color: var(--color-white); }
+  @include active { color: var(--color-red); }
+}
+
+.link-underline {
+  color: var(--color-black);
+  font-size: var(--fs-14);
+  line-height: var(--lh-120);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+
+  &--m { font-size: var(--fs-13); }
+  @media (max-width: 767px) { font-size: var(--fs-13); }
+
+  @include hover { color: var(--color-red); }
+  @include active { color: var(--color-red); }
+}
+
+.link-inline {
+  color: var(--color-dark);
+  font-size: var(--fs-16);
+  line-height: var(--lh-150);
+
+  &--m { font-size: var(--fs-14); }
+  @media (max-width: 767px) { font-size: var(--fs-14); }
+
+  @include hover { color: var(--color-red); }
+  @include active { color: var(--color-red-darken); }
+}

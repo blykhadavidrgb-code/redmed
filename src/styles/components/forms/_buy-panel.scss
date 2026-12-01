@@ -1,0 +1,59 @@
+// =====================================================
+// Закріплена панель покупки (мобайл) — Figma «Покупка / Панель» 1986:55231
+// =====================================================
+.buy-panel {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-12);
+  width: 378px;
+  max-width: 100%;
+  padding: var(--sp-10) var(--sp-10) var(--sp-10) 19px;
+  overflow: hidden;
+  background: var(--color-white);
+  border: 1px solid var(--color-gray-light);
+  border-radius: var(--r-round);
+  box-shadow: var(--shadow-buy);
+
+  &--fixed {
+    @media (max-width: 767px) {
+      position: fixed;
+      z-index: 91;
+      left: var(--gutter);
+      right: var(--gutter);
+      bottom: calc(var(--sp-12) + env(safe-area-inset-bottom, 0px));
+      width: auto;
+    }
+  }
+
+  &__price {
+    flex: 1 0 0;
+    min-width: 0;
+    font-size: var(--fs-20);
+    font-weight: var(--fw-medium);
+    line-height: var(--lh-tight);
+    color: var(--color-black);
+    white-space: nowrap;
+  }
+  &__actions { display: flex; align-items: center; flex-shrink: 0; }
+
+  &__icon-btn,
+  &__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--sp-6);
+    border-radius: var(--r-round);
+    background: var(--color-red);
+    color: var(--color-white);
+    transition: background var(--transition);
+    &:hover { background: var(--color-red-dark); }
+  }
+  &__icon-btn { padding: var(--sp-14); }
+  &__btn {
+    padding: var(--sp-15) 27px;
+    font-size: var(--fs-14);
+    font-weight: var(--fw-medium);
+    line-height: var(--lh-tight);
+    white-space: nowrap;
+  }
+}

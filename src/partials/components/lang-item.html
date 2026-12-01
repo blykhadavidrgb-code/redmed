@@ -1,0 +1,6 @@
+{{!-- Пункт перемикача мови. Параметри: code="ua|en|ru", name, active, mobile, state="is-hover|is-disabled" --}}
+<button class="lang-item{{#if mobile}} lang-item--mobile{{/if}}{{#if active}} is-active{{/if}}{{#if state}} {{state}}{{/if}}" type="button" role="option" aria-selected="{{#if active}}true{{else}}false{{/if}}" data-lang-item="{{code}}"{{#if (eq state "is-disabled")}} disabled{{/if}}>
+  <span class="flag">{{#if mobile}}{{#if (eq code "ua")}}{{{icon "lang-ua-22" keep=true}}}{{/if}}{{#if (eq code "en")}}{{{icon "lang-en-22" keep=true}}}{{/if}}{{#if (eq code "ru")}}{{{icon "lang-ru-22" keep=true}}}{{/if}}{{else}}{{#if (eq code "ua")}}{{{icon "lang-ua-20" keep=true}}}{{/if}}{{#if (eq code "en")}}{{{icon "lang-en-20" keep=true}}}{{/if}}{{#if (eq code "ru")}}{{{icon "lang-ru-20" keep=true}}}{{/if}}{{/if}}</span>
+  <span class="lang-item__name">{{name}}</span>
+  <span class="lang-item__check">{{{icon "check-16"}}}</span>
+</button>

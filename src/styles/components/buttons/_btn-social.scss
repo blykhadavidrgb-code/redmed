@@ -1,0 +1,53 @@
+@use 'mixins' as *;
+
+// =====================================================
+// .btn-social — кнопка месенджера / соцмережі з логотипом (Figma «Месенджер / Кнопка»)
+//   40px, біла пігулка, логотип 24 (brand-*-24, keep=true) + Medium 14 Dark.
+//   Desktop (за замовч.): відступ справа 24, gap 8 · .btn-social--mobile: ширина 126.5, по центру, gap 6
+//   Бренд задає колір рамки в Active: --telegram --whatsapp --viber --instagram --facebook --youtube --linkedin
+//   Default: рамка gray-light-80 → Hover: рамка gray → Active: рамка бренду → Disabled 50%
+// =====================================================
+
+.btn-social {
+  @include reset;
+  --social-brand: var(--color-gray);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-8);
+  height: 40px;
+  padding: 0 var(--sp-24) 0 var(--sp-12);
+  border: 1px solid var(--color-gray-light-80);
+  border-radius: var(--r-round);
+  background-color: var(--color-white);
+  color: var(--color-dark);
+  font-size: var(--fs-14);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-120);
+  white-space: nowrap;
+  transition: border-color var(--transition), opacity var(--transition);
+
+  .icon { flex-shrink: 0; }
+
+  &--mobile {
+    justify-content: center;
+    gap: var(--sp-6);
+    min-width: 126.5px;
+    padding: 0 var(--sp-14) 0 var(--sp-12);
+  }
+
+  &--telegram { --social-brand: var(--color-blue); }
+  &--whatsapp { --social-brand: var(--color-green); }
+  &--viber { --social-brand: var(--color-viber); }
+  &--instagram,
+  &--youtube { --social-brand: var(--color-red); }
+  &--facebook { --social-brand: var(--color-facebook); }
+  &--linkedin { --social-brand: var(--color-linkedin); }
+
+  @include hover { border-color: var(--color-gray); }
+  @include active { border-color: var(--social-brand); }
+  &[aria-pressed='true'] { border-color: var(--social-brand); }
+  @include disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}

@@ -1,0 +1,4 @@
+{{!-- Поле email у банері підписки. Параметри: value, state --}}
+<label class="field field--subscribe{{#if state}} {{state}}{{/if}}">
+  <input class="field__control" type="email" name="email" placeholder="Ваш Email" aria-label="Ваш Email"{{#if value}} value="{{value}}"{{/if}}{{#if (eq state "is-disabled")}} disabled{{/if}} />
+</label>

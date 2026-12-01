@@ -1,0 +1,6 @@
+{{!-- Мультипошук. Параметри: mobile=true (з кнопкою «Знайти»), value, state="is-hover|is-focus|is-disabled", class --}}
+<form class="search-field{{#if mobile}} search-field--mobile{{/if}}{{#if state}} {{state}}{{/if}}{{#if class}} {{class}}{{/if}}" role="search" action="#" data-search>
+  {{{icon "i-search"}}}
+  <input class="search-field__input" type="search" name="q" placeholder="Пошук товару, бренду, категорії" aria-label="Пошук товару, бренду, категорії"{{#if value}} value="{{value}}"{{/if}}{{#if (eq state "is-disabled")}} disabled{{/if}} />
+  <button class="search-field__submit" type="submit"{{#if (eq state "is-disabled")}} disabled{{/if}}>{{{icon "search-16"}}}Знайти</button>
+</form>

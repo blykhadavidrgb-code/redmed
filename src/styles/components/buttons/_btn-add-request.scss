@@ -1,0 +1,58 @@
+@use 'mixins' as *;
+
+// =====================================================
+// .btn-add-request — «Додати до запиту» (Figma «Btn / Додати до запиту»)
+//   43px, рамка gray-50, кошик 16 + Medium 14 gray-darken. Ширина 178 (десктоп) / --mobile 196.
+//   Hover: рамка й текст red → Active: red-darken.
+//   .is-added (Type=Додано) — товар уже в запиті: рамка й текст red.
+//   JS: [data-add-request] перемикає .is-added (src/js/kit/buttons.js).
+// =====================================================
+
+.btn-add-request {
+  @include reset;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-6);
+  width: 178px;
+  height: 43px;
+  padding: 0 var(--sp-18);
+  border: 1px solid var(--color-gray-50);
+  border-radius: var(--r-round);
+  background-color: transparent;
+  color: var(--color-gray-darken);
+  font-size: var(--fs-14);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-120);
+  white-space: nowrap;
+  transition: border-color var(--transition), color var(--transition), opacity var(--transition);
+
+  .icon { flex-shrink: 0; }
+
+  &--mobile {
+    width: 196px;
+    padding: 0 var(--sp-12);
+  }
+
+  &.is-added {
+    border-color: var(--color-red);
+    color: var(--color-red);
+  }
+
+  @include hover {
+    border-color: var(--color-red);
+    color: var(--color-red);
+  }
+  @include active {
+    border-color: var(--color-red-darken);
+    color: var(--color-red-darken);
+  }
+  &.is-added.is-active,
+  &.is-added:active {
+    color: var(--color-red);
+  }
+  @include disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}

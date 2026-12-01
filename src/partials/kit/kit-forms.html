@@ -1,1 +1,484 @@
-<!-- kit-forms: демо компонентів групи forms -->
+<!-- kit-forms: демо компонентів групи forms (поля, теги, хедер, мобільні блоки, іконки, логотипи) -->
+
+<div class="kit-block">
+  <p class="kit-block__title">Поле вводу · Input · field-input</p>
+  <p class="kit-block__desc">Лейбл на рамці, плейсхолдер сірий, заповнене — Medium. Hover/Focus — сіра рамка, Error — червона рамка + підпис, Disabled — 50%.</p>
+  <div class="kit-forms-states">
+    <span class="kit-states__label">Default</span><span class="kit-states__label">Hover</span><span class="kit-states__label">Active (focus)</span><span class="kit-states__label">Disabled</span><span class="kit-states__label">Error</span>
+    {{> field-input label="Ім’я" placeholder="Ваше ім’я" required=true}}
+    {{> field-input label="Ім’я" placeholder="Ваше ім’я" required=true state="is-hover"}}
+    {{> field-input label="Ім’я" placeholder="Ваше ім’я" required=true state="is-focus"}}
+    {{> field-input label="Ім’я" placeholder="Ваше ім’я" required=true state="is-disabled"}}
+    {{> field-input label="Ім’я" placeholder="Ваше ім’я" required=true state="is-error"}}
+    {{> field-input label="Ім’я" placeholder="Ваше ім’я" value="Олег" required=true}}
+    {{> field-input label="Ім’я" placeholder="Ваше ім’я" value="Олег" required=true state="is-hover"}}
+    {{> field-input label="Ім’я" placeholder="Ваше ім’я" value="Олег" required=true state="is-focus"}}
+    {{> field-input label="Ім’я" placeholder="Ваше ім’я" value="Олег" required=true state="is-disabled"}}
+    {{> field-input label="Ім’я" placeholder="Ваше ім’я" value="Олег" required=true state="is-error"}}
+  </div>
+</div>
+
+<div class="kit-block">
+  <p class="kit-block__title">Поле email у банері підписки · Input / Підписка · field-subscribe</p>
+  <p class="kit-block__desc">Висота 50, текст 15px, фон з blur 2px.</p>
+  <div class="kit-forms-states">
+    <span class="kit-states__label">Default</span><span class="kit-states__label">Hover</span><span class="kit-states__label">Active</span><span class="kit-states__label">Disabled</span><span class="kit-states__label">Error</span>
+    {{> field-subscribe}}
+    {{> field-subscribe state="is-hover"}}
+    {{> field-subscribe state="is-focus"}}
+    {{> field-subscribe state="is-disabled"}}
+    {{> field-subscribe state="is-error"}}
+    {{> field-subscribe value="Ваш Email"}}
+    {{> field-subscribe value="Ваш Email" state="is-hover"}}
+    {{> field-subscribe value="Ваш Email" state="is-focus"}}
+    {{> field-subscribe value="Ваш Email" state="is-disabled"}}
+    {{> field-subscribe value="Ваш Email" state="is-error"}}
+  </div>
+</div>
+
+<div class="kit-block">
+  <p class="kit-block__title">Поле телефону · Input (phone) · field-phone</p>
+  <p class="kit-block__desc">Прапор + шеврон, код +38, маска «(000) 000 00 00» (data-phone-mask) — спробуйте ввести номер.</p>
+  <div class="kit-forms-states">
+    <span class="kit-states__label">Default</span><span class="kit-states__label">Hover</span><span class="kit-states__label">Active (focus)</span><span class="kit-states__label">Disabled</span><span class="kit-states__label">Error</span>
+    {{> field-phone required=true}}
+    {{> field-phone required=true state="is-hover"}}
+    {{> field-phone required=true state="is-focus"}}
+    {{> field-phone required=true state="is-disabled"}}
+    {{> field-phone required=true state="is-error"}}
+    {{> field-phone required=true value="(000) 000 00 00"}}
+    {{> field-phone required=true value="(000) 000 00 00" state="is-hover"}}
+    {{> field-phone required=true value="(000) 000 00 00" state="is-focus"}}
+    {{> field-phone required=true value="(000) 000 00 00" state="is-disabled"}}
+    {{> field-phone required=true value="(000) 000 00 00" state="is-error"}}
+  </div>
+</div>
+
+<div class="kit-block">
+  <p class="kit-block__title">Поле з випадаючим списком · Input drop down · field-dropdown</p>
+  <p class="kit-block__desc">Клік відкриває список (data-dropdown), вибір підставляє значення. Esc / клік поза — закриває.</p>
+  <div class="kit-forms-states">
+    <span class="kit-states__label">Default</span><span class="kit-states__label">Hover</span><span class="kit-states__label">Active</span><span class="kit-states__label">Disabled</span><span class="kit-states__label">Error</span>
+    {{> field-dropdown required=true}}
+    {{> field-dropdown required=true state="is-hover"}}
+    {{> field-dropdown required=true state="is-focus"}}
+    {{> field-dropdown required=true state="is-disabled"}}
+    {{> field-dropdown required=true state="is-error"}}
+  </div>
+</div>
+
+<div class="kit-block">
+  <p class="kit-block__title">Селект / чип · Select · .chip</p>
+  <p class="kit-block__desc">Перемикач опції (data-chip): клік — активний (червона рамка).</p>
+  <div class="kit-states">
+    <span class="kit-states__label">Default</span><span class="kit-states__label">Hover</span><span class="kit-states__label">Active</span><span class="kit-states__label">Disabled</span>
+    <div><button class="chip" type="button" data-chip aria-pressed="false">Підбір обладнання</button></div>
+    <div><button class="chip is-hover" type="button">Підбір обладнання</button></div>
+    <div><button class="chip is-active" type="button" data-chip aria-pressed="true">Підбір обладнання</button></div>
+    <div><button class="chip" type="button" disabled>Підбір обладнання</button></div>
+  </div>
+</div>
+
+<div class="kit-block">
+  <p class="kit-block__title">Текстова область · Textarea · field-textarea</p>
+  <p class="kit-block__desc">Desktop — висота 120, Mobile (≤767px) — 194.</p>
+  <div class="kit-forms-states kit-forms-states--wide">
+    <span class="kit-states__label">Default</span><span class="kit-states__label">Hover</span><span class="kit-states__label">Active</span><span class="kit-states__label">Disabled</span><span class="kit-states__label">Error</span>
+    {{> field-textarea}}
+    {{> field-textarea state="is-hover"}}
+    {{> field-textarea state="is-focus"}}
+    {{> field-textarea state="is-disabled"}}
+    {{> field-textarea state="is-error"}}
+    {{> field-textarea value="Потрібна доставка до Києва, бажано в першій половині дня. Прошу також надіслати рахунок на e-mail."}}
+    {{> field-textarea state="is-hover" value="Потрібна доставка до Києва, бажано в першій половині дня. Прошу також надіслати рахунок на e-mail."}}
+    {{> field-textarea state="is-focus" value="Потрібна доставка до Києва, бажано в першій половині дня. Прошу також надіслати рахунок на e-mail."}}
+    {{> field-textarea state="is-disabled" value="Потрібна доставка до Києва, бажано в першій половині дня. Прошу також надіслати рахунок на e-mail."}}
+    {{> field-textarea state="is-error" value="Потрібна доставка до Києва, бажано в першій половині дня. Прошу також надіслати рахунок на e-mail."}}
+  </div>
+</div>
+
+<div class="kit-block">
+  <p class="kit-block__title">Лічильник кількості · Quantity · field-qty</p>
+  <p class="kit-block__desc">Кнопки 28×28; «−» блокується на мінімумі (data-qty).</p>
+  <div class="kit-states">
+    <span class="kit-states__label">Default</span><span class="kit-states__label">Hover</span><span class="kit-states__label">Active</span><span class="kit-states__label">Disabled</span>
+    <div class="kit-row"><button class="qty__btn qty__btn--minus" type="button">-</button><button class="qty__btn qty__btn--plus" type="button">+</button></div>
+    <div class="kit-row"><button class="qty__btn qty__btn--minus is-hover" type="button">-</button><button class="qty__btn qty__btn--plus is-hover" type="button">+</button></div>
+    <div class="kit-row"><button class="qty__btn qty__btn--minus is-active" type="button">-</button><button class="qty__btn qty__btn--plus is-active" type="button">+</button></div>
+    <div class="kit-row"><button class="qty__btn qty__btn--minus" type="button" disabled>-</button><button class="qty__btn qty__btn--plus" type="button" disabled>+</button></div>
+  </div>
+  <div class="kit-row" style="margin-top: var(--sp-20)">{{> field-qty value="1"}} {{> field-qty value="3" max="10"}}</div>
+</div>
+
+<div class="kit-block">
+  <p class="kit-block__title">Завантаження файлу · field-upload</p>
+  <p class="kit-block__desc">Порожній — пунктир; після вибору файлу (data-upload) показується назва і розмір; Active — під час перетягування.</p>
+  <div class="kit-forms-states kit-forms-states--wide">
+    <span class="kit-states__label">Default</span><span class="kit-states__label">Hover</span><span class="kit-states__label">Active</span><span class="kit-states__label">Disabled</span><span class="kit-states__label">Файл</span>
+    {{> field-upload}}
+    {{> field-upload state="is-hover"}}
+    {{> field-upload state="is-active"}}
+    {{> field-upload state="is-disabled"}}
+    <div class="upload upload--file"><span class="upload__icon">{{{icon "file-18"}}}</span><span class="upload__text"><span class="upload__title">qwerty.pdf</span><span class="upload__hint">20 МБ</span></span></div>
+  </div>
+</div>
+
+<div class="kit-block">
+  <p class="kit-block__title">Теги і бейджі · .tag / .badge / .counter</p>
+  <p class="kit-block__desc">Counter (20 / 18), Badge (24, рамка), Badge Icon (сірий з галочкою), Tag з крапкою Blue / Neutral / Red (desktop 54/49 → mobile 38/37), компактний Tag 25, Статус наявності.</p>
+  <div class="kit-row">
+    <span class="counter">2</span>
+    <span class="counter counter--sm">2</span>
+    <span class="badge">Тег</span>
+    <span class="badge badge--regular">Тег</span>
+    <span class="badge badge--icon">{{{icon "check-circle-14" keep=true}}}Тег</span>
+    {{> tag-dot label="Тег"}}
+    {{> tag-dot label="Тег" color="neutral"}}
+    {{> tag-dot label="Тег" color="red"}}
+    {{> tag-dot label="Тег" sm=true}}
+    <span class="badge badge--status"><span class="badge__dot"></span>В наявності</span>
+  </div>
+</div>
+
+<div class="kit-block">
+  <p class="kit-block__title">Модель · .model-chip</p>
+  <div class="kit-states">
+    <span class="kit-states__label">Default</span><span class="kit-states__label">Hover</span><span class="kit-states__label">Active</span><span class="kit-states__label">Disabled</span>
+    <div><button class="model-chip" type="button" data-chip>6-16КS</button></div>
+    <div><button class="model-chip is-hover" type="button">6-16КS</button></div>
+    <div><button class="model-chip is-active" type="button">6-16КS</button></div>
+    <div><button class="model-chip" type="button" disabled>6-16КS</button></div>
+  </div>
+</div>
+
+<div class="kit-block">
+  <p class="kit-block__title">Клас ризику і Країна · .risk-class / tag-country</p>
+  <div class="kit-row">
+    <span class="risk-class">Клас ризику: <span class="risk-class__value">I</span></span>
+    <span class="risk-class">Клас ризику: <span class="risk-class__value">IIa</span></span>
+    <span class="risk-class">Клас ризику: <span class="risk-class__value">IIb</span></span>
+    <span class="risk-class">Клас ризику: <span class="risk-class__value">III</span></span>
+  </div>
+  <div class="kit-row" style="margin-top: var(--sp-12)">
+    <span class="risk-class risk-class--sm">Клас ризику: <span class="risk-class__value">I</span></span>
+    <span class="risk-class risk-class--sm">Клас ризику: <span class="risk-class__value">IIa</span></span>
+    <span class="risk-class risk-class--sm">Клас ризику: <span class="risk-class__value">IIb</span></span>
+    <span class="risk-class risk-class--sm">Клас ризику: <span class="risk-class__value">III</span></span>
+  </div>
+  <div class="kit-row" style="margin-top: var(--sp-16)">
+    {{> tag-country name="Німеччина"}}
+    {{> tag-country name="Німеччина" sm=true}}
+  </div>
+</div>
+
+<div class="kit-block">
+  <p class="kit-block__title">Хедер — десктоп · layout/header</p>
+  <p class="kit-block__desc">Топ-бар (доставка, години, мова), логотип, «Каталог», пункти меню з шевронами (data-menu="catalog|about|makers|solutions|service|media"), пошук, вибране, кошик з лічильником, «Зв’язок» (data-contact-open). Sticky, при прокрутці — тінь. ≤1279px пошук стає іконкою, ≤1023px — мобільний хедер.</p>
+  <div class="kit-forms-frame kit-forms-frame--desktop">
+    {{> header static=true}}
+  </div>
+</div>
+
+<div class="kit-block">
+  <p class="kit-block__title">Хедер — мобайл · .mhead</p>
+  <p class="kit-block__desc">Default / Меню (відкрите меню: «Зв’язок» + закрити) / Підменю (назад, заголовок, закрити).</p>
+  <div class="kit-forms-mobile">
+    <div class="mhead">
+      <a class="mhead__logo" href="#"><img src="/src/assets/img/logo.svg" alt="RedMed" width="123" height="26" /></a>
+      <div class="mhead__right">
+        {{> lang-switch mobile=true}}
+        <button class="mhead__btn mhead__btn--search" type="button" data-search-open aria-label="Пошук">{{{icon "i-search"}}}</button>
+        <button class="header__contact" type="button" data-contact-open>{{{icon "i-phone"}}}Зв’язок{{{icon "i-chevron-red"}}}</button>
+      </div>
+    </div>
+    <div class="mhead mhead--menu">
+      <a class="mhead__logo" href="#"><img src="/src/assets/img/logo.svg" alt="RedMed" width="123" height="26" /></a>
+      <div class="mhead__right">
+        {{> lang-switch mobile=true}}
+        <button class="header__contact" type="button" data-contact-open>{{{icon "i-phone"}}}Зв’язок{{{icon "i-chevron-red"}}}</button>
+        <button class="mhead__btn" type="button" aria-label="Закрити меню">{{{icon "close-16"}}}</button>
+      </div>
+    </div>
+    <div class="mhead mhead--sub">
+      <button class="mhead__btn mhead__btn--back" type="button" aria-label="Назад">{{{icon "chevron-right-16"}}}</button>
+      <span class="mhead__title">Каталог</span>
+      <button class="mhead__btn" type="button" aria-label="Закрити меню">{{{icon "close-16"}}}</button>
+    </div>
+  </div>
+</div>
+
+<div class="kit-block">
+  <p class="kit-block__title">Bottom Nav (мобайл) · layout/bottom-nav</p>
+  <p class="kit-block__desc">На сайті — fixed знизу на ≤767px з backdrop blur. Тут — статичні варіанти: None / Каталог / Вибране / Кошик / Інше.</p>
+  <div class="kit-forms-col">
+    {{> bottom-nav static=true}}
+    {{> bottom-nav static=true active="catalog"}}
+    {{> bottom-nav static=true active="fav"}}
+    {{> bottom-nav static=true active="cart"}}
+    {{> bottom-nav static=true active="more"}}
+  </div>
+</div>
+
+<div class="kit-block">
+  <p class="kit-block__title">Меню / Каталог і Меню / Пункт (мобільне меню)</p>
+  <div class="kit-forms-cols3">
+    <span class="kit-states__label">Default</span><span class="kit-states__label">Active</span><span class="kit-states__label">Disabled</span>
+    <a class="mmenu-catalog" href="#"><span class="mmenu-catalog__icon">{{{icon "grid-20"}}}</span><span class="mmenu-catalog__text"><span class="mmenu-catalog__title">Каталог</span><span class="mmenu-catalog__desc">8 напрямів медичного обладнання</span></span><span class="mmenu-catalog__arrow">{{{icon "chevron-right-20"}}}</span></a>
+    <a class="mmenu-catalog is-active" href="#"><span class="mmenu-catalog__icon">{{{icon "grid-20"}}}</span><span class="mmenu-catalog__text"><span class="mmenu-catalog__title">Каталог</span><span class="mmenu-catalog__desc">8 напрямів медичного обладнання</span></span><span class="mmenu-catalog__arrow">{{{icon "chevron-right-20"}}}</span></a>
+    <a class="mmenu-catalog is-disabled" href="#"><span class="mmenu-catalog__icon">{{{icon "grid-20"}}}</span><span class="mmenu-catalog__text"><span class="mmenu-catalog__title">Каталог</span><span class="mmenu-catalog__desc">8 напрямів медичного обладнання</span></span><span class="mmenu-catalog__arrow">{{{icon "chevron-right-20"}}}</span></a>
+    <a class="mmenu-item" href="#">Про компанію</a>
+    <a class="mmenu-item is-active" href="#">Про компанію</a>
+    <a class="mmenu-item is-disabled" href="#">Про компанію</a>
+    <button class="mmenu-item" type="button">Про компанію{{{icon "chevron-right-18-bold"}}}</button>
+    <button class="mmenu-item is-active" type="button">Про компанію{{{icon "chevron-right-18-bold"}}}</button>
+    <button class="mmenu-item" type="button" disabled>Про компанію{{{icon "chevron-right-18-bold"}}}</button>
+  </div>
+</div>
+
+<div class="kit-block">
+  <p class="kit-block__title">Закріплена панель покупки (мобайл) · .buy-panel</p>
+  <p class="kit-block__desc">Модифікатор .buy-panel--fixed закріплює панель знизу на ≤767px.</p>
+  <div class="buy-panel">
+    <span class="buy-panel__price">3 100 000 ₴</span>
+    <div class="buy-panel__actions">
+      <button class="buy-panel__icon-btn" type="button" aria-label="У кошик">{{{icon "basket-18-bold"}}}</button>
+      <button class="buy-panel__btn" type="button">Додати кошика</button>
+    </div>
+  </div>
+</div>
+
+<div class="kit-block">
+  <p class="kit-block__title">Мультипошук · search-field</p>
+  <p class="kit-block__desc">Desktop (249×38) і Mobile (з кнопкою «Знайти»).</p>
+  <div class="kit-forms-states4">
+    <span class="kit-states__label">Default</span><span class="kit-states__label">Hover</span><span class="kit-states__label">Active</span><span class="kit-states__label">Disabled</span>
+    <div>{{> search-field}}</div>
+    <div>{{> search-field state="is-hover"}}</div>
+    <div>{{> search-field state="is-focus"}}</div>
+    <div>{{> search-field state="is-disabled"}}</div>
+    <div>{{> search-field mobile=true}}</div>
+    <div></div>
+    <div>{{> search-field mobile=true value="Автоклав"}}</div>
+    <div>{{> search-field mobile=true state="is-disabled"}}</div>
+  </div>
+</div>
+
+<div class="kit-block">
+  <p class="kit-block__title">Категорія і стаття в пошуку · search-cat / search-article</p>
+  <div class="kit-states">
+    <span class="kit-states__label">Default</span><span class="kit-states__label">Hover</span><span class="kit-states__label">Active</span><span class="kit-states__label">Disabled</span>
+    <div>{{> search-cat}}</div>
+    <div>{{> search-cat state="is-hover"}}</div>
+    <div>{{> search-cat state="is-active"}}</div>
+    <div>{{> search-cat state="is-disabled"}}</div>
+  </div>
+  <div class="kit-row" style="margin-top: var(--sp-24); align-items: flex-start">
+    {{> search-article}}
+    {{> search-article mobile=true}}
+  </div>
+</div>
+
+<div class="kit-block">
+  <p class="kit-block__title">Зміна мови · lang-switch / lang-item</p>
+  <p class="kit-block__desc">Клік по перемикачу (data-lang-toggle) відкриває список; вибір мови — data-lang-item.</p>
+  <div class="kit-forms-cols3">
+    <span class="kit-states__label">Default</span><span class="kit-states__label">Hover</span><span class="kit-states__label">Active (відкрито)</span>
+    <div>{{> lang-switch}}</div>
+    <div>{{> lang-switch state="is-hover"}}</div>
+    <div class="kit-forms-lang-open">{{> lang-switch state="is-open"}}</div>
+    <div>{{> lang-switch mobile=true}}</div>
+    <div>{{> lang-switch mobile=true state="is-hover"}}</div>
+    <div>{{> lang-switch mobile=true state="is-open"}}</div>
+  </div>
+  <div class="kit-states" style="margin-top: var(--sp-28)">
+    <span class="kit-states__label">Default</span><span class="kit-states__label">Hover</span><span class="kit-states__label">Active</span><span class="kit-states__label">Disabled</span>
+    <div>{{> lang-item code="en" name="English"}}</div>
+    <div>{{> lang-item code="en" name="English" state="is-hover"}}</div>
+    <div>{{> lang-item code="ua" name="English" active=true}}</div>
+    <div>{{> lang-item code="en" name="English" state="is-disabled"}}</div>
+    <div>{{> lang-item code="en" name="English" mobile=true}}</div>
+    <div></div>
+    <div>{{> lang-item code="ua" name="English" active=true mobile=true}}</div>
+    <div>{{> lang-item code="en" name="English" mobile=true state="is-disabled"}}</div>
+  </div>
+  <p class="kit-block__desc" style="margin-top: var(--sp-28)">Прапори мов (20 / 22) і прапори країн (20×14):</p>
+  <div class="kit-row">
+    <span class="flag">{{{icon "lang-ua-20" keep=true}}}</span><span class="flag">{{{icon "lang-ru-20" keep=true}}}</span><span class="flag">{{{icon "lang-en-20" keep=true}}}</span>
+    <span class="flag">{{{icon "lang-ua-22" keep=true}}}</span><span class="flag">{{{icon "lang-ru-22" keep=true}}}</span><span class="flag">{{{icon "lang-en-22" keep=true}}}</span>
+  </div>
+  <div class="kit-row" style="margin-top: var(--sp-12)">
+      <span class="kit-forms-flag"><span class="flag flag--country">{{{icon "country-pl" keep=true}}}</span>PL</span>
+      <span class="kit-forms-flag"><span class="flag flag--country">{{{icon "country-it" keep=true}}}</span>IT</span>
+      <span class="kit-forms-flag"><span class="flag flag--country">{{{icon "country-de" keep=true}}}</span>DE</span>
+      <span class="kit-forms-flag"><span class="flag flag--country">{{{icon "country-fr" keep=true}}}</span>FR</span>
+      <span class="kit-forms-flag"><span class="flag flag--country">{{{icon "country-nl" keep=true}}}</span>NL</span>
+      <span class="kit-forms-flag"><span class="flag flag--country">{{{icon "country-ua" keep=true}}}</span>UA</span>
+      <span class="kit-forms-flag"><span class="flag flag--country">{{{icon "country-es" keep=true}}}</span>ES</span>
+      <span class="kit-forms-flag"><span class="flag flag--country">{{{icon "country-fi" keep=true}}}</span>FI</span>
+      <span class="kit-forms-flag"><span class="flag flag--country">{{{icon "country-jp" keep=true}}}</span>JP</span>
+      <span class="kit-forms-flag"><span class="flag flag--country">{{{icon "country-in" keep=true}}}</span>IN</span>
+      <span class="kit-forms-flag"><span class="flag flag--country">{{{icon "country-tr" keep=true}}}</span>TR</span>
+      <span class="kit-forms-flag"><span class="flag flag--country">{{{icon "country-cn" keep=true}}}</span>CN</span>
+      <span class="kit-forms-flag"><span class="flag flag--country">{{{icon "country-kr" keep=true}}}</span>KR</span>
+      <span class="kit-forms-flag"><span class="flag flag--country">{{{icon "country-us" keep=true}}}</span>US</span>
+      <span class="kit-forms-flag"><span class="flag flag--country">{{{icon "country-gb" keep=true}}}</span>GB</span>
+  </div>
+</div>
+
+<div class="kit-block">
+  <p class="kit-block__title">Тултіп · .tooltip</p>
+  <p class="kit-block__desc">Короткий (Medium) і детальний (Regular). Спливаючий — [data-tooltip] &gt; .tooltip--float (наведіть на кнопку).</p>
+  <div class="kit-row" style="gap: var(--sp-40)">
+    <span class="tooltip">Завантажити PDF</span>
+    <span class="tooltip tooltip--detailed">Завантажити PDF</span>
+    <span data-tooltip><button class="chip" type="button">Наведіть</button><span class="tooltip tooltip--float" role="tooltip">Завантажити PDF</span></span>
+  </div>
+</div>
+
+<div class="kit-block">
+  <p class="kit-block__title">Скролбар · .scroll-area / .scrollbar</p>
+  <div class="kit-states">
+    <span class="kit-states__label">Default</span><span class="kit-states__label">Hover</span><span class="kit-states__label">Active</span><span class="kit-states__label">Disabled</span>
+    <div class="scrollbar"><span class="scrollbar__thumb"></span></div>
+    <div class="scrollbar"><span class="scrollbar__thumb"></span></div>
+    <div class="scrollbar"><span class="scrollbar__thumb"></span></div>
+    <div class="scrollbar is-disabled"><span class="scrollbar__thumb"></span></div>
+  </div>
+  <div class="scroll-area kit-forms-scroll">
+    <p class="t-small">Приклад контейнера з кастомним скролбаром. Lorem ipsum — текст для прокрутки. Центрифуги, автоклави, лабораторне обладнання, холодильне обладнання, витратні матеріали, сервіс і калібрування, навчання персоналу, гарантійне обслуговування, доставка по всій Україні.</p>
+    <p class="t-small">Центрифуги, автоклави, лабораторне обладнання, холодильне обладнання, витратні матеріали, сервіс і калібрування, навчання персоналу, гарантійне обслуговування, доставка по всій Україні.</p>
+  </div>
+</div>
+
+<div class="kit-block">
+  <p class="kit-block__title">Іконки · Icon (110 шт., src/assets/icons/ui-*.svg)</p>
+  <p class="kit-block__desc">Набір іконок з Figma «Icon» 1778:7193. Вставка: <code>&#123;&#123;&#123;icon "ui-назва"&#125;&#125;&#125;</code> (колір через CSS color).</p>
+  <div class="icons-grid">
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-activity-28.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-activity-28</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-alert-circle-20.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-alert-circle-20</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-arrow-right-16.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-arrow-right-16</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-arrow-up-right-11.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-arrow-up-right-11</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-arrow-up-right-12.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-arrow-up-right-12</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-arrow-up-right-14.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-arrow-up-right-14</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-arrow-up-right-18.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-arrow-up-right-18</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-arrow-up-right-18-v2.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-arrow-up-right-18-v2</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-arrow-up-right-bold-18.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-arrow-up-right-bold-18</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-award-14.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-award-14</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-award-16.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-award-16</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-award-16-v2.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-award-16-v2</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-basket-16.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-basket-16</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-basket-16-v2.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-basket-16-v2</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-basket-18.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-basket-18</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-basket-20.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-basket-20</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-box-12.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-box-12</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-box-14.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-box-14</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-box-16.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-box-16</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-check-12.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-check-12</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-check-circle-16.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-check-circle-16</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-check-circle-18.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-check-circle-18</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-check-circle-20.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-check-circle-20</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-chevron-down-14.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-chevron-down-14</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-chevron-down-14-v2.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-chevron-down-14-v2</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-chevron-down-14-v3.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-chevron-down-14-v3</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-chevron-down-14-v4.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-chevron-down-14-v4</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-chevron-down-19.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-chevron-down-19</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-chevron-down-20.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-chevron-down-20</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-chevron-down-20-v2.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-chevron-down-20-v2</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-chevron-down-20-v3.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-chevron-down-20-v3</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-chevron-down-24.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-chevron-down-24</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-chevron-down-24-v2.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-chevron-down-24-v2</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-chevron-right-16.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-chevron-right-16</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-chevron-right-18.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-chevron-right-18</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-chevron-right-20.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-chevron-right-20</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-chevron-up-18.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-chevron-up-18</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-chevron-up-18-v2.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-chevron-up-18-v2</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-chevron-up-20.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-chevron-up-20</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-clipboard-list-16.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-clipboard-list-16</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-clipboard-list-19.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-clipboard-list-19</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-close-11.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-close-11</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-close-20.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-close-20</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-close-24.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-close-24</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-close-28.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-close-28</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-cursor-24.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-cursor-24</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-cursor-24-v2.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-cursor-24-v2</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-dot-grid-40.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-dot-grid-40</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-download-16.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-download-16</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-drop-16.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-drop-16</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-external-link-16.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-external-link-16</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-external-link-19.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-external-link-19</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-facebook-24.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-facebook-24</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-file-text-14.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-file-text-14</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-file-text-16.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-file-text-16</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-file-text-18.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-file-text-18</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-file-text-18-v2.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-file-text-18-v2</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-flag-de-18.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-flag-de-18</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-flag-ua-dropdown-40.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-flag-ua-dropdown-40</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-flask-16.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-flask-16</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-grid-16.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-grid-16</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-grid-16-v2.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-grid-16-v2</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-grid-24.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-grid-24</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-grid-32.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-grid-32</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-headset-14.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-headset-14</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-headset-16.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-headset-16</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-headset-glow-29.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-headset-glow-29</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-headset-glow-38.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-headset-glow-38</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-heart-16.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-heart-16</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-heart-24.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-heart-24</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-heart-pulse-16.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-heart-pulse-16</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-help-circle-16.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-help-circle-16</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-instagram-24.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-instagram-24</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-linkedin-24.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-linkedin-24</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-list-16.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-list-16</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-list-32.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-list-32</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-mail-12.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-mail-12</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-mail-16.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-mail-16</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-menu-24.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-menu-24</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-phone-12.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-phone-12</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-phone-16.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-phone-16</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-phone-16-v2.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-phone-16-v2</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-phone-18.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-phone-18</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-play-13.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-play-13</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-play-18.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-play-18</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-plus-18.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-plus-18</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-search-32.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-search-32</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-share-16.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-share-16</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-share-16-active.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-share-16-active</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-share-16-disabled.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-share-16-disabled</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-share-16-hover.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-share-16-hover</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-shield-28.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-shield-28</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-shield-plus-16.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-shield-plus-16</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-snowflake-16.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-snowflake-16</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-star-14.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-star-14</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-star-16.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-star-16</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-star-18.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-star-18</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-tag-28.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-tag-28</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-telegram-circle-18.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-telegram-circle-18</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-telegram-fill-24.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-telegram-fill-24</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-thermometer-12.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-thermometer-12</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-thermometer-14.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-thermometer-14</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-trash-17.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-trash-17</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-truck-14.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-truck-14</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-truck-16.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-truck-16</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-viber-fill-24.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-viber-fill-24</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-whatsapp-20.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-whatsapp-20</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-wrench-18.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-wrench-18</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-youtube-24.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-youtube-24</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-zap-16.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-zap-16</span></div>
+  </div>
+</div>
+
+<div class="kit-block">
+  <p class="kit-block__title">Сітка логотипів брендів · .brand-logo</p>
+  <p class="kit-block__desc">Default — сірий 70%, Hover — кольоровий 100% (ліворуч Default, праворуч Hover).</p>
+  <div class="kit-forms-brands">
+    <div class="kit-forms-pair"><a class="brand-logo" href="#" aria-label="ALCOR Scientific"><img class="brand-logo__gray" src="/src/assets/img/brands/alcor-gray.png" alt="ALCOR Scientific" width="150" height="78" loading="lazy" /><img class="brand-logo__color" src="/src/assets/img/brands/alcor-color.png" alt="" width="150" height="78" loading="lazy" /></a><a class="brand-logo is-hover" href="#" aria-label="ALCOR Scientific"><img class="brand-logo__gray" src="/src/assets/img/brands/alcor-gray.png" alt="ALCOR Scientific" width="150" height="78" loading="lazy" /><img class="brand-logo__color" src="/src/assets/img/brands/alcor-color.png" alt="" width="150" height="78" loading="lazy" /></a></div>
+    <div class="kit-forms-pair"><a class="brand-logo" href="#" aria-label="DIESSE"><img class="brand-logo__gray" src="/src/assets/img/brands/diesse-gray.png" alt="DIESSE" width="150" height="78" loading="lazy" /><img class="brand-logo__color" src="/src/assets/img/brands/diesse-color.png" alt="" width="150" height="78" loading="lazy" /></a><a class="brand-logo is-hover" href="#" aria-label="DIESSE"><img class="brand-logo__gray" src="/src/assets/img/brands/diesse-gray.png" alt="DIESSE" width="150" height="78" loading="lazy" /><img class="brand-logo__color" src="/src/assets/img/brands/diesse-color.png" alt="" width="150" height="78" loading="lazy" /></a></div>
+    <div class="kit-forms-pair"><a class="brand-logo" href="#" aria-label="SENSACORE"><img class="brand-logo__gray" src="/src/assets/img/brands/sensacore-gray.png" alt="SENSACORE" width="150" height="78" loading="lazy" /><img class="brand-logo__color" src="/src/assets/img/brands/sensacore-color.png" alt="" width="150" height="78" loading="lazy" /></a><a class="brand-logo is-hover" href="#" aria-label="SENSACORE"><img class="brand-logo__gray" src="/src/assets/img/brands/sensacore-gray.png" alt="SENSACORE" width="150" height="78" loading="lazy" /><img class="brand-logo__color" src="/src/assets/img/brands/sensacore-color.png" alt="" width="150" height="78" loading="lazy" /></a></div>
+    <div class="kit-forms-pair"><a class="brand-logo" href="#" aria-label="Dong Duong"><img class="brand-logo__gray" src="/src/assets/img/brands/dong-duong-gray.png" alt="Dong Duong" width="150" height="78" loading="lazy" /><img class="brand-logo__color" src="/src/assets/img/brands/dong-duong-color.png" alt="" width="150" height="78" loading="lazy" /></a><a class="brand-logo is-hover" href="#" aria-label="Dong Duong"><img class="brand-logo__gray" src="/src/assets/img/brands/dong-duong-gray.png" alt="Dong Duong" width="150" height="78" loading="lazy" /><img class="brand-logo__color" src="/src/assets/img/brands/dong-duong-color.png" alt="" width="150" height="78" loading="lazy" /></a></div>
+    <div class="kit-forms-pair"><a class="brand-logo" href="#" aria-label="SMEG"><img class="brand-logo__gray" src="/src/assets/img/brands/smeg-gray.png" alt="SMEG" width="150" height="78" loading="lazy" /><img class="brand-logo__color" src="/src/assets/img/brands/smeg-color.png" alt="" width="150" height="78" loading="lazy" /></a><a class="brand-logo is-hover" href="#" aria-label="SMEG"><img class="brand-logo__gray" src="/src/assets/img/brands/smeg-gray.png" alt="SMEG" width="150" height="78" loading="lazy" /><img class="brand-logo__color" src="/src/assets/img/brands/smeg-color.png" alt="" width="150" height="78" loading="lazy" /></a></div>
+    <div class="kit-forms-pair"><a class="brand-logo" href="#" aria-label="KALTEK"><img class="brand-logo__gray" src="/src/assets/img/brands/kaltek-gray.png" alt="KALTEK" width="150" height="78" loading="lazy" /><img class="brand-logo__color" src="/src/assets/img/brands/kaltek-color.png" alt="" width="150" height="78" loading="lazy" /></a><a class="brand-logo is-hover" href="#" aria-label="KALTEK"><img class="brand-logo__gray" src="/src/assets/img/brands/kaltek-gray.png" alt="KALTEK" width="150" height="78" loading="lazy" /><img class="brand-logo__color" src="/src/assets/img/brands/kaltek-color.png" alt="" width="150" height="78" loading="lazy" /></a></div>
+    <div class="kit-forms-pair"><a class="brand-logo" href="#" aria-label="GILARDONI"><img class="brand-logo__gray" src="/src/assets/img/brands/gilardoni-gray.png" alt="GILARDONI" width="150" height="78" loading="lazy" /><img class="brand-logo__color" src="/src/assets/img/brands/gilardoni-color.png" alt="" width="150" height="78" loading="lazy" /></a><a class="brand-logo is-hover" href="#" aria-label="GILARDONI"><img class="brand-logo__gray" src="/src/assets/img/brands/gilardoni-gray.png" alt="GILARDONI" width="150" height="78" loading="lazy" /><img class="brand-logo__color" src="/src/assets/img/brands/gilardoni-color.png" alt="" width="150" height="78" loading="lazy" /></a></div>
+    <div class="kit-forms-pair"><a class="brand-logo" href="#" aria-label="EBERS"><img class="brand-logo__gray" src="/src/assets/img/brands/ebers-gray.png" alt="EBERS" width="150" height="78" loading="lazy" /><img class="brand-logo__color" src="/src/assets/img/brands/ebers-color.png" alt="" width="150" height="78" loading="lazy" /></a><a class="brand-logo is-hover" href="#" aria-label="EBERS"><img class="brand-logo__gray" src="/src/assets/img/brands/ebers-gray.png" alt="EBERS" width="150" height="78" loading="lazy" /><img class="brand-logo__color" src="/src/assets/img/brands/ebers-color.png" alt="" width="150" height="78" loading="lazy" /></a></div>
+    <div class="kit-forms-pair"><a class="brand-logo" href="#" aria-label="DEKO MedTech"><img class="brand-logo__gray" src="/src/assets/img/brands/deko-gray.png" alt="DEKO MedTech" width="150" height="78" loading="lazy" /><img class="brand-logo__color" src="/src/assets/img/brands/deko-color.png" alt="" width="150" height="78" loading="lazy" /></a><a class="brand-logo is-hover" href="#" aria-label="DEKO MedTech"><img class="brand-logo__gray" src="/src/assets/img/brands/deko-gray.png" alt="DEKO MedTech" width="150" height="78" loading="lazy" /><img class="brand-logo__color" src="/src/assets/img/brands/deko-color.png" alt="" width="150" height="78" loading="lazy" /></a></div>
+  </div>
+</div>

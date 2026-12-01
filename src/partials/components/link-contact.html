@@ -1,0 +1,9 @@
+{{!--
+  Телефон / пошта з іконкою. Параметри:
+    type    phone | mail
+    label   текст; href — tel:/mailto:
+    service true — варіант «Контакт / Сервіс» (іконка 16)
+    class   стани
+  {{> link-contact type="phone" label="+38 (067) 363-80-10" href="tel:+380673638010"}}
+--}}
+<a class="link-contact{{#if service}} link-contact--service{{/if}} {{class}}" href="{{href}}"{{#if disabled}} aria-disabled="true" tabindex="-1"{{/if}}>{{#if service}}{{#if (eq type "phone")}}{{{icon "phone-16"}}}{{else}}{{{icon "mail-16"}}}{{/if}}{{else}}{{#if (eq type "phone")}}{{{icon "phone-14"}}}{{else}}{{{icon "mail-14"}}}{{/if}}{{/if}}<span>{{label}}</span></a>

@@ -1,0 +1,8 @@
+{{!--
+  Кругла кнопка вибору месенджера. Параметри:
+    type   telegram | whatsapp | email
+    size   46 (за замовч.) | 42 | 32
+    class  стани / модифікатори; pressed=true — обраний (aria-pressed)
+  {{> btn-messenger type="telegram"}}
+--}}
+<button class="btn-messenger btn-messenger--{{type}}{{#if size}} btn-messenger--{{size}}{{/if}} {{class}}" type="button" aria-pressed="{{#if pressed}}true{{else}}false{{/if}}" data-messenger{{#if disabled}} disabled{{/if}}>{{#if (eq type "telegram")}}{{#if (eq size "42")}}{{{icon "telegram-18-gradient" keep=true class="btn-messenger__icon-default"}}}{{{icon "telegram-18" class="btn-messenger__icon-hover"}}}{{else}}{{#if (eq size "32")}}{{{icon "telegram-18-gradient" keep=true class="btn-messenger__icon-default"}}}{{{icon "telegram-18" class="btn-messenger__icon-hover"}}}{{else}}{{{icon "telegram-18"}}}{{/if}}{{/if}}<span class="btn-messenger__label">Telegram</span>{{/if}}{{#if (eq type "whatsapp")}}{{{icon "whatsapp-20"}}}<span class="btn-messenger__label">WhatsApp</span>{{/if}}{{#if (eq type "email")}}{{{icon "mail-16"}}}<span class="btn-messenger__label">Email</span>{{/if}}</button>

@@ -1,0 +1,35 @@
+@use 'mixins' as *;
+
+// =====================================================
+// .btn-copy — номер заявки з копіюванням (Figma «Номер заявки / Копіювати»)
+//   Text Regular 16/150% gray-dark + іконка copy-12 (gray 60%) → Hover red → Active red-darken.
+//   JS: [data-copy="текст"] копіює в буфер, додає .is-copied на 1.5 с.
+// =====================================================
+
+.btn-copy {
+  @include text-btn;
+  align-items: flex-end;
+  gap: var(--sp-4);
+  color: var(--color-gray-dark);
+  font-size: var(--fs-16);
+  line-height: 1;
+
+  .icon {
+    margin-bottom: 1px;
+    color: var(--color-gray);
+    opacity: 0.6;
+  }
+
+  &.is-copied { color: var(--color-red); }
+
+  @include hover {
+    color: var(--color-red);
+    .icon { color: var(--color-red); opacity: 1; }
+  }
+  @include active {
+    color: var(--color-red-darken);
+    .icon { color: var(--color-red-darken); opacity: 1; }
+  }
+
+  @include text-btn-nested;
+}

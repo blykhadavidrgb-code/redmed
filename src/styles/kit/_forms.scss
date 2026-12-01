@@ -1,1 +1,17 @@
-// Група компонентів: forms — @use окремих файлів src/styles/components/forms/*
+// Група компонентів: forms — поля, теги, хедер, мобільні блоки, іконки, логотипи
+@use '../components/forms/field';
+@use '../components/forms/quantity';
+@use '../components/forms/chip';
+@use '../components/forms/tag';
+@use '../components/forms/search';
+@use '../components/forms/lang';
+@use '../components/forms/upload';
+@use '../components/forms/tooltip';
+@use '../components/forms/scroll';
+@use '../components/forms/header';
+@use '../components/forms/bottom-nav';
+@use '../components/forms/mobile-menu';
+@use '../components/forms/buy-panel';
+@use '../components/forms/icons-grid';
+@use '../components/forms/brands';
+@use '../components/forms/kit-demo';

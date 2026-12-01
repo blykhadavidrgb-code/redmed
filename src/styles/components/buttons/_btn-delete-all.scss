@@ -1,0 +1,27 @@
+@use 'mixins' as *;
+
+// =====================================================
+// .btn-delete-all — «Видалити все» (Figma «Btn / Видалити все»)
+//   Іконка trash 14 (gray-darken) + Small Regular 14 gray-dark → Hover red → Active red-darken.
+// =====================================================
+
+.btn-delete-all {
+  @include text-btn;
+  gap: var(--sp-6);
+  color: var(--color-gray-dark);
+  font-size: var(--fs-14);
+  line-height: var(--lh-120);
+
+  .icon { color: var(--color-gray-darken); }
+
+  @include hover {
+    color: var(--color-red);
+    .icon { color: var(--color-red); }
+  }
+  @include active {
+    color: var(--color-red-darken);
+    .icon { color: var(--color-red-darken); }
+  }
+
+  @include text-btn-nested;
+}

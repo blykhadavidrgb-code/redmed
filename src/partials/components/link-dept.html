@@ -1,0 +1,2 @@
+{{!-- Контакт відділу. Параметри: name, phone, href, class. {{> link-dept name="Холодильне обладнання" phone="+38 (067) 363-80-10" href="tel:+380673638010"}} --}}
+<a class="link-dept {{class}}" href="{{href}}"{{#if disabled}} aria-disabled="true" tabindex="-1"{{/if}}><span class="link-dept__text"><span class="link-dept__name">{{name}}</span><span class="link-dept__phone">{{phone}}</span></span><span class="link-dept__icon">{{{icon "phone-16-line"}}}</span></a>

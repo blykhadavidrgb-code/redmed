@@ -1,0 +1,103 @@
+@use 'mixins' as *;
+
+// =====================================================
+// .btn-messenger — вибір месенджера для зв'язку (Figma «Месенджер»)
+//   Кругла кнопка з брендовим тонованим фоном. Розміри: 46 (за замовч.), --42 (мобайл), --32 (десктоп)
+//   Бренд: --telegram | --whatsapp | --email
+//   Default: фон бренд-10%, іконка бренду → Hover: фон бренду, іконка біла
+//   Active (.is-active / aria-pressed="true") — «обраний»: пігулка з підписом .btn-messenger__label
+//   <button class="btn-messenger btn-messenger--telegram">{{{icon "telegram-18"}}}<span class="btn-messenger__label">Telegram</span></button>
+// =====================================================
+
+.btn-messenger {
+  @include reset;
+  --msg-size: 46px;
+  --msg-brand: var(--color-messenger-telegram);
+  --msg-tint: var(--color-messenger-telegram-10);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-9);
+  min-width: var(--msg-size);
+  height: var(--msg-size);
+  padding: 0;
+  border-radius: var(--r-round);
+  background-color: var(--msg-tint);
+  color: var(--msg-brand);
+  overflow: hidden;
+  transition: background-color var(--transition), color var(--transition), padding var(--transition), opacity var(--transition);
+
+  .icon { flex-shrink: 0; }
+
+  &__label {
+    display: none;
+    color: var(--color-white);
+    font-size: var(--fs-14);
+    font-weight: var(--fw-medium);
+    line-height: var(--lh-150);
+    white-space: nowrap;
+  }
+
+  &--telegram {
+    --msg-brand: var(--color-messenger-telegram);
+    --msg-tint: var(--color-messenger-telegram-10);
+  }
+  &--whatsapp {
+    --msg-brand: var(--color-green);
+    --msg-tint: var(--color-green-light-10);
+    gap: var(--sp-6);
+  }
+  &--email {
+    --msg-brand: var(--color-red-dark);
+    --msg-tint: var(--color-red-dark-10);
+    gap: var(--sp-6);
+  }
+
+  &--42 { --msg-size: 42px; }
+  &--32 { --msg-size: 32px; }
+
+  // Градієнтна іконка Telegram (32/42) у ховері/активі стає білою моно-іконкою
+  &__icon-hover { display: none; }
+
+  @include hover {
+    background-color: var(--msg-brand);
+    color: var(--color-white);
+
+    .btn-messenger__icon-default { display: none; }
+    .btn-messenger__icon-hover { display: block; }
+  }
+
+  @mixin selected {
+    padding: 0 var(--sp-20) 0 var(--sp-14);
+    background-color: var(--msg-brand);
+    color: var(--color-white);
+
+    .btn-messenger__label { display: block; }
+    .btn-messenger__icon-default { display: none; }
+    .btn-messenger__icon-hover { display: block; }
+  }
+
+  @include active { @include selected; }
+  &[aria-pressed='true'] { @include selected; }
+
+  &--32.is-active,
+  &--32:active,
+  &--32[aria-pressed='true'] {
+    gap: var(--sp-6);
+    padding: 0 var(--sp-16) 0 var(--sp-10);
+
+    .btn-messenger__label {
+      font-size: var(--fs-13);
+      font-weight: var(--fw-regular);
+      line-height: var(--lh-120);
+    }
+  }
+  &--42.is-active,
+  &--42:active,
+  &--42[aria-pressed='true'] { gap: var(--sp-6); }
+
+  @include disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}

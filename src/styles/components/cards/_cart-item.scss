@@ -28,13 +28,13 @@
 
   &__row {
     display: flex;
+    > .card-cart__title { flex: 1 1 0; }
     align-items: center;
     justify-content: space-between;
     gap: var(--sp-8);
   }
 
   &__title {
-    flex: 1 1 0;
     min-width: 0;
     font-size: var(--fs-text);
     font-weight: var(--fw-medium);

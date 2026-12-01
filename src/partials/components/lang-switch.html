@@ -1,0 +1,17 @@
+{{!-- Перемикач мови. Параметри: mobile=true (тільки прапор), state="is-hover|is-open" --}}
+<div class="lang{{#if mobile}} lang--mobile{{/if}}{{#if state}} {{state}}{{/if}}" data-lang>
+  <button class="lang__toggle{{#if (eq state "is-hover")}} is-hover{{/if}}" type="button" data-lang-toggle aria-haspopup="listbox" aria-expanded="{{#if (eq state "is-open")}}true{{else}}false{{/if}}" aria-label="Змінити мову">
+    {{#if mobile}}
+      {{{icon "flag-ua-20" keep=true}}}
+      {{{icon "m-chevron-16"}}}
+    {{else}}
+      {{{icon "flag-ua" keep=true}}}
+      <span>Українська</span>
+      {{{icon "i-chevron-14"}}}
+    {{/if}}
+  </button>
+  <div class="lang__menu" role="listbox">
+    {{> lang-item code="ua" name="Українська" active=true mobile=mobile}}
+    {{> lang-item code="en" name="English" mobile=mobile}}
+  </div>
+</div>

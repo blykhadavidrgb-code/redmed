@@ -1,0 +1,34 @@
+// =====================================================
+// Логотипи брендів — Figma «Сітка логотипів брендів» 1885:44462
+// Default — сірий логотип (70%), Hover — кольоровий 100%
+// =====================================================
+.brand-logo {
+  position: relative;
+  display: block;
+  width: 150px;
+  height: 78px;
+  border-radius: var(--r-12);
+  background: var(--color-white);
+  overflow: hidden;
+
+  img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: opacity var(--transition);
+  }
+  &__color { opacity: 0; }
+
+  &:hover, &.is-hover {
+    .brand-logo__gray { opacity: 0; }
+    .brand-logo__color { opacity: 1; }
+  }
+}
+
+.brands-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 150px);
+  gap: var(--sp-16);
+}

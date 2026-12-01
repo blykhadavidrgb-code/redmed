@@ -1,0 +1,71 @@
+@use 'mixins' as *;
+
+// =====================================================
+// .link-dept — контакт відділу: назва + телефон + іконка в плашці (Figma «Контакт / Відділ»)
+//   <a class="link-dept" href="tel:…">
+//     <span class="link-dept__text"><span class="link-dept__name">Холодильне обладнання</span>
+//       <span class="link-dept__phone">+38 (067) 363-80-10</span></span>
+//     <span class="link-dept__icon">{{{icon "phone-16-line"}}}</span></a>
+//   Hover: телефон red, плашка red-lighter, іконка red → Active: телефон red-darken → Disabled 50%
+// =====================================================
+
+.link-dept {
+  @include reset;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-12);
+  width: 230px;
+  max-width: 100%;
+  transition: opacity var(--transition);
+
+  &__text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-4);
+    white-space: nowrap;
+  }
+
+  &__name {
+    color: var(--color-gray-darken);
+    font-size: var(--fs-12);
+    line-height: var(--lh-150);
+  }
+
+  &__phone {
+    color: var(--color-black);
+    font-size: var(--fs-16);
+    font-weight: var(--fw-medium);
+    line-height: var(--lh-120);
+    transition: color var(--transition);
+  }
+
+  &__icon {
+    display: inline-flex;
+    flex-shrink: 0;
+    padding: var(--sp-8);
+    border-radius: var(--r-8);
+    background-color: var(--color-gray-lighter-2);
+    color: var(--color-gray-darken);
+    transition: background-color var(--transition), color var(--transition);
+  }
+
+  @include hover {
+    .link-dept__phone { color: var(--color-red); }
+    .link-dept__icon {
+      background-color: var(--color-red-lighter);
+      color: var(--color-red);
+    }
+  }
+  @include active {
+    .link-dept__phone { color: var(--color-red-darken); }
+    .link-dept__icon {
+      background-color: var(--color-red-lighter);
+      color: var(--color-red);
+    }
+  }
+  @include disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}

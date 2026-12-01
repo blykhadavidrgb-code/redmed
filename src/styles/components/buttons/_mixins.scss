@@ -42,3 +42,24 @@
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
+
+// Текстова кнопка без рамки (btn-more, btn-hint, btn-copy, btn-delete-all)
+@mixin text-btn {
+  @include reset;
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  transition: color var(--transition), opacity var(--transition);
+}
+
+@mixin text-btn-nested {
+  .icon {
+    flex-shrink: 0;
+    transition: color var(--transition), transform var(--transition), opacity var(--transition);
+  }
+
+  @include disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}

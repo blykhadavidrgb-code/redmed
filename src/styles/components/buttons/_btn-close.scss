@@ -1,0 +1,28 @@
+@use 'mixins' as *;
+
+// =====================================================
+// .btn-close — іконка закриття 19px (Figma «Icons / Close»)
+//   Default: gray 50% → Hover: black 50% → Active: red → Disabled: gray 25%
+//   <button class="btn-close" aria-label="Закрити">{{{icon "close-19"}}}</button>
+// =====================================================
+
+.btn-close {
+  @include reset;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--color-gray);
+  opacity: 0.5;
+  transition: color var(--transition), opacity var(--transition);
+
+  @include hover { color: var(--color-black); }
+  @include active {
+    color: var(--color-red);
+    opacity: 1;
+  }
+  @include disabled {
+    opacity: 0.25;
+    cursor: not-allowed;
+  }
+}

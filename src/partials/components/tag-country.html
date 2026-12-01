@@ -1,0 +1,2 @@
+{{!-- Країна виробника. Параметри: flag (назва іконки, за замовч. "flag-de"), name, sm --}}
+<span class="country{{#if sm}} country--sm{{/if}}">{{#if flag}}{{{icon flag keep=true}}}{{else}}{{{icon "flag-de" keep=true}}}{{/if}}{{#if name}}{{name}}{{else}}Німеччина{{/if}}</span>

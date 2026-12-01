@@ -1,0 +1,52 @@
+@use 'mixins' as *;
+
+// =====================================================
+// .btn-split — «Додати кошика»: кругла іконка + пігулка з текстом (Figma «Додати кошика»)
+//   <button class="btn-split"><span class="btn-split__icon">{{icon basket-22}}</span><span class="btn-split__label">…</span></button>
+// Обидві частини змінюють фон разом: red → hover red-dark → active red-darken; disabled — 50%.
+// =====================================================
+
+.btn-split {
+  @include reset;
+  display: inline-flex;
+  align-items: center;
+  color: var(--color-white);
+  transition: opacity var(--transition);
+
+  &__icon,
+  &__label {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 55px;
+    border-radius: var(--r-round);
+    background-color: var(--color-red);
+    transition: background-color var(--transition);
+  }
+
+  &__icon {
+    width: 55px;
+    flex-shrink: 0;
+  }
+
+  &__label {
+    padding: 0 var(--sp-48);
+    font-size: var(--fs-16);
+    font-weight: var(--fw-medium);
+    line-height: var(--lh-120);
+    white-space: nowrap;
+  }
+
+  @include hover {
+    .btn-split__icon,
+    .btn-split__label { background-color: var(--color-red-dark); }
+  }
+  @include active {
+    .btn-split__icon,
+    .btn-split__label { background-color: var(--color-red-darken); }
+  }
+  @include disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}

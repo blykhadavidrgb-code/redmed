@@ -1,0 +1,318 @@
+@use 'mixins' as *;
+
+// =====================================================
+// .btn — базова кнопка UI-кіту (Figma «Button», «Btn fill», «Btn border», «Btn icon» …)
+//
+// Тип:
+//   .btn--fill            червона заливка (Default red → Hover red-dark → Active red-darken)
+//   .btn--outline         біла, рамка gray-light → hover gray → active red
+//     .btn--bc-gray | --bc-gray50 | --bc-darken50 | --bc-black10   колір рамки за замовчуванням
+//     .btn--accent-text   текст червоніє на hover/active (Контурна 57 · варіант 1, 32px)
+//   .btn--outline-inverse на темному фоні: рамка white-40, hover bg white-12
+//   .btn--icon            біла кругла іконка: іконка gray-dark → hover dark, active рамка #d8d8d8
+//     .btn--icon-muted    іконка gray, без фону (Контурна 36px)
+//     .btn--icon-red      «Btn icon»: hover червона іконка, active bg red-6 + рамка red-14
+//   .btn--slider          стрілка слайдера (bg white-80) · .btn--slider-alt (рамка black-10)
+//   .btn--slider-sm       мала стрілка 28px (Btn slider / Small)
+//   .btn--delete          кругла кнопка «Видалити» 42px
+//   .btn--glass           «Побачити більше» (Btn border / Small)
+//   .btn--call            кругла кнопка дзвінка 53px
+//   .btn--prev            розвертає іконку на 180° (стрілка «назад»)
+//
+// Розмір (висота): .btn--h16 h28 h32 h34 h35 h36 h38 h40 h42 h43 h46 h47 h49 h51 h52 h53 h55 h56 h57 h60
+//   .btn--square          ширина = висоті, без відступів (кнопка-іконка)
+//   .btn--icon-end        відступи для іконки справа (47/38 px)
+//   .btn--sm              32px, 12 Medium (Small border btn / «Надіслати запит»)
+//   .btn--full            ширина 100% (Width=Fill)
+//   .btn--fs12|13|14|16   розмір тексту · .btn--regular — Regular 400
+//
+// Елементи: .btn__circle (червоне коло 22px зі стрілкою), .btn__badge (лічильник)
+// Стани: :hover/.is-hover · :active/.is-active · :disabled/.is-disabled
+// =====================================================
+
+.btn {
+  @include reset;
+  --btn-h: auto;
+  --btn-px: var(--sp-24);
+  --btn-gap: var(--sp-6);
+  --btn-bc: transparent;
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: var(--btn-gap);
+  height: var(--btn-h);
+  padding: 0 var(--btn-pr, var(--btn-px)) 0 var(--btn-pl, var(--btn-px));
+  border: 1px solid var(--btn-bc);
+  border-radius: var(--r-round);
+  font-size: var(--fs-14);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-120);
+  white-space: nowrap;
+  user-select: none;
+  transition:
+    background-color var(--transition),
+    border-color var(--transition),
+    color var(--transition),
+    opacity var(--transition);
+
+  .icon {
+    flex-shrink: 0;
+    transition: color var(--transition), transform var(--transition);
+  }
+
+  @include disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+// ---------- Розміри ----------
+.btn--h16 { --btn-h: 16px; }
+.btn--h28 { --btn-h: 28px; }
+.btn--h32 { --btn-h: 32px; --btn-pl: var(--sp-14); --btn-pr: var(--sp-8); --btn-gap: var(--sp-2); font-size: var(--fs-12); font-weight: var(--fw-regular); }
+.btn--h34 { --btn-h: 34px; --btn-px: var(--sp-12); --btn-gap: var(--sp-4); font-size: var(--fs-12); }
+.btn--h35 { --btn-h: 35px; --btn-px: var(--sp-18); --btn-gap: var(--sp-4); line-height: var(--lh-150); }
+.btn--h36 { --btn-h: 36px; }
+.btn--h38 { --btn-h: 38px; --btn-pl: var(--sp-16); --btn-pr: var(--sp-22); --btn-gap: var(--sp-8); }
+.btn--h40 { --btn-h: 40px; --btn-pl: var(--sp-18); --btn-pr: var(--sp-12); --btn-gap: var(--sp-4); font-size: var(--fs-13); }
+.btn--h42 { --btn-h: 42px; }
+.btn--h43 { --btn-h: 43px; --btn-px: var(--sp-22); --btn-gap: var(--sp-6); }
+.btn--h46 { --btn-h: 46px; }
+.btn--h47 { --btn-h: 47px; --btn-px: var(--sp-27); --btn-gap: var(--sp-6); }
+.btn--h49 { --btn-h: 49px; --btn-px: var(--sp-10); --btn-gap: var(--sp-8); }
+.btn--h51 { --btn-h: 51px; --btn-px: var(--sp-38); --btn-gap: var(--sp-10); font-size: var(--fs-16); }
+.btn--h52 { --btn-h: 52px; --btn-px: var(--sp-18); --btn-gap: var(--sp-8); }
+.btn--h53 { --btn-h: 53px; --btn-px: var(--sp-18); --btn-gap: var(--sp-8); font-size: var(--fs-16); }
+.btn--h55 { --btn-h: 55px; --btn-px: var(--sp-48); --btn-gap: var(--sp-6); font-size: var(--fs-16); }
+.btn--h56 { --btn-h: 56px; --btn-px: var(--sp-26); --btn-gap: var(--sp-10); font-size: var(--fs-16); }
+.btn--h57 { --btn-h: 57px; --btn-px: var(--sp-32); --btn-gap: var(--sp-10); font-size: var(--fs-16); }
+.btn--h60 { --btn-h: 60px; --btn-px: var(--sp-32); --btn-gap: var(--sp-8); font-size: var(--fs-16); color: var(--color-dark); }
+
+.btn--icon-end.btn--h47 { --btn-pl: var(--sp-14); --btn-pr: var(--sp-8); }
+.btn--icon-end.btn--h38 { --btn-px: var(--sp-18); --btn-pl: var(--sp-18); --btn-pr: var(--sp-18); --btn-gap: var(--sp-4); }
+
+.btn--sm { --btn-h: 32px; --btn-px: var(--sp-12); --btn-gap: var(--sp-4); font-size: var(--fs-12); }
+
+.btn--square {
+  width: var(--btn-h);
+  padding: 0;
+}
+
+.btn--full { width: 100%; }
+.btn--fs12 { font-size: var(--fs-12); }
+.btn--fs13 { font-size: var(--fs-13); }
+.btn--fs14 { font-size: var(--fs-14); }
+.btn--fs16 { font-size: var(--fs-16); }
+.btn--regular { font-weight: var(--fw-regular); }
+.btn--lh-normal { line-height: var(--lh-auto); }
+
+// ---------- Fill ----------
+.btn--fill {
+  background-color: var(--color-red);
+  color: var(--color-white);
+
+  @include hover { background-color: var(--color-red-dark); }
+  @include active { background-color: var(--color-red-darken); }
+}
+
+// ---------- Outline ----------
+.btn--outline {
+  --btn-bc: var(--color-gray-light);
+  background-color: var(--color-white);
+  color: var(--color-black);
+
+  @include hover { border-color: var(--color-gray); }
+  @include active { border-color: var(--color-red); }
+}
+
+.btn--h60.btn--outline { color: var(--color-dark); }
+.btn--bc-gray { --btn-bc: var(--color-gray); }
+.btn--bc-gray50 { --btn-bc: var(--color-gray-50); }
+.btn--bc-darken50 { --btn-bc: var(--color-gray-darken-50); }
+.btn--bc-black10 { --btn-bc: var(--color-black-10); }
+
+.btn--accent-text {
+  @include hover { color: var(--color-red); }
+  @include active { color: var(--color-red); }
+}
+
+// ---------- Outline inverse (темний фон) ----------
+.btn--outline-inverse {
+  --btn-bc: var(--color-white-40);
+  background-color: transparent;
+  color: var(--color-white);
+
+  @include hover { background-color: var(--color-white-12); }
+  @include active {
+    background-color: var(--color-white-12);
+    border-color: var(--color-white-50);
+  }
+}
+
+// ---------- Icon (кругла біла кнопка-іконка) ----------
+.btn--icon {
+  --btn-bc: var(--color-gray-light);
+  background-color: var(--color-white);
+  color: var(--color-gray-dark);
+
+  @include hover { color: var(--color-dark); }
+  @include active {
+    color: var(--color-dark);
+    border-color: var(--color-gray-medium-2);
+  }
+}
+
+.btn--icon-muted {
+  background-color: transparent;
+  color: var(--color-gray);
+
+  @include hover { background-color: var(--color-white); }
+  @include active { background-color: var(--color-white); }
+}
+
+.btn--icon-red {
+  @include hover { color: var(--color-red); }
+  @include active {
+    color: var(--color-red);
+    background-color: var(--color-red-6);
+    border-color: var(--color-red-14);
+  }
+}
+
+// Кошик з лічильником (Btn icon / Корзина): бейдж справа зверху
+.btn--icon .btn__badge {
+  top: auto;
+  right: -2px;
+  bottom: 26px;
+}
+
+// ---------- Slider ----------
+.btn--slider {
+  --btn-bc: var(--color-gray-light);
+  background-color: var(--color-white-80);
+  color: var(--color-gray-dark);
+
+  @include hover {
+    background-color: var(--color-white);
+    color: var(--color-dark);
+  }
+  @include active {
+    background-color: var(--color-white);
+    color: var(--color-dark);
+    border-color: var(--color-gray-medium-2);
+  }
+}
+
+.btn--slider-alt { --btn-bc: var(--color-black-10); }
+
+// Мала стрілка 28px (Btn slider / Small)
+.btn--slider-sm {
+  --btn-h: 28px;
+  --btn-bc: var(--color-gray-light);
+  width: 28px;
+  padding: 0;
+  background-color: var(--color-white-80);
+  color: var(--color-gray-dark);
+
+  &.btn--next {
+    --btn-bc: var(--color-black-24);
+    color: var(--color-dark);
+  }
+
+  @include hover {
+    background-color: var(--color-white);
+    border-color: var(--color-gray);
+    color: var(--color-black);
+  }
+  @include active {
+    background-color: var(--color-white);
+    border-color: var(--color-red);
+    color: var(--color-red);
+  }
+}
+
+.btn--prev .icon { transform: rotate(180deg); }
+
+// ---------- Кругла «Видалити» 42px ----------
+.btn--delete {
+  --btn-h: 42px;
+  --btn-bc: var(--color-gray-light);
+  width: 42px;
+  padding: 0;
+  background-color: var(--color-white);
+  color: var(--color-gray);
+
+  @include hover {
+    border-color: var(--color-gray-50);
+    color: var(--color-gray-darken);
+  }
+  @include active {
+    border-color: var(--color-red);
+    color: var(--color-red);
+  }
+}
+
+// ---------- «Побачити більше» (Btn border / Small) ----------
+.btn--glass {
+  --btn-bc: var(--color-gray-light);
+  background: url('../../../assets/img/btn-glass.png') center / 100% 100% no-repeat;
+  box-shadow: var(--shadow-10-3);
+  color: var(--color-gray-darken);
+  backdrop-filter: blur(2.5px);
+
+  .icon { color: var(--color-red); }
+
+  @include hover {
+    background: var(--color-white);
+    border-color: var(--color-gray);
+  }
+  @include active {
+    background: var(--color-white);
+    border-color: var(--color-red);
+  }
+}
+
+// ---------- Кругла кнопка дзвінка 53px ----------
+.btn--call {
+  --btn-h: 53px;
+  width: 53px;
+  padding: 0;
+  border: 5px solid var(--color-red-20);
+  box-shadow: var(--shadow-12-8);
+  background-clip: padding-box;
+}
+
+// ---------- Елементи ----------
+// Червоне коло зі стрілкою всередині кнопки (Контурна 60 / Інверсна 56)
+.btn__circle {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: var(--r-round);
+  background-color: var(--color-red);
+  color: var(--color-white);
+}
+
+// Лічильник (синій кружок з білою рамкою)
+.btn__badge {
+  position: absolute;
+  top: -8px;
+  right: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--color-white);
+  border-radius: var(--r-round);
+  background-color: var(--color-blue);
+  color: var(--color-white);
+  font-size: var(--fs-10);
+  font-weight: var(--fw-medium);
+  line-height: 1;
+}

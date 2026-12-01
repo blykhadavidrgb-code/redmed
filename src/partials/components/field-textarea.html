@@ -1,0 +1,6 @@
+{{!-- Текстова область. Параметри: label, placeholder, value, name, state --}}
+<label class="field field--textarea{{#if state}} {{state}}{{/if}}">
+  <span class="field__label">{{#if label}}{{label}}{{else}}Коментар до запиту{{/if}}</span>
+  <textarea class="field__control" name="{{#if name}}{{name}}{{else}}comment{{/if}}" rows="4" placeholder="{{#if placeholder}}{{placeholder}}{{else}}Зазначте додаткові вимоги чи деталі доставки...{{/if}}"{{#if (eq state "is-disabled")}} disabled{{/if}}>{{value}}</textarea>
+  <span class="field__error">Заповніть це поле</span>
+</label>

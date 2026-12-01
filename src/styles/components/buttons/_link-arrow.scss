@@ -1,0 +1,92 @@
+@use 'mixins' as *;
+
+// =====================================================
+// .link-arrow — посилання «Детальніше» зі стрілкою (Figma «Button / Link», Type=Arrow)
+//   Текст Black + червона стрілка 18 (arrow-up-right-18-thick), gap 6, Small Medium 14.
+//   Розмір тексту: --16 (Text Medium 16) · --13 (Mobile Small Medium 13) · --14s (стрілка 14)
+//   Hover: текст red → Active: текст і стрілка red-darken → Disabled 50%
+//
+// .link-arrow--circle — стрілка в червоному колі (Type=Circle): коло red → red-dark → red-darken
+//   .link-arrow__circle — коло 18px (стрілка arrow-up-right 11), gap 8
+//   --c16  коло 16 + Small Regular 14 (стрілка arrow-up-right-11)
+//   --c22  коло 22 (стрілка 14) — «Всі статті» (Btn), Medium 14; з --16 — Mobile Text Medium 16, gap 10
+//   --c26  коло 26 (стрілка 16) — «Переглянути каталог» (Btn arrow / Link), Medium 16, gap 10
+// =====================================================
+
+.link-arrow {
+  @include reset;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-6);
+  color: var(--color-black);
+  font-size: var(--fs-14);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-120);
+  white-space: nowrap;
+  transition: color var(--transition), opacity var(--transition);
+
+  &__icon {
+    flex-shrink: 0;
+    color: var(--color-red);
+    transition: color var(--transition);
+  }
+
+  &--16 { font-size: var(--fs-16); }
+  &--13 {
+    font-size: var(--fs-13);
+    line-height: var(--lh-auto);
+  }
+
+  @include hover { color: var(--color-red); }
+  @include active {
+    color: var(--color-red-darken);
+    .link-arrow__icon { color: var(--color-red-darken); }
+  }
+  @include disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  // ---------- Стрілка в колі ----------
+  &--circle {
+    gap: var(--sp-8);
+  }
+
+  &__circle {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border-radius: var(--r-round);
+    background-color: var(--color-red);
+    color: var(--color-white);
+    transition: background-color var(--transition);
+  }
+
+  &--circle {
+    @include hover {
+      .link-arrow__circle { background-color: var(--color-red-dark); }
+    }
+    @include active {
+      .link-arrow__circle { background-color: var(--color-red-darken); }
+    }
+  }
+
+  &--c16 {
+    font-weight: var(--fw-regular);
+    .link-arrow__circle { width: 16px; height: 16px; }
+  }
+
+  &--c22 {
+    .link-arrow__circle { width: 22px; height: 22px; }
+    &.link-arrow--16 { gap: var(--sp-10); }
+  }
+
+  &--c26 {
+    gap: var(--sp-10);
+    font-size: var(--fs-16);
+    .link-arrow__circle { width: 26px; height: 26px; }
+  }
+}

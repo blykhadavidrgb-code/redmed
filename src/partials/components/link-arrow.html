@@ -1,0 +1,11 @@
+{{!--
+  Посилання зі стрілкою. Параметри:
+    class   модифікатори: "link-arrow--16", "link-arrow--circle link-arrow--c22" …
+    label   текст (за замовч. «Детальніше»)
+    href    адреса (за замовч. «#»)
+    icon    іконка стрілки (за замовч. arrow-up-right-18-thick); для --circle — іконка в колі (arrow-up-right)
+    circle  true — стрілка в червоному колі
+    disabled true
+  {{> link-arrow label="Детальніше"}} · {{> link-arrow circle=true class="link-arrow--circle link-arrow--16" label="Детальніше"}}
+--}}
+<a class="link-arrow {{class}}" href="{{#if href}}{{href}}{{else}}#{{/if}}"{{#if disabled}} aria-disabled="true" tabindex="-1"{{/if}}><span>{{#if label}}{{label}}{{else}}Детальніше{{/if}}</span>{{#if circle}}<span class="link-arrow__circle">{{#if icon}}{{{icon icon}}}{{else}}{{{icon "arrow-up-right"}}}{{/if}}</span>{{else}}{{#if icon}}{{{icon icon class="link-arrow__icon"}}}{{else}}{{{icon "arrow-up-right-18-thick" class="link-arrow__icon"}}}{{/if}}{{/if}}</a>

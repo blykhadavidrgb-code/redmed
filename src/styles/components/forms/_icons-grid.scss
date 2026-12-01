@@ -1,0 +1,29 @@
+// =====================================================
+// Сітка іконок (демо UI-кіту) — Figma «Icon» 1778:7193
+// =====================================================
+.icons-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+  gap: var(--sp-8);
+
+  &__item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--sp-8);
+    min-height: 88px;
+    padding: var(--sp-12) var(--sp-6);
+    background: var(--color-gray-lighter-1);
+    border: 1px solid var(--color-gray-light);
+    border-radius: var(--r-12);
+    text-align: center;
+    img { max-width: 40px; height: auto; }
+  }
+  &__name {
+    font-size: var(--fs-10);
+    line-height: var(--lh-tight);
+    color: var(--color-gray-dark);
+    word-break: break-all;
+  }
+}

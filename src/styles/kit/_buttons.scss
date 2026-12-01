@@ -1,1 +1,23 @@
-// Група компонентів: buttons — @use окремих файлів src/styles/components/buttons/*
+// =====================================================
+// UI-кіт · група «Кнопки і посилання»
+// API класів — у коментарі на початку кожного файлу компонента.
+// =====================================================
+@use '../components/buttons/btn';
+@use '../components/buttons/btn-split';
+@use '../components/buttons/btn-catalog';
+@use '../components/buttons/btn-contact';
+@use '../components/buttons/btn-close';
+@use '../components/buttons/btn-request';
+@use '../components/buttons/btn-add-request';
+@use '../components/buttons/btn-fav';
+@use '../components/buttons/btn-messenger';
+@use '../components/buttons/btn-social';
+@use '../components/buttons/btn-player';
+@use '../components/buttons/btn-more';
+@use '../components/buttons/btn-hint';
+@use '../components/buttons/btn-copy';
+@use '../components/buttons/btn-delete-all';
+@use '../components/buttons/link-arrow';
+@use '../components/buttons/link';
+@use '../components/buttons/link-contact';
+@use '../components/buttons/link-dept';

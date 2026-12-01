@@ -1,0 +1,37 @@
+@use 'mixins' as *;
+
+// =====================================================
+// .btn-player — кнопки відеоплеєра (Figma «Плеєр / Кнопка»), на темному фоні
+//   Розмір 36 (іконка 18, за замовч.) · --30 (іконка 15) · --27 (мобайл, іконка 13.5)
+//   Іконки: player-pause | prev | next | volume | fullscreen -18 / -15 / -13
+//   Default: білий → Hover: red → Active: red-darken → Disabled 50%
+// =====================================================
+
+.btn-player {
+  @include reset;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  color: var(--color-white);
+  transition: color var(--transition), opacity var(--transition);
+
+  &--30 {
+    width: 30.47px;
+    height: 30.47px;
+  }
+
+  &--27 {
+    width: 27px;
+    height: 27px;
+  }
+
+  @include hover { color: var(--color-red); }
+  @include active { color: var(--color-red-darken); }
+  @include disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}

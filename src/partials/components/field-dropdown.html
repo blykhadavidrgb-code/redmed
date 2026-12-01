@@ -1,0 +1,16 @@
+{{!-- Поле з випадаючим списком. Параметри: label, placeholder, required, state="is-hover|is-focus|is-error|is-disabled|is-open" --}}
+<div class="field field--dropdown{{#if state}} {{state}}{{/if}}" data-dropdown>
+  <span class="field__label">{{#if label}}{{label}}{{else}}Месенджер{{/if}}{{#if required}}<span class="field__req">*</span>{{/if}}</span>
+  <button class="field__toggle" type="button" data-dropdown-toggle aria-haspopup="listbox" aria-expanded="false"{{#if (eq state "is-disabled")}} disabled{{/if}}>
+    <span class="field__value" data-dropdown-value>{{#if placeholder}}{{placeholder}}{{else}}Оберіть зручний канал зв’язку{{/if}}</span>
+    {{{icon "chevron-down-14"}}}
+  </button>
+  <input type="hidden" name="{{#if name}}{{name}}{{else}}messenger{{/if}}" data-dropdown-input />
+  <div class="field__menu" role="listbox">
+    <button class="field__option" type="button" role="option" data-value="telegram">Telegram</button>
+    <button class="field__option" type="button" role="option" data-value="viber">Viber</button>
+    <button class="field__option" type="button" role="option" data-value="whatsapp">WhatsApp</button>
+    <button class="field__option" type="button" role="option" data-value="phone">Телефонний дзвінок</button>
+  </div>
+  <span class="field__error">Заповніть це поле</span>
+</div>

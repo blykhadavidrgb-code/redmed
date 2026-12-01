@@ -1,0 +1,18 @@
+{{!-- Нижня мобільна навігація (≤767px, fixed). Параметри: static=true (демо), active="catalog|fav|cart|more" --}}
+<nav class="bottom-nav{{#if static}} bottom-nav--static{{/if}}" aria-label="Мобільна навігація">
+  <a class="bottom-nav__item{{#if (eq active "catalog")}} is-active{{/if}}" href="#" data-menu="catalog">
+    <span class="bottom-nav__icon">{{{icon "nav-catalog"}}}</span>Каталог
+  </a>
+  <span class="bottom-nav__sep" aria-hidden="true"></span>
+  <a class="bottom-nav__item{{#if (eq active "fav")}} is-active{{/if}}" href="#">
+    <span class="bottom-nav__icon">{{{icon "nav-heart"}}}</span>Вибране
+  </a>
+  <span class="bottom-nav__sep" aria-hidden="true"></span>
+  <a class="bottom-nav__item{{#if (eq active "cart")}} is-active{{/if}}" href="#">
+    <span class="bottom-nav__icon">{{{icon "nav-basket"}}}<span class="counter counter--fill" data-cart-count>2</span></span>Кошик
+  </a>
+  <span class="bottom-nav__sep" aria-hidden="true"></span>
+  <button class="bottom-nav__item{{#if (eq active "more")}} is-active{{/if}}" type="button" data-menu="mobile">
+    <span class="bottom-nav__icon">{{{icon "nav-menu"}}}</span>Інше
+  </button>
+</nav>

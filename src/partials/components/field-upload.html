@@ -1,0 +1,9 @@
+{{!-- Завантаження файлу. Параметри: state="is-hover|is-active|is-disabled" --}}
+<label class="upload{{#if state}} {{state}}{{/if}}" data-upload>
+  <input class="upload__input" type="file" accept=".pdf,.pptx,.docx" data-upload-input{{#if (eq state "is-disabled")}} disabled{{/if}} />
+  <span class="upload__icon" data-upload-icon>{{{icon "paperclip-18"}}}</span>
+  <span class="upload__text">
+    <span class="upload__title" data-upload-title>Додати презентацію компанії або каталог</span>
+    <span class="upload__hint" data-upload-hint>PDF, PPTX або DOCX, до 20 МБ</span>
+  </span>
+</label>

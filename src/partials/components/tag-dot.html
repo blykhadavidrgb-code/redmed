@@ -1,0 +1,2 @@
+{{!-- Тег з крапкою. Параметри: label, color="neutral|red" (за замовч. blue), dot=false щоб прибрати крапку --}}
+<span class="tag{{#if color}} tag--{{color}}{{/if}}{{#if sm}} tag--sm{{/if}}">{{#unless sm}}<span class="tag__dot">{{{icon "dot-6"}}}</span>{{/unless}}{{label}}</span>

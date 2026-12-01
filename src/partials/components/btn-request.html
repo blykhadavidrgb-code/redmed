@@ -1,0 +1,2 @@
+{{!-- Кнопка-стрілка «Запит». Параметри: label, class (btn-request--text — завжди з текстом), href. {{> btn-request label="Надіслати запит"}} --}}
+<a class="btn-request {{class}}" href="{{#if href}}{{href}}{{else}}#{{/if}}"{{#if disabled}} aria-disabled="true" tabindex="-1"{{/if}}><span class="btn-request__label">{{#if label}}{{label}}{{else}}Надіслати запит{{/if}}</span>{{{icon "arrow-up-right-14-thin"}}}</a>

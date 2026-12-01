@@ -1,0 +1,8 @@
+{{!-- Стаття в результатах пошуку. Параметри: title, meta, mobile --}}
+<article class="search-article{{#if mobile}} search-article--mobile{{/if}}">
+  <h3 class="search-article__title">{{#if title}}{{title}}{{else}}Стандарти стерилізації: роль сучасних автоклавів у медичній практиці{{/if}}</h3>
+  <div class="search-article__foot">
+    <span class="search-article__meta">{{#if meta}}{{meta}}{{else}}Спеціалісту{{/if}}</span>
+    <a class="search-article__more" href="#">Читати <span class="search-article__more-ic">{{{icon "arrow-up-right-11"}}}</span></a>
+  </div>
+</article>
