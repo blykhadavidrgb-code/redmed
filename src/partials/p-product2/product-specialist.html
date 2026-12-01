@@ -1,1 +1,37 @@
-<!-- product-specialist (product2 agent) -->
+{{!--
+  «Звʼязатися з фахівцем» — плаваючий віджет (Figma 717:20018 / 818:82373, mobile 1320:79370 / 1320:80042).
+  Desktop / tablet: кругла кнопка → картка кіту card-specialist (закриття ×, Esc, клік поза карткою).
+  Mobile (≤767px): кнопка відкриває bottom sheet #modal-specialist (система модалок кіту).
+--}}
+<div class="p2-specialist" data-p2-specialist>
+  <button class="card-specialist-call p2-specialist__call" type="button" aria-label="Звʼязатися з фахівцем" aria-expanded="false" aria-controls="p2-specialist-panel" data-p2-specialist-toggle>{{{icon "phone-21"}}}</button>
+  <div class="p2-specialist__panel" id="p2-specialist-panel" role="dialog" aria-label="Звʼязатися з фахівцем" hidden data-p2-specialist-panel>
+    {{> card-specialist name="Олена" role="Відділ продажу холодильного обладнання" phone="+38 (067) 363-80-10" email="sales@redmedua.com" avatar="/src/assets/img/product2/specialist-olena.jpg"}}
+  </div>
+</div>
+
+<div class="modal p2-specialist-sheet" id="modal-specialist" aria-hidden="true">
+  <div class="modal__overlay" data-modal-close></div>
+  <div class="modal__window p2-specialist-sheet__window" role="dialog" aria-modal="true" aria-labelledby="p2-specialist-sheet-title">
+    <h2 class="p2-specialist-sheet__title" id="p2-specialist-sheet-title">Звʼязатися з фахівцем</h2>
+    <div class="p2-specialist-sheet__body">
+      <div class="p2-specialist-sheet__person">
+        <img class="p2-specialist-sheet__avatar" src="/src/assets/img/product2/specialist-olena.jpg" alt="Олена" width="46" height="46" loading="lazy" />
+        <div>
+          <p class="p2-specialist-sheet__name">Олена</p>
+          <p class="p2-specialist-sheet__role">Відділ продажу<br>холодильного обладнання</p>
+        </div>
+      </div>
+      <div class="p2-specialist-sheet__contacts">
+        <a class="p2-specialist-sheet__link" href="tel:+380673638010">{{{icon "phone-16"}}}+38 (067) 363-80-10</a>
+        <a class="p2-specialist-sheet__link" href="mailto:sales@redmedua.com">{{{icon "mail-16"}}}sales@redmedua.com</a>
+      </div>
+      <div class="p2-specialist-sheet__socials">
+        <a class="p2-specialist-sheet__social p2-specialist-sheet__social--telegram" href="#"><img class="icon" src="/src/assets/icons/telegram-18-gradient.svg" width="17" height="18" alt="">Telegram</a>
+        <a class="p2-specialist-sheet__social p2-specialist-sheet__social--whatsapp" href="#">{{{icon "ui-whatsapp-20"}}}WhatsApp</a>
+        <a class="p2-specialist-sheet__social p2-specialist-sheet__social--viber" href="#">{{{icon "viber-19"}}}Viber</a>
+      </div>
+      <button class="btn btn--outline btn--h55 btn--full btn--fs16" type="button" data-modal-close>Закрити</button>
+    </div>
+  </div>
+</div>

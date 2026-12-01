@@ -1,1 +1,99 @@
-<!-- product-support (product2 agent) -->
+{{!--
+  Таб «Підтримка» картки товару (Figma 1065:57106; стани з підказками 1487:23758 / 1487:27062 / 1487:27899;
+  mobile 1320:77347 …). Підказки — кіт .btn-hint + .tooltip--float (hover / focus / tap).
+  Блок «Пам’ятка» опціональний: {{> product-support noMemo=true }}.
+  «Згенерувати PDF» — друк / збереження пам’ятки в PDF (window.print, див. product2.js).
+--}}
+<div class="p2-support">
+  <h3 class="p2-support__title">Післяпродажна підтримка</h3>
+
+  <div class="p2-support__ready">
+    <div class="p2-support__ready-head">
+      <span class="p2-support__badge p2-support__badge--green">{{{icon "ui-check-circle-18"}}}</span>
+      <p class="p2-support__subtitle p2-support__subtitle--narrow">Обладнання підготовлене до&nbsp;продажу та використання</p>
+    </div>
+    <p class="p2-support__text">Обладнання проходить <b>передпродажну підготовку</b>: перевірку працездатності, комплектності, базове налаштування та оформлення документів.<br><b>Ви отримуєте техніку, повністю готову до використання.</b></p>
+  </div>
+
+  <dl class="p2-support__terms">
+    <div class="p2-support__row">
+      <dt class="p2-support__label" data-tooltip>
+        <span>Підключення / введення в експлуатацію</span>
+        <button class="btn-hint" type="button" aria-label="Підказка: підключення" aria-describedby="p2-tip-connect">{{{icon "help-circle-16"}}}</button>
+        <span class="tooltip tooltip--detailed tooltip--float p2-support__tip" role="tooltip" id="p2-tip-connect">Наші спеціалісти допоможуть із підключенням, налаштуванням та перевіркою працездатності обладнання. Необхідність і вартість послуги узгоджуються індивідуально.</span>
+      </dt>
+      <dd class="p2-support__value">[За погодженням]</dd>
+    </div>
+    <div class="p2-support__row">
+      <dt class="p2-support__label" data-tooltip>
+        <span>Гарантія</span>
+        <button class="btn-hint" type="button" aria-label="Підказка: гарантія" aria-describedby="p2-tip-warranty">{{{icon "help-circle-16"}}}</button>
+        <span class="tooltip tooltip--detailed tooltip--float p2-support__tip" role="tooltip" id="p2-tip-warranty">Гарантія поширюється на виробничі дефекти та несправності, що виникли за умови належної експлуатації. Термін і умови гарантії визначаються виробником.</span>
+      </dt>
+      <dd class="p2-support__value">12 місяців</dd>
+    </div>
+    <div class="p2-support__row p2-support__row--stack">
+      <dt class="p2-support__label" data-tooltip>
+        <span>Регламентне технічне обслуговування</span>
+        <button class="btn-hint" type="button" aria-label="Підказка: технічне обслуговування" aria-describedby="p2-tip-service">{{{icon "help-circle-16"}}}</button>
+        <span class="tooltip tooltip--detailed tooltip--float p2-support__tip" role="tooltip" id="p2-tip-service">Періодичність та перелік сервісних робіт визначаються виробником. Своєчасне обслуговування допомагає запобігти несправностям і продовжити термін служби обладнання.</span>
+      </dt>
+      <dd class="p2-support__value p2-support__value--text">Виконується згідно з вимогами виробника. Детальні умови дивіться в інструкції з експлуатації або звертайтеся до сервісної служби.</dd>
+    </div>
+  </dl>
+
+  {{#unless noMemo}}
+  <section class="p2-support__memo" data-p2-memo aria-labelledby="p2-memo-title">
+    <div class="p2-support__memo-head">
+      <h4 class="p2-support__subtitle" id="p2-memo-title">Пам’ятка для користувача приладу</h4>
+      <button class="btn btn--outline btn--sm btn--regular p2-support__pdf" type="button" data-p2-print>
+        <span class="btn__label">Згенерувати PDF</span>{{{icon "download-14" class="btn__icon-accent"}}}
+      </button>
+    </div>
+    <p class="p2-support__text">Рекомендації для безпечної, правильної та стабільної роботи обладнання. Дотримання цих правил <b>допомагає забезпечити надійну експлуатацію приладу</b> та зберегти умови гарантії.</p>
+    <ul class="p2-support__checks">
+      <li>{{{icon "sol-check-circle"}}}<span>Використовуйте обладнання відповідно до <b>інструкції з експлуатації</b>.</span></li>
+      <li>{{{icon "sol-check-circle"}}}<span>Дотримуйтесь <b>рекомендованих умов</b> навколишнього середовища (температура, вологість).</span></li>
+      <li>{{{icon "sol-check-circle"}}}<span>Забезпечте <b>стабільне електроживлення</b> та заземлення.</span></li>
+      <li>{{{icon "sol-check-circle"}}}<span>Регулярно виконуйте <b>базовий догляд</b> та <b>очищення</b> згідно з інструкцією.</span></li>
+      <li>{{{icon "sol-check-circle"}}}<span><b>Не використовуйте пристрій не за призначенням.</b></span></li>
+      <li>{{{icon "sol-check-circle"}}}<span><b>Не виконуйте самостійний ремонт</b> або внесення змін у конструкцію.</span></li>
+      <li>{{{icon "sol-check-circle"}}}<span>У разі появи нестандартних повідомлень, помилок або підозри на несправність зверніться до <b>сервісної служби</b>.</span></li>
+    </ul>
+  </section>
+  {{/unless}}
+
+  <section class="p2-support__docs" aria-labelledby="p2-support-docs-title">
+    <div class="p2-support__docs-head">
+      <span class="p2-support__badge p2-support__badge--orange">{{{icon "ui-file-text-18-v2"}}}</span>
+      <h4 class="p2-support__subtitle" id="p2-support-docs-title">Документи, що надаються з обладнанням</h4>
+    </div>
+    <p class="p2-support__text">Разом з обладнанням ви отримуєте <b>такі документи</b> (залежно від типу обладнання):</p>
+    <ul class="p2-support__checks p2-support__checks--green">
+      <li>{{{icon "sol-check-circle"}}}<span><b>Інструкція з експлуатації</b> (українською мовою)</span></li>
+      <li>{{{icon "sol-check-circle"}}}<span><b>Гарантійний талон</b></span></li>
+      <li>{{{icon "sol-check-circle"}}}<span><b>Журнал технічного обслуговування</b> та ремонту</span></li>
+      <li>{{{icon "sol-check-circle"}}}<span><b>Журнал навчання персоналу</b></span></li>
+      <li>{{{icon "sol-check-circle"}}}<span>Контрольний <b>чек-лист передпродажної підготовки</b></span></li>
+      <li>{{{icon "sol-check-circle"}}}<span>Документи щодо <b>калібрування / повірки</b> (якщо застосовно)</span></li>
+    </ul>
+    <div class="p2-support__note" role="note">
+      {{{icon "ui-alert-circle-20"}}}
+      <p>Зазначені документи пов'язані з <b>гарантійними та сервісними умовами</b>, тому їх важливо зберігати <b>протягом усього строку експлуатації</b> обладнання.</p>
+    </div>
+  </section>
+
+  <section class="p2-support__service" aria-labelledby="p2-service-title">
+    <div class="p2-support__service-info">
+      <h4 class="p2-support__subtitle" id="p2-service-title">Сервісна служба RM-Service</h4>
+      <p class="p2-support__text">Звертайтесь з будь-яких питань щодо експлуатації, обслуговування та ремонту обладнання.</p>
+    </div>
+    <div class="p2-support__service-contacts">
+      <div>
+        <a class="p2-support__contact" href="tel:0800301080">{{{icon "ui-phone-16-v2"}}}0-800-30-10-80</a>
+        <p class="p2-support__contact-note">(<b>безкоштовно</b> з усіх операторів)</p>
+      </div>
+      <a class="p2-support__contact" href="mailto:service@redmedua.com">{{{icon "ui-mail-16"}}}service@redmedua.com</a>
+    </div>
+  </section>
+</div>

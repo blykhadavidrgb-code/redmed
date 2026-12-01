@@ -1,5 +1,5 @@
-{{!-- Документ / Рядок. Params: title, href, btn (текст кнопки, деф. «Надіслати запит»), class (is-hover | is-active | is-disabled) --}}
-<a class="card-doc {{class}}" href="{{#if href}}{{href}}{{else}}#{{/if}}"{{#if (eq class "is-disabled")}} aria-disabled="true" tabindex="-1"{{/if}}>
+{{!-- Документ / Рядок. Params: title, href, btn (текст кнопки, деф. «Надіслати запит»), class (is-hover | is-active | is-disabled), modal (id модалки → data-modal-open) --}}
+<a class="card-doc {{class}}" href="{{#if href}}{{href}}{{else}}#{{/if}}"{{#if modal}} data-modal-open="{{modal}}"{{/if}}{{#if (eq class "is-disabled")}} aria-disabled="true" tabindex="-1"{{/if}}>
   <span class="card-doc__main">
     <span class="card-doc__icon">{{{icon "file-text"}}}</span>
     <span class="card-doc__title">{{title}}</span>

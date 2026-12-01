@@ -1,1 +1,55 @@
-<!-- product-viewers (product2 agent) -->
+{{!--
+  Повноекранний перегляд фото / відео товару (Figma 724:29760, 756:31050; mobile 1320:79270, 1320:79300, 1333:78731).
+  Відкриття (див. product2.js):
+    [data-gallery-open="<i>"]  — фото з індексом i; список фото — усі [data-gallery-src] сторінки
+                                 (або img у тригері, якщо атрибута немає)
+    [data-video-open]          — відео (data-video-src, постер — data-video-poster або img у тригері)
+  Керування: стрілки, мініатюри, ← → на клавіатурі, Esc, свайп. Заголовок — data-viewer-title на тригері
+  або data-product-title найближчого [data-product-page], інакше h1.
+--}}
+<div class="modal p2-viewer" id="modal-viewer" aria-hidden="true" data-p2-viewer>
+  <div class="modal__overlay p2-viewer__overlay" data-modal-close></div>
+  <div class="modal__window p2-viewer__window" role="dialog" aria-modal="true" aria-labelledby="p2-viewer-title">
+    <div class="p2-viewer__head">
+      <h2 class="p2-viewer__title" id="p2-viewer-title" data-viewer-title></h2>
+      <button class="p2-viewer__close" type="button" data-modal-close aria-label="Закрити перегляд">{{{icon "ui-close-28"}}}</button>
+    </div>
+
+    <div class="p2-viewer__body">
+      <div class="p2-viewer__stage" data-viewer-stage>
+        <figure class="p2-viewer__media" data-viewer-media>
+          <img class="p2-viewer__img" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="" data-viewer-img />
+          <div class="p2-viewer__video" data-viewer-video hidden>
+            <video class="p2-viewer__video-el" playsinline preload="metadata" data-viewer-video-el></video>
+            <button class="p2-viewer__bigplay" type="button" aria-label="Відтворити відео" data-player-toggle-big>{{{icon "ui-play-18"}}}</button>
+            <div class="p2-player" data-player>
+              <div class="p2-player__top">
+                <span class="p2-player__time" data-player-time>0:00 / 0:00</span>
+              </div>
+              <input class="p2-player__progress" type="range" min="0" max="1000" value="0" step="1" aria-label="Перемотування" data-player-progress />
+              <div class="p2-player__bar">
+                <div class="p2-player__group">
+                  <button class="btn-player" type="button" aria-label="Відтворити" data-player-toggle>
+                    <span class="p2-player__ico-play">{{{icon "ui-play-18"}}}</span><span class="p2-player__ico-pause">{{{icon "player-pause-18"}}}</span>
+                  </button>
+                  <button class="btn-player" type="button" aria-label="Попереднє" data-viewer-prev>{{{icon "player-prev-18"}}}</button>
+                  <button class="btn-player" type="button" aria-label="Наступне" data-viewer-next>{{{icon "player-next-18"}}}</button>
+                </div>
+                <div class="p2-player__group">
+                  <button class="btn-player" type="button" aria-label="Вимкнути звук" aria-pressed="false" data-player-mute>{{{icon "player-volume-18"}}}</button>
+                  <button class="btn-player" type="button" aria-label="На весь екран" data-player-fullscreen>{{{icon "player-fullscreen-18"}}}</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </figure>
+        <button class="slider-arrow slider-arrow--prev p2-viewer__arrow p2-viewer__arrow--prev" type="button" aria-label="Попереднє фото" data-viewer-prev>{{{icon "arrow-up-right-fill"}}}</button>
+        <button class="slider-arrow slider-arrow--next p2-viewer__arrow p2-viewer__arrow--next" type="button" aria-label="Наступне фото" data-viewer-next>{{{icon "arrow-up-right-fill"}}}</button>
+        <span class="p2-viewer__counter" aria-live="polite" data-viewer-counter></span>
+      </div>
+
+      <div class="gallery-thumbs p2-viewer__thumbs" role="tablist" aria-label="Мініатюри" data-viewer-thumbs></div>
+    </div>
+  </div>
+  <template data-viewer-play-icon>{{{icon "ui-play-18"}}}</template>
+</div>

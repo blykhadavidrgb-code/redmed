@@ -1,1 +1,64 @@
-<!-- product-docs (product2 agent) -->
+{{!--
+  Таб «Документи» картки товару (Figma 818:75417 / 1457:177561 / 1457:180096, mobile 1320:76400 …).
+  Варіанти макету відрізняються лише набором розділів:
+    {{> product-docs }}                               — усі три розділи
+    {{> product-docs noLocal=true }}                  — без «Реєстраційна документація»
+    {{> product-docs noFactory=true noLocal=true }}   — лише рекламні матеріали
+  Документи «за запитом» відкривають поп-ап запиту (data-modal-open="request").
+--}}
+<div class="p2-docs">
+  <section class="p2-docs__group p2-docs__group--booklets" aria-labelledby="p2-docs-booklets">
+    <h3 class="p2-docs__title" id="p2-docs-booklets">Рекламні матеріали</h3>
+
+    {{!-- Desktop / tablet: сітка буклетів (кіт card-doc-file) --}}
+    <div class="p2-docs__booklets">
+      {{> card-doc-file title="Буклет SIGMA 8KBS" href="/src/assets/img/cards/booklet-sigma.jpg"}}
+      {{> card-doc-file title="Буклет SIGMA 8KBS" href="/src/assets/img/cards/booklet-sigma.jpg"}}
+      {{> card-doc-file title="Буклет SIGMA 8KBS" href="/src/assets/img/cards/booklet-sigma.jpg"}}
+      {{> card-doc-file title="Буклет SIGMA 8KBS" href="/src/assets/img/cards/booklet-sigma.jpg"}}
+    </div>
+
+    {{!-- Mobile: список буклетів --}}
+    <ul class="p2-docs__list p2-docs__list--booklets">
+      <li class="p2-docs__booklet">
+        <img class="p2-docs__booklet-img" src="/src/assets/img/cards/booklet-sigma.jpg" alt="" width="57" height="80" loading="lazy" />
+        <span class="p2-docs__booklet-title">Буклет SIGMA 8KBS</span>
+        <a class="btn btn--icon btn--h40 btn--square p2-docs__booklet-btn" href="/src/assets/img/cards/booklet-sigma.jpg" download aria-label="Завантажити «Буклет SIGMA 8KBS»">{{{icon "download-20"}}}</a>
+      </li>
+      <li class="p2-docs__booklet">
+        <img class="p2-docs__booklet-img" src="/src/assets/img/cards/booklet-sigma.jpg" alt="" width="57" height="80" loading="lazy" />
+        <span class="p2-docs__booklet-title">Буклет SIGMA 8KBS</span>
+        <a class="btn btn--icon btn--h40 btn--square p2-docs__booklet-btn" href="/src/assets/img/cards/booklet-sigma.jpg" download aria-label="Завантажити «Буклет SIGMA 8KBS»">{{{icon "download-20"}}}</a>
+      </li>
+      <li class="p2-docs__booklet">
+        <img class="p2-docs__booklet-img" src="/src/assets/img/cards/booklet-sigma.jpg" alt="" width="57" height="80" loading="lazy" />
+        <span class="p2-docs__booklet-title">Буклет SIGMA 8KBS</span>
+        <a class="btn btn--icon btn--h40 btn--square p2-docs__booklet-btn" href="/src/assets/img/cards/booklet-sigma.jpg" download aria-label="Завантажити «Буклет SIGMA 8KBS»">{{{icon "download-20"}}}</a>
+      </li>
+    </ul>
+  </section>
+
+  {{#unless noFactory}}
+  <section class="p2-docs__group">
+    {{> card-section-title title="Заводська документація" note="(доступно тільки за запитом)"}}
+    <ul class="p2-docs__list">
+      <li>{{> card-doc title="Паспорт медичного обладнання" modal="request"}}</li>
+      <li>{{> card-doc title="Інструкція з експлуатації обладнання" modal="request"}}</li>
+      <li>{{> card-doc title="Сертифікат відповідності виробника" modal="request"}}</li>
+      <li>{{> card-doc title="Гарантійна документація виробника" modal="request"}}</li>
+    </ul>
+  </section>
+  {{/unless}}
+
+  {{#unless noLocal}}
+  <section class="p2-docs__group">
+    {{> card-section-title title="Реєстраційна документація" note="(доступно тільки за запитом)"}}
+    <ul class="p2-docs__list">
+      <li>{{> card-doc title="Бланк замовлення обладнання" modal="request"}}</li>
+      <li>{{> card-doc title="Заявка на ремонт" modal="request"}}</li>
+      <li>{{> card-doc title="Заявка на сервісне обслуговування" modal="request"}}</li>
+      <li>{{> card-doc title="Заявка на технічне обслуговування" modal="request"}}</li>
+    </ul>
+  </section>
+  {{/unless}}
+</div>
