@@ -307,3 +307,32 @@
   --shadow-12-8: 0 0 12px rgba(0, 0, 0, 0.08); // Btn round / Call
   --shadow-10-3: 0 0 10px rgba(0, 0, 0, 0.03); // Btn border / Small
 }
+
+// ---------- cards group: картки ----------
+:root {
+  --color-black-12: rgba(0, 0, 0, 0.12);
+  --color-gray-light-48: rgba(229, 229, 229, 0.48);
+  --color-gray-lighter-2-60: rgba(246, 246, 246, 0.6);
+  --color-gray-lighter-2-80: rgba(246, 246, 246, 0.8);
+  --color-white-20: rgba(255, 255, 255, 0.2);
+  --color-flag-pl-red: #dc143c; // Прапор PL
+  --fs-small-d: 14px; // Small 14, не зменшується на мобайлі
+  --fs-text-m: 15px; // Text Medium 15
+  --fs-stat-year: 22px; // Card / Stat — рік
+  --fs-direction: 26px; // Напрям / Сервіс — заголовок картки
+  --fs-rating: 26px; // Рейтинг Google L
+  --fs-rating-m: 19px;
+  --fs-rating-s: 17px;
+  --fs-step-m: 40px; // Крок — номер (мобайл)
+  --shadow-8: 0 0 8px rgba(0, 0, 0, 0.02); // Відгук
+  --shadow-8-6: 0 0 8px rgba(0, 0, 0, 0.06); // Документ — hover
+  --shadow-card: 0 1px 5px rgba(17, 25, 38, 0.02); // Карточка товару
+}
+
+// ---------- forms group: поля, теги, хедер ----------
+:root {
+  --color-red-border: #ffd9db; // Tag / Red — рамка
+  --header-h-mobile: 63px; // Header / Mobile
+  --shadow-buy: 0 -4px 24px rgba(0, 0, 0, 0.08); // Покупка / Панель
+  --shadow-tooltip: 0 0 12px rgba(0, 0, 0, 0.08);
+}
