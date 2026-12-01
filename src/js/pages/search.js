@@ -278,6 +278,7 @@ function initDropdown() {
       const input = barForm.querySelector('input');
       activeInput = input;
       input.focus();
+      input.select();
       if (input.value.trim().length >= MIN_CHARS) update(input.value);
     });
   });

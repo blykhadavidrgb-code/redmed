@@ -1,0 +1,33 @@
+{{!-- Кошик запиту — права колонка: «Ваш запит на товар» + форма (popup.js: form[data-request-form]) --}}
+<div class="modal-request cart-request">
+  <div class="modal-request__head cart-request__head">
+    <h3 class="modal-request__title cart-request__title">Ваш запит на товар</h3>
+    <p class="modal-request__subtitle cart-request__subtitle">Залиште заявку, а ми підберемо рішення та <b>безкоштовно</b> проконсультуємо вас</p>
+  </div>
+  <form class="cart-form" data-request-form="cart" data-cart-form novalidate>
+    <input type="hidden" name="source" value="Кошик запиту">
+    <input type="hidden" name="items" value="" data-cart-items-input>
+    <div class="cart-form__fields">
+      <div class="cart-form__row">
+        {{> field-input label="Ім'я" name="name" placeholder="Ваше ім'я" required=true}}
+        {{> field-phone name="phone" required=true}}
+      </div>
+      <div class="cart-form__row cart-form__row--end">
+        {{> field-input label="Email" name="email" type="email" placeholder="Ваш email" required=true}}
+        <div class="cart-form__group" role="group" aria-labelledby="cart-messenger-label">
+          <p class="cart-form__label" id="cart-messenger-label">Зручний канал зв’язку</p>
+          <div class="cart-form__messengers" data-messenger-group data-name="messenger">
+            {{> btn-messenger type="telegram" pressed=true}}
+            {{> btn-messenger type="whatsapp"}}
+            {{> btn-messenger type="email"}}
+          </div>
+        </div>
+      </div>
+      {{> field-textarea name="comment"}}
+    </div>
+    <div class="cart-form__submit">
+      <button class="btn btn--fill btn--h51 cart-form__btn" type="submit"><span class="btn__label">Надіслати запит</span></button>
+      <p class="modal-request__consent cart-form__consent">Надсилаючи запит, ви погоджуєтеся з обробкою персональних даних згідно з <a href="./privacy.html">політикою конфіденційності</a> компанії РЕДМЕД</p>
+    </div>
+  </form>
+</div>

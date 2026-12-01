@@ -104,6 +104,7 @@
     &__panel { padding-inline: var(--sp-32); }
     &__track { --slider-gap: 33px; }
     &__item + &__item::before { left: -17px; }
+    &__br { display: none; }
   }
 
   @media (max-width: 1023px) {

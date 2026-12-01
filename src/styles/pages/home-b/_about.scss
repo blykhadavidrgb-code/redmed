@@ -263,8 +263,10 @@
 
   // ---------- Адаптив ----------
   @media (max-width: 1279px) {
-    &__inner { gap: var(--sp-60); }
-    &__title { font-size: var(--fs-40); }
+    &__inner { gap: var(--sp-48); }
+    &__content { flex: 1 1 0; }
+    &__visual { flex: 1 1 0; max-width: 603px; }
+    &__title { font-size: var(--fs-36); }
     &__content { gap: var(--sp-48); }
   }
 
@@ -283,6 +285,7 @@
     &__grid { display: none; }
     &__text { gap: var(--sp-12); }
     &__accent { display: inline; }
+    &__content { flex: none; }
     &__visual { flex: none; width: 100%; max-width: 603px; }
   }
 

@@ -1,0 +1,360 @@
+// =====================================================
+// Головна / Hero (Figma 1226:67262 desktop · 1271:76232 mobile)
+//   .home-hero__content   текст, кнопки, статистика
+//   .home-hero__collage   десктопний колаж (позиції в % від 673 × 625)
+//   .home-hero__scene     мобільна сцена (три фото + плашки), ≤1023
+//   .home-brands          стрічка логотипів — безкінечний автослайдер (JS: home-a.js)
+// =====================================================
+
+.home-hero {
+  position: relative;
+  margin-top: var(--sp-44);
+  overflow-x: clip;
+
+  &__inner {
+    position: relative;
+    z-index: 1;
+    container-type: inline-size;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 50.985%; // 673 / 1320
+    align-items: start;
+  }
+
+  // ---------- Текстова колонка ----------
+  &__content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--sp-48);
+    padding-top: calc(var(--sp-48) + var(--sp-5)); // 53
+  }
+
+  &__text { display: flex; flex-direction: column; gap: var(--sp-26); }
+
+  &__title {
+    // 64px на 1320 контейнері, пропорційно менше на вужчих екранах (щоб заголовок лягав у виріз фото)
+    font-size: min(var(--fs-64), 4.85cqi);
+    font-weight: var(--fw-medium);
+    line-height: var(--lh-120);
+    color: var(--color-black);
+    white-space: nowrap;
+
+    > span { display: block; }
+  }
+  &__title-accent { color: var(--color-red); }
+  &__title-light { font-weight: var(--fw-light); }
+
+  &__subtitle {
+    max-width: 464px;
+    font-size: var(--fs-18);
+    line-height: var(--lh-150);
+    color: var(--color-black);
+  }
+  &__subtitle-muted { display: block; color: var(--color-gray-dark); }
+
+  &__actions { display: flex; align-items: center; gap: var(--sp-32); }
+
+  // ---------- Статистика ----------
+  &__stats { display: flex; flex-wrap: wrap; align-items: flex-start; row-gap: var(--sp-24); }
+
+  &__stat {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+
+    & + & {
+      margin-left: var(--sp-36);
+      padding-left: calc(var(--sp-36) + 1px);
+
+      &::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: var(--sp-12);
+        width: 1px;
+        height: var(--sp-48);
+        background: var(--color-gray-light);
+      }
+    }
+  }
+
+  &__stat-value {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-4);
+    b { font-size: var(--fs-32); font-weight: var(--fw-medium); line-height: var(--lh-120); color: var(--color-black); }
+    span { font-size: var(--fs-16); line-height: var(--lh-150); color: var(--color-gray-darken); }
+  }
+
+  &__stat-text {
+    font-size: var(--fs-14);
+    line-height: var(--lh-120);
+    color: var(--color-gray-dark);
+    white-space: nowrap;
+    b { font-weight: var(--fw-medium); color: var(--color-dark); }
+  }
+
+  // ---------- Десктопний колаж ----------
+  &__collage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 673 / 625;
+
+    > * { position: absolute; }
+  }
+
+  &__ward { left: 0; top: 0; width: 61.516%; height: auto; } // 414 × 531, вирізка вже у фото
+
+  &__lab {
+    left: 63.001%;
+    top: 0;
+    width: 36.999%;
+    aspect-ratio: 249 / 307;
+    height: auto;
+    border-radius: var(--r-32);
+    object-fit: cover;
+  }
+
+  &__chip--volume { left: 73.3%; top: 2.24%; }
+  &__chip--temp { left: 4.31%; top: 76.64%; }
+
+  &__rating { left: 0; top: 88.16%; }
+
+  &__product { left: 50.67%; top: 50.72%; width: 49.33%; }
+
+  // ---------- Плашка характеристики (скляна) ----------
+  &__chip {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-6);
+    height: 36px;
+    padding: 0 var(--sp-12) 0 var(--sp-8);
+    border: 1px solid var(--color-gray-light);
+    border-radius: var(--r-round);
+    background: var(--color-white-80);
+    backdrop-filter: var(--blur-4);
+    font-size: var(--fs-12);
+    font-weight: var(--fw-medium);
+    line-height: var(--lh-120);
+    white-space: nowrap;
+
+    .icon { flex-shrink: 0; width: 14px; height: 14px; color: var(--color-red); }
+  }
+  &__chip-label { color: var(--color-gray-darkest); opacity: 0.8; }
+  &__chip-value { margin-left: var(--sp-2); font-weight: var(--fw-medium); color: var(--color-black); }
+
+  // Мобільні елементи на десктопі сховані
+  &__rating-m,
+  &__scene,
+  &__br-m { display: none; }
+
+  // ---------- Мобільна сцена ----------
+  &__scene {
+    position: relative;
+    width: 319px;
+    height: 280px;
+    flex-shrink: 0;
+  }
+
+  &__scene-arcs {
+    position: absolute;
+    left: -12.8px;
+    top: -35.86px;
+    width: 344.88px;
+    max-width: none;
+    height: 344.88px;
+  }
+
+  &__scene-photo {
+    position: absolute;
+    overflow: hidden;
+    border: 3.4px solid var(--color-white);
+    border-radius: var(--r-20);
+    background: var(--color-gray-lighter-2);
+    box-shadow: var(--shadow-hero-photo);
+
+    img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+    &--lab { left: 19.84px; top: 84.73px; width: 116.1px; height: 153.66px; transform: rotate(-9deg); }
+    &--fridges { left: 181.9px; top: 89.23px; width: 116.1px; height: 153.66px; transform: rotate(9deg); }
+    &--ward {
+      left: 78.54px;
+      top: 17.93px;
+      width: 162.2px;
+      height: 221.95px;
+      &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(149deg, var(--color-black-16) 0.6%, transparent 41.4%);
+      }
+    }
+  }
+
+  &__chip--scene-volume,
+  &__chip--scene-temp {
+    position: absolute;
+    gap: 5px;
+    height: auto;
+    padding: 6.8px 10.2px 6.8px 8.5px;
+    border: 0;
+    background: var(--color-white);
+    backdrop-filter: none;
+    box-shadow: var(--shadow-hero-chip);
+    font-size: var(--fs-10);
+
+    .icon { width: 12px; height: 12px; }
+    .home-hero__chip-value { margin-left: 0; font-weight: var(--fw-semibold); }
+  }
+  &__chip--scene-volume { left: 180.98px; top: 120.37px; }
+  &__chip--scene-temp { left: 50%; top: 231.34px; transform: translateX(-50%); }
+
+  // =====================================================
+  // ≤1023 — мобільна композиція (центр, сцена замість колажу)
+  // =====================================================
+  @media (max-width: 1023px) {
+    margin-top: var(--sp-40);
+
+    // Декоративна сітка з плавним згасанням (Mask group 1271:76285)
+    &::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: -179px;
+      width: 762px;
+      height: 750px;
+      transform: translateX(-42%);
+      background:
+        repeating-linear-gradient(90deg, var(--color-gray-light-60) 0 1px, transparent 1px 67.7px),
+        repeating-linear-gradient(0deg, var(--color-gray-light-60) 0 1px, transparent 1px 67.7px);
+      mask-image: radial-gradient(closest-side, var(--color-black) 0%, transparent 100%);
+      opacity: 0.7;
+      pointer-events: none;
+    }
+
+    &__inner { display: block; }
+    &__collage { display: none; }
+
+    &__content {
+      align-items: center;
+      gap: var(--sp-28);
+      padding-top: 0;
+      text-align: center;
+    }
+
+    &__text { gap: var(--sp-16); max-width: 600px; }
+
+    &__title {
+      font-size: clamp(var(--fs-32), 5vw, var(--fs-48));
+      font-weight: var(--fw-medium);
+      white-space: normal;
+
+      > span { display: inline; }
+    }
+    &__title-accent {
+      display: block !important;
+      font-size: clamp(var(--fs-42), 6vw, var(--fs-56));
+      font-weight: var(--fw-semibold);
+    }
+
+    &__subtitle { max-width: none; font-size: var(--fs-16); }
+    &__subtitle-muted { display: inline; }
+    &__br { display: none; }
+
+    &__rating-m,
+    &__scene { display: block; }
+
+    &__actions {
+      flex-direction: column;
+      gap: var(--sp-12);
+      width: 320px;
+      max-width: 100%;
+      margin-top: var(--sp-20);
+    }
+    &__request { width: 100%; }
+    &__catalog {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 48px;
+
+      .link-arrow { gap: var(--sp-10); }
+      .link-arrow__circle { width: 22px; height: 22px; .icon { width: 14px; height: 14px; } }
+    }
+
+    &__stats { justify-content: center; }
+    &__stat { align-items: center; }
+  }
+
+  @media (max-width: 767px) {
+    margin-top: calc(var(--sp-60) - var(--sp-3)); // 57
+    .container.home-hero__inner { padding-inline: var(--sp-8); }
+
+    &__title { font-size: var(--fs-32); }
+    &__title-accent { font-size: var(--fs-42); }
+
+    &__stats { display: none; }
+  }
+}
+
+// =====================================================
+// Стрічка логотипів — автоматичний слайдер (Figma «Лологтипи» 1226:67333)
+// =====================================================
+@keyframes home-marquee {
+  to { transform: translate3d(-50%, 0, 0); }
+}
+
+.home-brands {
+  --brands-fade: 220px;
+  --brands-gap: var(--sp-6);
+  position: relative;
+  margin-top: var(--sp-64);
+  overflow: hidden;
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    z-index: 2;
+    width: var(--brands-fade);
+    pointer-events: none;
+  }
+  &::before { left: 0; background: linear-gradient(90deg, var(--color-white) 0%, transparent 100%); }
+  &::after { right: 0; background: linear-gradient(270deg, var(--color-white) 0%, transparent 100%); }
+
+  &__track {
+    display: flex;
+    width: max-content;
+    will-change: transform;
+  }
+
+  &.is-running &__track { animation: home-marquee var(--marquee-duration, 40s) linear infinite; }
+  &.is-running:hover &__track,
+  &.is-running:focus-within &__track { animation-play-state: paused; }
+
+  &__item { flex-shrink: 0; padding-right: var(--brands-gap); }
+
+  .brand-logo {
+    border: 1px solid transparent;
+    transition: border-color var(--transition);
+    &:hover, &:focus-visible { border-color: var(--color-gray-light); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    overflow-x: auto;
+    &.is-running &__track { animation: none; }
+  }
+
+  @media (max-width: 1023px) {
+    --brands-fade: 60px;
+    --brands-gap: 4.5px;
+    margin-top: var(--sp-38);
+    padding-block: 0.75px;
+
+    .brand-logo { width: 112.5px; height: 58.5px; border-radius: var(--r-8); }
+  }
+}

@@ -1,6 +1,6 @@
-{{!-- Порожній стан модалки кошика. Параметри: title, text, btn, href --}}
+{{!-- Порожній стан модалки кошика. Параметри: title, text, btn, href, icon (назва іконки, деф. cart) --}}
 <div class="modal-empty">
-  <div class="modal-empty__icon">{{{icon "cart"}}}</div>
+  <div class="modal-empty__icon">{{#if icon}}{{{icon icon}}}{{else}}{{{icon "cart"}}}{{/if}}</div>
   <div class="modal-empty__text">
     <p class="modal-empty__title">{{#if title}}{{title}}{{else}}Кошик порожній{{/if}}</p>
     <p class="modal-empty__desc">{{#if text}}{{text}}{{else}}Додайте обладнання з каталогу, щоб оформити запит{{/if}}</p>

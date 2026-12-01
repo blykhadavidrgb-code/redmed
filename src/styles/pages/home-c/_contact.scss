@@ -49,13 +49,14 @@
 
   // ---------- Картка з формою ----------
   &__card {
-    flex: 0 1 636px;
+    flex: 0 1 660px; // 636 + рамка 12×2 (у Figma обведення зовні)
     min-width: 0;
+    margin: calc(var(--sp-12) * -1);
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: var(--sp-42);
-    padding: var(--sp-20); // + рамка 12 = 32 (у Figma обведення всередині)
+    padding: var(--sp-32);
     border: var(--sp-12) solid var(--color-white-22);
     border-radius: var(--r-32);
     background: var(--color-white) padding-box;
@@ -106,7 +107,8 @@
 
   @media (max-width: 1279px) {
     &__panel { gap: var(--sp-32); }
-    &__title { font-size: var(--fs-40); }
+    &__info { flex-basis: 420px; }
+    &__title { font-size: var(--fs-36); }
     &__group--interest { padding-inline: 0; }
     &__chips { justify-content: flex-start; }
   }
@@ -121,7 +123,7 @@
   @media (max-width: 767px) {
     padding-inline: 0;
 
-    &__panel { gap: var(--sp-32); padding: var(--sp-48) var(--sp-6) var(--sp-14); border-radius: var(--r-24); }
+    &__panel { gap: var(--sp-32); padding: var(--sp-48) var(--sp-6) var(--sp-14); border-radius: var(--r-24); overflow: hidden; }
     &__info { gap: var(--sp-32); padding-inline: var(--sp-6); align-items: center; text-align: center; }
     &__heading { gap: var(--sp-16); align-items: center; }
     &__title { font-size: var(--fs-30); font-weight: var(--fw-medium); }
@@ -133,7 +135,7 @@
     &__phone { font-size: var(--fs-22); font-weight: var(--fw-semibold); }
     &__mail { font-size: var(--fs-20); }
 
-    &__card { gap: var(--sp-28); padding: var(--sp-28) 0; border-radius: var(--r-20); }
+    &__card { gap: var(--sp-28); padding: var(--sp-28) var(--sp-12); border-radius: var(--r-32); }
     &__form-title {
       font-size: var(--fs-24);
     }

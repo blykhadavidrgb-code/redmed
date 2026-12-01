@@ -1,0 +1,27 @@
+{{!--
+  Вибране (Figma 676:17960 / 676:19472, mobile 1386:79446 / 1386:79565).
+  Список [data-fav-list] і порожній стан [data-fav-empty] заповнює src/js/pages/cart.js.
+--}}
+<div class="modal modal--sm fav-modal" id="modal-favorites" aria-hidden="true" data-fav-modal>
+  <div class="modal__overlay" data-modal-close></div>
+  <div class="modal__window fav-modal__window" role="dialog" aria-modal="true" aria-labelledby="fav-modal-title">
+    {{> modal-header title="Вибране" badge="6 товарів" titleId="fav-modal-title" fav=true}}
+    <div class="fav-modal__search">
+      <div class="search-field fav-modal__search-field">
+        {{{icon "search-16"}}}
+        <input class="search-field__input" type="search" placeholder="Пошук серед вибраного..." aria-label="Пошук серед вибраного" autocomplete="off" data-fav-search />
+      </div>
+    </div>
+    <div class="modal__body fav-modal__body">
+      <ul class="fav-modal__list" role="list" aria-label="Вибрані товари" data-fav-list></ul>
+      <p class="fav-modal__nothing" data-fav-nothing hidden>Нічого не знайдено</p>
+      <div class="fav-modal__empty" data-fav-empty hidden>
+        {{> modal-empty icon="heart-23" title="Список вибраного порожній" text="Додайте товари, які вас цікавлять" href="./catalog.html"}}
+      </div>
+    </div>
+    <div class="fav-modal__footer">
+      <button class="btn btn--outline btn--h55 fav-modal__back" type="button" data-modal-close><span class="btn__label">Назад</span></button>
+      <button class="btn btn--fill btn--h55 fav-modal__checkout" type="button" data-fav-checkout>{{{icon "basket-18"}}}<span class="btn__label">Оформити заявку</span></button>
+    </div>
+  </div>
+</div>

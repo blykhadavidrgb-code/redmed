@@ -1,1 +1,223 @@
-<!-- header-menus: випадаючі меню хедера (desktop mega-menu + mobile menu), телефони, мова -->
+{{!--
+  Випадаючі меню хедера (Figma «Home page»):
+    • desktop mega-menu: [data-menu-panel="catalog|about|makers|solutions|service|media"] — відкриваються тригерами [data-menu] у хедері;
+    • «Зв'язок» — телефони відділів [data-menu-panel="contact"] (desktop) / варіант B зі скролом (mobile);
+    • мобільне меню [data-mmenu] з підменю [data-mmenu-panel] (відкриття: bottom-nav «Каталог» / «Інше»).
+  JS: src/js/pages/menus.js · стилі: src/styles/pages/_menus.scss
+--}}
+<div class="menu-overlay" data-menu-overlay hidden></div>
+
+{{!-- ================= DESKTOP: Каталог (адаптується до кількості напрямів) ================= --}}
+<div class="mega mega--catalog" id="mega-catalog" data-menu-panel="catalog" role="region" aria-label="Каталог" hidden>
+  <div class="menu-cat">
+    {{> menu-catalog-list}}
+  </div>
+  {{> menu-cat-banner}}
+</div>
+
+{{!-- ================= DESKTOP: Про компанію ================= --}}
+<div class="mega mega--about" id="mega-about" data-menu-panel="about" role="region" aria-label="Про компанію" hidden>
+  {{> menu-desc title="Про компанію" desc="Історія, команда та сертифікати" href="./about.html"}}
+  {{> menu-desc title="Контакти" desc="Адреса та телефони відділів" href="./contacts.html"}}
+</div>
+
+{{!-- ================= DESKTOP: Виробники (таби-напрями фільтрують список) ================= --}}
+<div class="mega mega--makers" id="mega-makers" data-menu-panel="makers" role="region" aria-label="Виробники" hidden>
+  <div class="mega__head">
+    <div class="mega__head-text">
+      <p class="mega__title">Виробники</p>
+      <p class="mega__subtitle">51 виробник медичного обладнання з усього світу</p>
+    </div>
+    {{> link-arrow class="link-arrow--16" label="Усі виробники" href="./makers.html"}}
+  </div>
+  <div class="menu-makers" data-makers data-tabs>
+    <div class="menu-makers__tabs" role="tablist" aria-label="Напрями">
+      <button class="menu-desc is-active" type="button" role="tab" data-tab="all" aria-selected="true"><span class="menu-desc__body"><span class="menu-desc__title">Усі напрями</span><span class="menu-desc__desc">51 виробник</span></span><span class="arrow-round">{{{icon "arrow-up-right"}}}</span></button>
+      <button class="menu-desc" type="button" role="tab" data-tab="blood" aria-selected="false" tabindex="-1"><span class="menu-desc__body"><span class="menu-desc__title">Служба крові</span><span class="menu-desc__desc">26 виробників</span></span><span class="arrow-round">{{{icon "arrow-up-right"}}}</span></button>
+      <button class="menu-desc" type="button" role="tab" data-tab="cold" aria-selected="false" tabindex="-1"><span class="menu-desc__body"><span class="menu-desc__title">Холодильне та кріогенне</span><span class="menu-desc__desc">10 виробників</span></span><span class="arrow-round">{{{icon "arrow-up-right"}}}</span></button>
+      <button class="menu-desc" type="button" role="tab" data-tab="lab" aria-selected="false" tabindex="-1"><span class="menu-desc__body"><span class="menu-desc__title">Лабораторне обладнання</span><span class="menu-desc__desc">21 виробник</span></span><span class="arrow-round">{{{icon "arrow-up-right"}}}</span></button>
+      <button class="menu-desc" type="button" role="tab" data-tab="steril" aria-selected="false" tabindex="-1"><span class="menu-desc__body"><span class="menu-desc__title">Стерилізація</span><span class="menu-desc__desc">5 виробників</span></span><span class="arrow-round">{{{icon "arrow-up-right"}}}</span></button>
+      <button class="menu-desc" type="button" role="tab" data-tab="transpl" aria-selected="false" tabindex="-1"><span class="menu-desc__body"><span class="menu-desc__title">Трансплантація</span><span class="menu-desc__desc">3 виробники</span></span><span class="arrow-round">{{{icon "arrow-up-right"}}}</span></button>
+    </div>
+    <span class="menu-makers__sep" aria-hidden="true"></span>
+    <div class="menu-makers__scroll" data-makers-scroll>
+      {{> menu-makers-list}}
+    </div>
+  </div>
+</div>
+
+{{!-- ================= DESKTOP: Рішення ================= --}}
+<div class="mega mega--solutions" id="mega-solutions" data-menu-panel="solutions" role="region" aria-label="Рішення" hidden>
+  <div class="mega__head">
+    <div class="mega__head-text">
+      <p class="mega__title">Рішення під ключ</p>
+      <p class="mega__subtitle">Оснащуємо відділення медичних закладів — від розрахунку до запуску</p>
+    </div>
+    {{> link-arrow class="link-arrow--16" label="Усі рішення" href="./solutions.html"}}
+  </div>
+  {{> menu-solutions-list}}
+</div>
+
+{{!-- ================= DESKTOP: Сервіс та послуги ================= --}}
+<div class="mega mega--service" id="mega-service" data-menu-panel="service" role="region" aria-label="Сервіс та послуги" hidden>
+  {{> menu-service-card title="Сервіс" desc="<b>Монтаж</b>, <b>налаштування</b> та <b>технічне</b><br><b>обслуговування</b> медичного обладнання" img="/src/assets/img/menu/service-maintenance.jpg" href="./service.html"}}
+  <span class="mega__vsep" aria-hidden="true"></span>
+  {{> menu-service-card title="Послуги" desc="<b>Консультації з підбору обладнання,</b><br>доставка та супровід постачання" img="/src/assets/img/menu/service-consult.jpg" href="./services.html"}}
+</div>
+
+{{!-- ================= DESKTOP: Медіа ================= --}}
+<div class="mega mega--media" id="mega-media" data-menu-panel="media" role="region" aria-label="Медіа" hidden>
+  <div class="menu-media">
+    <div class="menu-media__cell">{{> menu-media-section type="news" title="Новини" desc="<b>Останні новини компанії,</b><br>галузі та участь у виставках" href="./media.html?tab=news"}}</div>
+    <div class="menu-media__cell">{{> menu-media-section type="donor" title="Донору" desc="Інформація <b>для донорів крові:</b><br>процес здачі та часті запитання" href="./media.html?tab=donor"}}</div>
+    <div class="menu-media__cell">{{> menu-media-section type="articles" title="Статті" desc="<b>Корисні матеріали</b><br>про вибір та експлуатацію<br>медичного обладнання" href="./media.html?tab=articles"}}</div>
+    <div class="menu-media__cell">{{> menu-media-section type="specialist" title="Спеціалісту" desc="<b>Методичні рекомендації</b><br>та інструкції для медичних фахівців" href="./media.html?tab=specialist"}}</div>
+  </div>
+  {{> menu-article}}
+</div>
+
+{{!-- ================= Зв'язок: телефони відділів ================= --}}
+<div class="phones" id="menu-contact" data-menu-panel="contact" role="region" aria-label="Телефони відділів" hidden>
+  {{!-- Desktop (1226:67988) --}}
+  <div class="phones__desk">
+    {{> link-dept name="Холодильне обладнання" phone="+38 (067) 363-80-10" href="tel:+380673638010"}}
+    <span class="phones__sep" aria-hidden="true"></span>
+    {{> link-dept name="Лабораторне обладнання" phone="+38 (067) 343-58-57" href="tel:+380673435857"}}
+    <span class="phones__sep" aria-hidden="true"></span>
+    {{> link-dept name="Обладнання для служби крові" phone="+38 (067) 820-54-32" href="tel:+380678205432"}}
+    <span class="phones__sep" aria-hidden="true"></span>
+    {{> link-dept name="Загальний відділ / сервіс" phone="+38 (067) 000-00-00" href="tel:+380670000000"}}
+  </div>
+  {{!-- Mobile — варіант B: гаряча лінія + список зі скролом (1303:71308) --}}
+  <div class="phones__mob">
+    <a class="phones__hot" href="tel:0800301079">
+      <span class="phones__hot-text"><span class="phones__hot-label">Гаряча лінія · безкоштовно по Україні</span><span class="phones__hot-phone">0 (800) 30-10-79</span></span>
+      <span class="phones__hot-call">{{{icon "phone-16-line"}}}</span>
+    </a>
+    <div class="phones__scroll">
+      <ul class="phones__list">
+        <li>{{> link-dept name="Обладнання для служби крові" phone="+38 (067) 820-54-32" href="tel:+380678205432"}}</li>
+        <li>{{> link-dept name="Холодильне обладнання" phone="+38 (067) 363-80-10" href="tel:+380673638010"}}</li>
+        <li>{{> link-dept name="Лабораторне обладнання" phone="+38 (067) 343-58-57" href="tel:+380673435857"}}</li>
+        <li>{{> link-dept name="Реанімаційне обладнання" phone="+38 (0XX) XXX-XX-XX" href="tel:+380000000000"}}</li>
+        <li><a class="link-dept" href="tel:+380503551028"><span class="link-dept__text"><span class="link-dept__name">Обладнання для стерилізації</span><span class="link-dept__phone">+38 (050) 355-10-28</span><span class="link-dept__phone">+38 (067) 343-58-57</span></span><span class="link-dept__icon">{{{icon "phone-16-line"}}}</span></a></li>
+        <li>{{> link-dept name="Обладнання для трансплантології" phone="+38 (067) 426-48-49" href="tel:+380674264849"}}</li>
+        <li>{{> link-dept name="Стоматологічне обладнання" phone="+38 (0XX) XXX-XX-XX" href="tel:+380000000000"}}</li>
+        <li>{{> link-dept name="Ендоскопічне обладнання" phone="+38 (0XX) XXX-XX-XX" href="tel:+380000000000"}}</li>
+      </ul>
+    </div>
+    <div class="phones__foot">
+      <span>Усі відділи та email</span>
+      {{> link-arrow class="link-arrow--circle link-arrow--16" circle=true label="Контакти" href="./contacts.html"}}
+    </div>
+  </div>
+</div>
+
+{{!-- ================= MOBILE: меню з підменю ================= --}}
+<div class="mmenu" id="mmenu" data-mmenu role="dialog" aria-modal="true" aria-label="Меню" hidden>
+  {{!-- Головне меню (988:45058) --}}
+  <section class="mmenu__panel is-current" data-mmenu-panel="main" aria-label="Головне меню">
+    <div class="mhead mhead--menu">
+      <a class="mhead__logo" href="./index.html" aria-label="RedMed — на головну"><img src="/src/assets/img/logo.svg" alt="RedMed" width="123" height="26" /></a>
+      <div class="mhead__right">
+        {{> lang-switch mobile=true}}
+        <button class="header__contact btn-contact" type="button" data-contact-open aria-expanded="false">{{{icon "i-phone"}}}Зв’язок{{{icon "i-chevron-red"}}}</button>
+        <button class="mhead__btn" type="button" data-mmenu-close aria-label="Закрити меню">{{{icon "close-16"}}}</button>
+      </div>
+    </div>
+    <div class="mmenu__body mmenu__body--main">
+      <div class="mmenu__nav">
+        <button class="mmenu-catalog" type="button" data-mmenu-open="catalog"><span class="mmenu-catalog__icon">{{{icon "grid-20"}}}</span><span class="mmenu-catalog__text"><span class="mmenu-catalog__title">Каталог</span><span class="mmenu-catalog__desc" data-catalog-count-text>27 напрямів медичного обладнання</span></span><span class="mmenu-catalog__arrow">{{{icon "chevron-right-20"}}}</span></button>
+        <div class="mmenu__items">
+          <button class="mmenu-item" type="button" data-mmenu-open="about">Про компанію{{{icon "chevron-right-18-bold"}}}</button>
+          <button class="mmenu-item" type="button" data-mmenu-open="makers">Виробники{{{icon "chevron-right-18-bold"}}}</button>
+          <button class="mmenu-item" type="button" data-mmenu-open="solutions">Рішення{{{icon "chevron-right-18-bold"}}}</button>
+          <button class="mmenu-item" type="button" data-mmenu-open="service">Сервіс та послуги{{{icon "chevron-right-18-bold"}}}</button>
+          <button class="mmenu-item" type="button" data-mmenu-open="media">Медіа{{{icon "chevron-right-18-bold"}}}</button>
+        </div>
+      </div>
+      <div class="mmenu__contacts">
+        <a class="mmenu__contact" href="tel:0800301079"><span>Контактний номер</span>0 (800) 30-10-79</a>
+        <a class="mmenu__contact" href="mailto:tov.redmed@gmail.com"><span>Контактний Email</span>tov.redmed@gmail.com</a>
+      </div>
+      <ul class="social mmenu__social">
+        <li><a class="social__link" href="#" target="_blank" rel="noopener" aria-label="Instagram">{{{icon "social-instagram"}}}</a></li>
+        <li><a class="social__link" href="#" target="_blank" rel="noopener" aria-label="Facebook">{{{icon "social-facebook"}}}</a></li>
+        <li><a class="social__link" href="#" target="_blank" rel="noopener" aria-label="YouTube">{{{icon "social-youtube"}}}</a></li>
+        <li><a class="social__link social__link--sm" href="#" target="_blank" rel="noopener" aria-label="LinkedIn">{{{icon "social-linkedin"}}}</a></li>
+      </ul>
+      <p class="mmenu__copy">© 2008— 2026 Всі права захищені</p>
+      <button class="btn btn--fill btn--h55 btn--full mmenu__cta" type="button" data-modal-open="request"><span class="btn__label">Залишити заявку</span></button>
+    </div>
+  </section>
+
+  {{!-- Каталог (1135:61188 / 989:44912) --}}
+  <section class="mmenu__panel" data-mmenu-panel="catalog" aria-label="Каталог">
+    {{> menu-mhead-sub title="Каталог"}}
+    <div class="mmenu__body">
+      <div class="menu-cat menu-cat--mobile">{{> menu-catalog-list mobile=true}}</div>
+      {{> menu-cat-banner}}
+    </div>
+  </section>
+
+  {{!-- Про компанію (2122:61691) --}}
+  <section class="mmenu__panel" data-mmenu-panel="about" aria-label="Про компанію">
+    {{> menu-mhead-sub title="Про компанію"}}
+    <div class="mmenu__body">
+      {{> menu-desc title="Про компанію" desc="Історія, команда та сертифікати" href="./about.html" mobile=true}}
+      {{> menu-desc title="Контакти" desc="Адреса та телефони відділів" href="./contacts.html" mobile=true}}
+    </div>
+  </section>
+
+  {{!-- Виробники (2166:62206) --}}
+  <section class="mmenu__panel" data-mmenu-panel="makers" aria-label="Виробники">
+    {{> menu-mhead-sub title="Виробники"}}
+    <div class="mmenu__body">
+      <div class="mmenu__makers-head">
+        <span>51 виробник</span>
+        {{> link-arrow label="Усі виробники" href="./makers.html"}}
+      </div>
+      <div class="menu-makers menu-makers--mobile" data-makers data-tabs>
+        <div class="menu-makers__chips" role="tablist" aria-label="Напрями">
+          <button class="chip is-active" type="button" role="tab" data-tab="all" aria-selected="true">Усі <span>51</span></button>
+          <button class="chip" type="button" role="tab" data-tab="blood" aria-selected="false" tabindex="-1">Служба крові <span>26</span></button>
+          <button class="chip" type="button" role="tab" data-tab="cold" aria-selected="false" tabindex="-1">Холодильне <span>10</span></button>
+          <button class="chip" type="button" role="tab" data-tab="lab" aria-selected="false" tabindex="-1">Лабораторне <span>21</span></button>
+          <button class="chip" type="button" role="tab" data-tab="steril" aria-selected="false" tabindex="-1">Стерилізація <span>5</span></button>
+          <button class="chip" type="button" role="tab" data-tab="transpl" aria-selected="false" tabindex="-1">Трансплантація <span>3</span></button>
+        </div>
+        {{> menu-makers-list}}
+      </div>
+    </div>
+  </section>
+
+  {{!-- Рішення --}}
+  <section class="mmenu__panel" data-mmenu-panel="solutions" aria-label="Рішення">
+    {{> menu-mhead-sub title="Рішення"}}
+    <div class="mmenu__body">
+      {{> menu-solutions-list mobile=true}}
+      <div class="mmenu__more">{{> link-arrow class="link-arrow--16" label="Усі рішення" href="./solutions.html"}}</div>
+    </div>
+  </section>
+
+  {{!-- Сервіс та послуги (989:45037) --}}
+  <section class="mmenu__panel" data-mmenu-panel="service" aria-label="Сервіс та послуги">
+    {{> menu-mhead-sub title="Сервіс та послуги"}}
+    <div class="mmenu__body mmenu__body--cards">
+      {{> menu-service-card title="Сервіс" desc="<b>Монтаж</b>, <b>налаштування</b> та <b>технічне</b> <b>обслуговування</b> медичного обладнання" img="/src/assets/img/menu/service-maintenance.jpg" href="./service.html" mobile=true}}
+      {{> menu-service-card title="Послуги" desc="<b>Консультації з підбору обладнання,</b> доставка та супровід постачання" img="/src/assets/img/menu/service-consult.jpg" href="./services.html" mobile=true}}
+    </div>
+  </section>
+
+  {{!-- Медіа (989:45107) --}}
+  <section class="mmenu__panel" data-mmenu-panel="media" aria-label="Медіа">
+    {{> menu-mhead-sub title="Медіа"}}
+    <div class="mmenu__body">
+      {{> menu-media-section type="news" title="Новини" desc="<b>Останні новини компанії,</b> галузі та участь у виставках" href="./media.html?tab=news" mobile=true}}
+      {{> menu-media-section type="articles" title="Статті" desc="<b>Корисні матеріали</b> про вибір та експлуатацію медичного обладнання" href="./media.html?tab=articles" mobile=true}}
+      {{> menu-media-section type="donor" title="Донору" desc="Інформація <b>для донорів крові:</b> процес здачі та часті запитання" href="./media.html?tab=donor" mobile=true}}
+      {{> menu-media-section type="specialist" title="Спеціалісту" desc="<b>Методичні рекомендації</b> та інструкції для медичних фахівців" href="./media.html?tab=specialist" mobile=true}}
+      {{> menu-article mobile=true}}
+    </div>
+  </section>
+</div>

@@ -1,0 +1,10 @@
+{{!-- Кошик — «Відкритий товар»: поповер біля товару (desktop) / шторка «Про товар» (mobile). Вміст — cart.js --}}
+<div class="cart-detail-backdrop" data-cart-detail-close hidden></div>
+<section class="cart-detail" role="dialog" aria-modal="false" aria-labelledby="cart-detail-title" tabindex="-1" data-cart-detail hidden>
+  <span class="cart-detail__arrow" aria-hidden="true" data-cart-detail-arrow></span>
+  <div class="cart-detail__head">
+    <p class="cart-detail__head-title">Про товар</p>
+    <button class="modal__close cart-detail__close" type="button" aria-label="Закрити картку товару" data-cart-detail-close>{{{icon "close"}}}</button>
+  </div>
+  <div class="cart-detail__scroll" data-cart-detail-body></div>
+</section>

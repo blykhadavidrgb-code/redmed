@@ -1,0 +1,10 @@
+{{!-- Рішення / Пункт меню — на базі .dir-card з модифікатором --solution (назва 18, опис 14). title, desc, img, href, mobile --}}
+<a class="dir-card dir-card--solution{{#if mobile}} is-mobile{{/if}}" href="{{href}}">
+  <span class="dir-card__photo"><img src="{{img}}" alt="" width="88" height="64" loading="lazy" /></span>
+  <span class="dir-card__body">
+    <span class="dir-card__title">{{title}}</span>
+    <span class="dir-card__desc">{{desc}}</span>
+  </span>
+  <span class="dir-card__icon">{{{icon "arrow-up-right-18"}}}</span>
+  <span class="arrow-round arrow-round--19">{{{icon "arrow-up-right"}}}</span>
+</a>

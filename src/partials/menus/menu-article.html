@@ -1,0 +1,14 @@
+{{!-- Стаття в меню «Медіа» (Figma 1226:68642). mobile=true — компактний варіант --}}
+<a class="menu-article{{#if mobile}} menu-article--mobile{{/if}}" href="./article.html">
+  <span class="menu-article__photo">
+    <img src="/src/assets/img/cards/article-blood-bags.jpg" alt="Контейнери з донорською кров’ю в лабораторії" width="230" height="257" loading="lazy" />
+    {{> menu-category-tag label="Спеціалісту"}}
+  </span>
+  <span class="menu-article__body">
+    <span class="menu-article__text">
+      <span class="menu-article__title">Як правильно обирати контейнери для взяття донорської крові</span>
+      <span class="menu-article__excerpt">Вибір контейнерів для донорської крові безпосередньо впливає на безпеку заготівлі, якість збереження компонентів та зручність роботи медичного персоналу.</span>
+    </span>
+    <span class="link-arrow link-arrow--circle {{#if mobile}}link-arrow--c16{{else}}link-arrow--c26 link-arrow--16{{/if}} menu-article__link"><span>Читати</span><span class="link-arrow__circle">{{{icon "arrow-up-right"}}}</span></span>
+  </span>
+</a>

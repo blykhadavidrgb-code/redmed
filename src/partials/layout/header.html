@@ -14,18 +14,18 @@
       <a class="header__logo" href="./index.html" aria-label="RedMed — на головну"><img src="/src/assets/img/logo.svg" alt="RedMed — дистриб’ютор медичного обладнання" width="154" height="32" /></a>
       <div class="header__right">
         <nav class="header__nav" aria-label="Головне меню">
-          <button class="header__catalog btn-catalog" type="button" data-menu="catalog" aria-expanded="false">{{{icon "i-grid"}}}Каталог</button>
-          <button class="header__link" type="button" data-menu="about" aria-expanded="false">Про компанію{{{icon "i-chevron-menu"}}}</button>
-          <button class="header__link" type="button" data-menu="makers" aria-expanded="false">Виробники{{{icon "i-chevron-menu"}}}</button>
-          <button class="header__link" type="button" data-menu="solutions" aria-expanded="false">Рішення{{{icon "i-chevron-menu"}}}</button>
-          <button class="header__link" type="button" data-menu="service" aria-expanded="false">Сервіс та послуги{{{icon "i-chevron-menu"}}}</button>
-          <button class="header__link" type="button" data-menu="media" aria-expanded="false">Медіа{{{icon "i-chevron-menu"}}}</button>
+          <button class="header__catalog btn-catalog" type="button" data-menu="catalog" aria-controls="mega-catalog" aria-expanded="false">{{{icon "i-grid"}}}Каталог</button>
+          <button class="header__link" type="button" data-menu="about" aria-controls="mega-about" aria-expanded="false">Про компанію{{{icon "i-chevron-menu"}}}</button>
+          <button class="header__link" type="button" data-menu="makers" aria-controls="mega-makers" aria-expanded="false">Виробники{{{icon "i-chevron-menu"}}}</button>
+          <button class="header__link" type="button" data-menu="solutions" aria-controls="mega-solutions" aria-expanded="false">Рішення{{{icon "i-chevron-menu"}}}</button>
+          <button class="header__link" type="button" data-menu="service" aria-controls="mega-service" aria-expanded="false">Сервіс та послуги{{{icon "i-chevron-menu"}}}</button>
+          <button class="header__link" type="button" data-menu="media" aria-controls="mega-media" aria-expanded="false">Медіа{{{icon "i-chevron-menu"}}}</button>
         </nav>
         <div class="header__actions">
           {{> search-field class="header__search"}}
           <button class="header__icon-btn header__search-btn btn--icon" type="button" data-search-open aria-label="Пошук">{{{icon "i-search"}}}</button>
-          <a class="header__icon-btn btn--icon" href="#" aria-label="Вибране">{{{icon "i-heart"}}}</a>
-          <a class="header__icon-btn btn--icon" href="#" aria-label="Кошик, товарів: 2">{{{icon "i-basket"}}}<span class="counter counter--fill" data-cart-count>2</span></a>
+          <a class="header__icon-btn btn--icon" href="#" data-modal-open="favorites" aria-label="Вибране">{{{icon "i-heart"}}}</a>
+          <a class="header__icon-btn btn--icon" href="#" data-modal-open="cart" aria-label="Кошик, товарів: 2">{{{icon "i-basket"}}}<span class="counter counter--fill" data-cart-count>2</span></a>
           <button class="header__contact btn-contact" type="button" data-contact-open aria-expanded="false">{{{icon "i-phone"}}}Зв’язок{{{icon "i-chevron-red"}}}</button>
         </div>
       </div>

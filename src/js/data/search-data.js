@@ -96,6 +96,13 @@ export const articles = [
 /** Популярні запити — підказки для порожнього результату */
 export const popularQueries = ['Автоклав', 'Центрифуга', 'Холодильник для крові', 'Термосумка', 'SIGMA'];
 
+/** Кириличні написання брендів — щоб «сигма» знаходила SIGMA */
+const BRAND_ALIASES = {
+  Sigma: 'сигма сігма', Haier: 'хаєр хаер', Kaltek: 'калтек', Alcor: 'алкор', Deko: 'деко', Diesse: 'діессе дієссе',
+  Ebers: 'еберс', Strub: 'штруб', Gilardoni: 'джилардоні', Coolermed: 'кулермед', Sensacore: 'сенсакор',
+  'SMEG Instruments': 'смег', 'Dong Duong': 'донг дуонг',
+};
+
 const norm = (s) => String(s || '').toLowerCase().replace(/[’'`ʼ]/g, '’').replace(/ё/g, 'е').trim();
 
 /** Пошук по всіх типах. Повертає { categories, products, articles, total } */
@@ -106,7 +113,7 @@ export function searchAll(query) {
   const hit = (text) => { const t = norm(text); return words.every((w) => t.includes(w)); };
   const res = {
     categories: categories.filter((c) => hit(`${c.title} ${c.keywords}`)),
-    products: products.filter((p) => hit(`${p.title} ${p.category} ${p.brand}`)),
+    products: products.filter((p) => hit(`${p.title} ${p.category} ${p.brand} ${BRAND_ALIASES[p.brand] || ''}`)),
     articles: articles.filter((a) => hit(`${a.title} ${a.meta}`)),
   };
   // Товари, де збіг у назві, — першими

@@ -193,13 +193,17 @@
   @media (max-width: 1279px) {
     &__top { gap: var(--sp-40); padding-inline: var(--sp-32); }
     &__nav { gap: var(--sp-40); }
+    // Каталог стискається (переносить рядки), праві колонки — за вмістом: без горизонтального скролу ~1024–1180
+    &__col--catalog { flex: 1 1 0; min-width: 0; }
+    &__nav-right { flex: 0 0 auto; }
     &__bottom-row { padding-inline: var(--sp-32); }
     &__legal { gap: var(--sp-24); }
   }
 
   @media (max-width: 1023px) {
     &__nav { flex-direction: column; gap: var(--sp-40); }
-    &__nav-right { align-self: auto; width: 100%; align-items: flex-start; }
+    &__col--catalog { flex: none; }
+    &__nav-right { flex: none; align-self: auto; width: 100%; align-items: flex-start; }
     &__social { margin-top: 0; }
     &__bottom-row { flex-wrap: wrap; justify-content: center; text-align: center; }
     &__legal { flex-wrap: wrap; justify-content: center; }
@@ -207,7 +211,7 @@
 
   // ---------- Mobile (≤767) ----------
   @media (max-width: 767px) {
-    padding: 0 var(--sp-4) var(--sp-4);
+    padding: 0; // Footer mobile 1967:49167 — на всю ширину 390
 
     &__inner {
       align-items: center;
@@ -223,9 +227,9 @@
     &__nav-right,
     &__cols { display: contents; }
 
-    &__logo-wrap { order: 1; align-items: center; }
+    &__logo-wrap { order: 1; align-self: stretch; align-items: flex-start; gap: var(--sp-12); padding-inline: var(--sp-28); }
     &__logo img { width: 150px; height: 31.253px; }
-    &__caption { display: none; }
+    &__caption { br { display: none; } }
 
     &__col {
       order: 2;

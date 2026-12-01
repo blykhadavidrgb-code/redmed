@@ -227,7 +227,10 @@
     .search-article__title { max-width: 260px; }
   }
 
-  &__more { margin-top: var(--sp-2); }
+  &__more {
+    margin-top: var(--sp-2);
+    &[hidden] { display: none; }
+  }
 }
 
 // =====================================================
@@ -288,7 +291,7 @@
     &__text { font-size: var(--fs-15); }
     &--pop { padding: var(--sp-60) var(--sp-18); }
     &--page {
-      padding: 140px 0 var(--sp-120);
+      padding: 110px 0 280px;
       .search-empty__icon { margin-bottom: var(--sp-32); }
     }
     // «На головну» — закріплена над нижньою навігацією (1140:62235)
@@ -395,7 +398,12 @@
     .search-group__articles { grid-template-columns: minmax(0, 1fr); gap: var(--sp-10); }
     .search-group__articles .search-article { min-height: 104px; }
     .search-group__articles .search-article__title { max-width: none; }
-    .card-product:not(.card-product--compact) .card-product__title { font-size: var(--fs-16); }
+    .card-product:not(.card-product--compact) {
+      .card-product__title { font-size: var(--fs-16); line-height: var(--lh-120); }
+      .card-product__actions { gap: var(--sp-12); padding: 0 var(--sp-8) var(--sp-8); }
+      .card-product__more { padding: var(--sp-8) var(--sp-18); font-size: var(--fs-14); }
+      .card-product__cart { width: 38px; height: 38px; }
+    }
   }
 }
 

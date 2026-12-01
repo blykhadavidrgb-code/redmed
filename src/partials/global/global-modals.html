@@ -1,1 +1,7 @@
-<!-- global-modals: кошик запиту, вибране (модалки на всіх сторінках) -->
+{{!--
+  Глобальні модалки «Кошик запиту» (id="cart") і «Вибране» (id="favorites") — є на кожній сторінці.
+  Відкриття: data-modal-open="cart" | "favorites". Вміст рендерить src/js/pages/cart.js зі сховища (localStorage).
+  Стилі: src/styles/pages/_cart.scss
+--}}
+{{> cart-modal }}
+{{> fav-modal }}
