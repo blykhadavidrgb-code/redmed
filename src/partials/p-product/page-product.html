@@ -1,1 +1,313 @@
-<!-- page-product -->
+{{!-- Сторінка «Картка товару» (Figma «Карточка товару | Iter 4» 717:19582).
+  Desktop 717:19583 / 818:72054 / 818:72868 / 818:74362 / 818:80205 / 818:81423 · Mobile 1146:56578 / 1309:90142 / 1318:75284 / 1320:75599 / 1487:28740.
+  Кошик/вибране — глобальне сховище (src/js/pages/cart.js): кнопка «Додати кошика» диспатчить cart:add (product.js), ♥ — [data-fav-toggle].
+  JS сторінки: src/js/pages/product.js --}}
+<div class="product-page" data-product-page
+  data-product-id="sigma-8kbs"
+  data-product-title="Центрифуга для банків крові SIGMA 8KВS на 6 стаканів для 12-ти потрійних/четверних контейнерів з кров’ю"
+  data-product-img="/src/assets/img/product/gallery-1.webp"
+  data-product-href="./product.html"
+  data-product-price="3100000">
+
+  <nav class="container product-crumbs" aria-label="Хлібні крихти">
+    <ol class="product-crumbs__list">
+      <li><a class="product-crumbs__home" href="./index.html" aria-label="Головна">{{{icon "home-14"}}}</a></li>
+      <li><a href="./catalog.html">Каталог</a></li>
+      <li><a href="./category.html">Медичне холодильне обладнання</a></li>
+      <li><a href="./category.html">Центрифуги для банків крові</a></li>
+      <li><span aria-current="page">Центрифуга для банків крові SIGMA 8KBS на 6 стаканів для 12-ти потрійних/четверних контейнерів з кров’ю</span></li>
+    </ol>
+  </nav>
+
+  <section class="container product-hero" aria-label="Товар">
+    {{!-- ===== Галерея ===== --}}
+    <div class="product-gallery" data-product-gallery>
+      <div class="product-gallery__stage">
+        <button class="product-gallery__main" type="button" data-gallery-open="0" aria-label="Відкрити фото на весь екран">
+          <img class="product-gallery__img" src="/src/assets/img/product/gallery-1.webp" alt="Центрифуга SIGMA 8KBS — фото 1" width="384" height="384" data-gallery-main />
+        </button>
+        <button class="slider-arrow slider-arrow--prev product-gallery__arrow product-gallery__arrow--prev" type="button" aria-label="Попереднє фото" data-gallery-prev>{{{icon "arrow-up-right-fill"}}}</button>
+        <button class="slider-arrow slider-arrow--next product-gallery__arrow product-gallery__arrow--next" type="button" aria-label="Наступне фото" data-gallery-next>{{{icon "arrow-up-right-fill"}}}</button>
+      </div>
+      <div class="gallery-thumbs product-gallery__thumbs" role="list">
+        <button class="gallery-thumb product-gallery__thumb is-active" type="button" role="listitem" aria-label="Фото 1" data-gallery-open="0" data-gallery-src="/src/assets/img/product/gallery-1.webp"><img src="/src/assets/img/product/gallery-1.webp" alt="" width="80" height="80" /></button>
+        <button class="gallery-thumb product-gallery__thumb" type="button" role="listitem" aria-label="Фото 2" data-gallery-open="1" data-gallery-src="/src/assets/img/product/gallery-2.webp"><img src="/src/assets/img/product/gallery-2.webp" alt="" width="80" height="80" loading="lazy" /></button>
+        <button class="gallery-thumb product-gallery__thumb" type="button" role="listitem" aria-label="Фото 3" data-gallery-open="2" data-gallery-src="/src/assets/img/product/gallery-3.webp"><img src="/src/assets/img/product/gallery-3.webp" alt="" width="80" height="80" loading="lazy" /></button>
+        <button class="gallery-thumb product-gallery__thumb" type="button" role="listitem" aria-label="Фото 4" data-gallery-open="3" data-gallery-src="/src/assets/img/product/gallery-4.webp"><img src="/src/assets/img/product/gallery-4.webp" alt="" width="80" height="80" loading="lazy" /></button>
+        <button class="gallery-thumb product-gallery__thumb" type="button" role="listitem" aria-label="Фото 5" data-gallery-open="4" data-gallery-src="/src/assets/img/product/gallery-5.webp"><img src="/src/assets/img/product/gallery-5.webp" alt="" width="80" height="80" loading="lazy" /></button>
+        <button class="gallery-thumb product-gallery__thumb product-gallery__thumb--cover" type="button" role="listitem" aria-label="Фото 6" data-gallery-open="5" data-gallery-src="/src/assets/img/product/gallery-6.webp"><img src="/src/assets/img/product/gallery-6.webp" alt="" width="80" height="80" loading="lazy" /></button>
+        <button class="gallery-thumb product-gallery__thumb product-gallery__thumb--cover product-gallery__thumb--video" type="button" role="listitem" aria-label="Переглянути відео" data-video-open="0"><img src="/src/assets/img/product/gallery-7.webp" alt="" width="80" height="80" loading="lazy" /><span class="product-gallery__play" aria-hidden="true">{{{icon "ui-play-18"}}}</span></button>
+      </div>
+    </div>
+
+    {{!-- ===== Інформаційна картка (кіт card-product-info) ===== --}}
+    <div class="product-hero__aside">
+      <section class="card-product-info product-info" aria-label="Купівля" data-product-info>
+        <div class="card-product-info__inner">
+          <div class="card-product-info__head">
+            <div class="card-product-info__top">
+              <div class="card-product-info__badges">
+                <span class="card-status">В наявності</span>
+                <span class="card-chip-min">Мін. замовлення для обладнання: <b>1шт.</b></span>
+              </div>
+              <div class="card-product-info__meta">
+                <span>#10954</span>
+                <span class="product-info__tip-wrap" data-tooltip>
+                  <button class="card-product-info__share" type="button" aria-label="Поділитися посиланням" data-share data-product-share>{{{icon "share"}}}</button>
+                  <span class="tooltip tooltip--float" role="status" data-share-tip>Поділитися</span>
+                </span>
+              </div>
+            </div>
+            <h1 class="card-product-info__title">Центрифуга для банків крові SIGMA 8KBS на 6 стаканів для 12-ти потрійних/ четверних контейнерів з кров’ю</h1>
+            <div class="card-product-info__marks-row">
+              <div class="card-product-info__marks">
+                <img class="card-product-info__mark-img card-product-info__mark-img--ce" src="/src/assets/img/cards/ce-mark.png" alt="Маркування CE" />
+                <img class="card-product-info__mark-img" src="/src/assets/img/cards/cert-ua.png" alt="Знак відповідності технічним регламентам" />
+                <span class="card-product-info__mark-md" title="Медичний виріб">MD</span>
+                <span class="card-product-info__prop card-product-info__prop--risk">Клас ризику: <b>IIa</b></span>
+              </div>
+              <span class="card-product-info__country">{{{icon "flag-de" keep=true}}}Німеччина</span>
+            </div>
+          </div>
+
+          <div class="card-product-info__options">
+            <div class="card-product-info__option" data-option-group data-option-name="Модель">
+              <p class="card-product-info__prop">Модель: <b data-option-value>8KBS</b></p>
+              <div class="card-option-list" role="group" aria-label="Модель">
+                <button class="card-option" type="button" data-option>6-16КS</button>
+                <button class="card-option is-active" type="button" data-option>8KBS</button>
+              </div>
+            </div>
+            <div class="card-product-info__option" data-option-group data-option-name="Контейнери">
+              <p class="card-product-info__prop">Контейнери: <b data-option-value>Потрійні/четверні</b></p>
+              <div class="card-option-list" role="group" aria-label="Контейнери">
+                <button class="card-option is-active" type="button" data-option>Потрійні/четверні</button>
+                <button class="card-option" type="button" data-option>Подвійні/Потрійні</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-product-info__price-row product-info__price-row">
+            <p class="card-product-info__price" data-product-price-label>3 100 000 ₴</p>
+            <div class="product-info__buy">
+              <div class="card-qty product-info__qty" data-qty data-product-qty>
+                <button class="card-qty__btn" type="button" aria-label="Менше" data-qty-minus>-</button>
+                <span class="card-qty__value" data-qty-value aria-live="polite">1</span>
+                <button class="card-qty__btn" type="button" aria-label="Більше" data-qty-plus>+</button>
+              </div>
+              <button class="card-product-info__cart product-info__cart" type="button" data-product-add>
+                <span class="card-product-info__cart-icon" aria-hidden="true">{{{icon "basket-22"}}}</span>
+                <span class="card-product-info__cart-btn" data-product-add-label>Додати кошика</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="card-product-info__actions">
+            <a class="card-product-info__action" href="#" data-modal-open="request">{{{icon "clipboard-list"}}}Прайс-лист</a>
+            <a class="card-product-info__action" href="https://prozorro.gov.ua/" target="_blank" rel="noopener"><span>Prozorro <span class="card-product-info__action-accent">Market</span></span></a>
+            <span class="product-info__tip-wrap" data-tooltip>
+              <button class="card-product-info__icon-btn" type="button" aria-label="Додати до вибраного" aria-pressed="false" data-fav-toggle>{{{icon "heart-23"}}}</button>
+              <span class="tooltip tooltip--float" aria-hidden="true">Додати до вибраного</span>
+            </span>
+            <span class="product-info__tip-wrap" data-tooltip>
+              <a class="card-product-info__icon-btn" href="/src/assets/img/product/gallery-1.webp" aria-label="Завантажити PDF" download="sigma-8kbs.pdf">{{{icon "download-23"}}}</a>
+              <span class="tooltip tooltip--float" aria-hidden="true">Завантажити PDF</span>
+            </span>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    {{!-- ===== Таби ===== --}}
+    <div class="product-tabs" id="product-tabs" data-tabs data-product-tabs>
+      <div class="product-tabs__bar">
+        <div class="tabs-product product-tabs__list" role="tablist" aria-label="Інформація про товар">
+          {{> tabs-product-tab label="Інформація" id="main" state="is-active"}}
+          {{> tabs-product-tab label="Опис" id="description"}}
+          {{> tabs-product-tab label="Характеристики" id="specs"}}
+          {{> tabs-product-tab label="Документи" id="docs"}}
+          {{> tabs-product-tab label="Підтримка" id="support"}}
+          {{> tabs-product-tab label="Витратні матеріали" id="consumables"}}
+        </div>
+      </div>
+
+      {{!-- Осн. інформація --}}
+      <div class="product-tabs__panel" role="tabpanel" aria-label="Інформація" data-tab-panel="main">
+        <div class="product-specs-info" data-collapse>
+          <div class="product-tab-head">
+            <h2 class="product-tab-title">Основна інформація</h2>
+            <p class="product-tab-lead">Підлогова рефрижераторна центрифуга SIGMA 8KBS призначена для професійного розділення цільної донорської крові на компоненти в банках крові, центрах служби крові та трансфузіологічних лабораторіях.</p>
+          </div>
+          <dl class="product-props" id="product-props">
+            <div class="product-props__row"><dt>Master UDI-DI:</dt><dd>04260734390020</dd></div>
+            <div class="product-props__row"><dt>Basic UDI-DI:</dt><dd>426073439MD01001KSOHH</dd></div>
+            <div class="product-props__row"><dt>Код GMDN:</dt><dd>№ 15116 Центрифуга для банку крові відповідно НК 024:2023 «Класифікатор медичних виробів»</dd></div>
+            <div class="product-props__row"><dt>Код EMDN:</dt><dd>Код EMDN № W02069005 — «Центрифуги з охолодженням» — європейська номенклатура медичних виробів, застосована відповідно до Національного класифікатора НК 031:2024 «Класифікатор медичних виробів» для цілей реєстрації та обігу обладнання на території України.</dd></div>
+            <div class="product-props__row" data-collapse-extra><dt>Уповноважений представник в&nbsp;Україні:</dt><dd>ТОВ «РМ Документ»</dd></div>
+            <div class="product-props__row" data-collapse-extra><dt>Офіційний дистриб’ютор на території України:</dt><dd>ТОВ «РЕДМЕД»</dd></div>
+            <div class="product-props__row" data-collapse-extra><dt>Виробник:</dt><dd>Sigma Laborzentrifugen GmbH</dd></div>
+            <div class="product-props__row" data-collapse-extra><dt>Реєстраційний номер у системі EUDAMED (SRN):</dt><dd>DE-MF-000009414</dd></div>
+            <div class="product-props__row" data-collapse-extra><dt>Група товарів:</dt><dd>YC-55L</dd></div>
+            <div class="product-props__row" data-collapse-extra><dt>Торгова назва:</dt><dd>Центрифуга для банків крові SIGMA 8KBS на 6 стаканів для 12-ти потрійних/четверних контейнерів з кров’ю</dd></div>
+            <div class="product-props__row" data-collapse-extra><dt>Строк постачання:</dt><dd>8 днів</dd></div>
+            <div class="product-props__row" data-collapse-extra><dt>Стандарти України:</dt><dd>ДСТУ EN 61010-1, ДСТУ EN 61010-2-020, ДСТУ EN ISO 13485</dd></div>
+            <div class="product-props__row" data-collapse-extra><dt>Міжнародні стандарти:</dt><dd>IEC 61010-1, IEC 61010-2-020, EN ISO 13485</dd></div>
+          </dl>
+          <button class="product-more" type="button" aria-expanded="false" aria-controls="product-props" data-collapse-toggle data-label-more="Показати більше" data-label-less="Показати менше"><span data-collapse-label>Показати більше</span>{{{icon "chevron-down-14"}}}</button>
+        </div>
+      </div>
+
+      {{!-- Опис --}}
+      <div class="product-tabs__panel" role="tabpanel" aria-label="Опис" data-tab-panel="description" hidden>
+        <article class="product-desc">
+          <h2 class="product-tab-title">Детальний опис товару</h2>
+          <div class="product-desc__text">
+            <p><b>SIGMA 8KBS</b> — підлогова рефрижераторна центрифуга, призначена для професійного розділення цільної донорської крові на компоненти в банках крові, центрах служби крові та трансфузіологічних лабораторіях. Модель оптимізована для інтенсивної роботи з подвійними та потрійними системами контейнерів із кров'ю.</p>
+            <p><b>Ротор поворотно-відкидного типу з аеродинамічним кожухом розрахований на шість стаканів місткістю по 2000 мл;</b> завдяки спеціальним адаптерам <b>максимальна місткість ротора сягає 12 подвійних або потрійних контейнерів із кров'ю</b> — по два комплекти в кожному стакані. Система охолодження підтримує задану температуру протягом усього циклу центрифугування, що забезпечує стабільне й якісне розділення компонентів крові. Обладнання відрізняється низьким рівнем шуму, невеликою висотою завантаження та економним споживанням електроенергії.</p>
+            <p>Моторизований замок кришки та <b>система керування одним натисканням Spincontrol S роблять роботу з центрифугою простою й безпечною.</b> Плоска кришка зі зручною ручкою з нержавіючої сталі та збільшеним оглядовим вікном підвищує зручність експлуатації, а блок керування розташований ліворуч для комфортного доступу оператора. <b>Для підключення зовнішніх пристроїв і передавання даних передбачено інтерфейс RS-232.</b></p>
+            <p>Центрифугу розроблено та виготовлено на виробничому майданчику SIGMA в місті Остерод (Німеччина). Обладнання <b>поєднує високу продуктивність, надійність, енергоефективність і тривалий строк експлуатації,</b> відповідаючи технічним вимогам до обладнання для банків крові.</p>
+          </div>
+          <div class="product-desc__block">
+            <h3 class="product-desc__subtitle">Технічний опис</h3>
+            <ul class="product-desc__list">
+              <li>Поворотно-відкидний ротор з аеродинамічним кожухом <b>на 6 стаканів по 2000 мл</b></li>
+              <li>Максимальна ємність — <b>12 подвійних або потрійних контейнерів із кров'ю</b></li>
+              <li>Моторизований замок кришки, керування одним натисканням <b>Spincontrol S</b></li>
+              <li>Інтерфейс <b>RS-232</b> для підключення зовнішніх пристроїв</li>
+              <li>Мікропроцесорне керування, <b>TFT-дисплей, 60 збережених програм</b></li>
+              <li><b>Автоматичний контроль дисбалансу</b> та автоматична ідентифікація ротора</li>
+            </ul>
+          </div>
+          <div class="product-desc__block">
+            <h3 class="product-desc__subtitle">Комплектація</h3>
+            <ul class="product-desc__list">
+              <li>Підлогова рефрижераторна центрифуга SIGMA 8KBS — <b>1 шт.</b></li>
+              <li>Поворотно-відкидний ротор з аеродинамічним кожухом — <b>1 шт.</b></li>
+              <li>Стакани місткістю по 2000 мл — <b>6 шт.</b></li>
+              <li>Адаптери для 12 подвійних/потрійних контейнерів — <b>6 шт.</b></li>
+              <li>Адаптери для балансування комплектів контейнерів</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+
+      {{!-- Характеристики (V1 — перша група відкрита, V2 — групи-акордеони) --}}
+      <div class="product-tabs__panel" role="tabpanel" aria-label="Характеристики" data-tab-panel="specs" hidden>
+        <div class="product-chars">
+          <h2 class="product-tab-title">Характеристики</h2>
+          <div class="product-chars__groups" data-accordion>
+            {{#> p-product-spec-group title="Технічні характеристики" open=true}}
+              {{> row-spec label="Модель" value="8KBS"}}
+              {{> row-spec label="Тип" value="підлоговий, з охолодженням"}}
+              {{> row-spec label="Кількість стаканів" value="6 × 2 000 мл"}}
+              {{> row-spec label="Зовнішні розміри (Ш×Г×В)" value="810×970×1050 мм"}}
+              {{> row-spec label="Вага нетто / брутто" value="395 / 450 кг"}}
+            {{/p-product-spec-group}}
+            {{#> p-product-spec-group title="Продуктивність" open=true}}
+              {{> row-spec label="Максимальна швидкість" value="4 700 об/хв"}}
+              {{> row-spec label="Максимальне RCF" value="6 446 × g"}}
+              {{> row-spec label="Температурний режим, °C" value="−20…+40"}}
+              {{> row-spec label="Температура зовнішнього середовища, °C" value="+16…+32"}}
+              {{> row-spec label="Контролер" value="мікропроцесор"}}
+              {{> row-spec label="Дисплей" value="TFT, цифровий"}}
+            {{/p-product-spec-group}}
+            {{#> p-product-spec-group title="Холодильні елементи" open=true}}
+              {{> row-spec label="Компресор" value="1"}}
+              {{> row-spec label="Охолодження" value="пряме повітряне"}}
+              {{> row-spec label="Холодоагент" value="R452A"}}
+              {{> row-spec label="Час охолодження до +4 °C" value="≈ 15 хв"}}
+            {{/p-product-spec-group}}
+            {{#> p-product-spec-group title="Структура"}}
+              {{> row-spec label="Ротор" value="поворотно-відкидний, 90°"}}
+              {{> row-spec label="Кришка" value="моторизований замок"}}
+              {{> row-spec label="Оглядове вікно" value="збільшене"}}
+            {{/p-product-spec-group}}
+            {{#> p-product-spec-group title="Електрика"}}
+              {{> row-spec label="Живлення" value="400 В, 50 Гц"}}
+              {{> row-spec label="Споживана потужність" value="6,5 кВт"}}
+              {{> row-spec label="Інтерфейс" value="RS-232"}}
+            {{/p-product-spec-group}}
+            {{#> p-product-spec-group title="Система сигналізації"}}
+              {{> row-spec label="Контроль дисбалансу" value="автоматичний"}}
+              {{> row-spec label="Ідентифікація ротора" value="автоматична"}}
+              {{> row-spec label="Звукова сигналізація" value="так"}}
+            {{/p-product-spec-group}}
+            {{#> p-product-spec-group title="Додаткове оснащення"}}
+              {{> row-spec label="Адаптери для контейнерів" value="6 шт."}}
+              {{> row-spec label="Програми" value="60 збережених"}}
+            {{/p-product-spec-group}}
+          </div>
+        </div>
+      </div>
+
+      {{!-- Документи (агент product2) --}}
+      <div class="product-tabs__panel" role="tabpanel" aria-label="Документи" data-tab-panel="docs" hidden>
+        {{> product-docs }}
+      </div>
+
+      {{!-- Підтримка (агент product2) --}}
+      <div class="product-tabs__panel" role="tabpanel" aria-label="Підтримка" data-tab-panel="support" hidden>
+        {{> product-support }}
+      </div>
+
+      {{!-- Витратні матеріали --}}
+      <div class="product-tabs__panel" role="tabpanel" aria-label="Витратні матеріали" data-tab-panel="consumables" hidden>
+        <div class="product-consumables">
+          <div class="product-tab-head">
+            <h2 class="product-tab-title">Витратні матеріали</h2>
+            <p class="product-tab-lead">Сумісні контейнери та аксесуари для роботи з центрифугою SIGMA 8KBS. Мінімальне замовлення для матеріалів — 50 шт.</p>
+          </div>
+          <div class="product-consumables__grid">
+            {{> card-product variant="compact" title="Одинарні порожні контейнери одноразового застосування 300 мл (RSTr300)" img="/src/assets/img/cards/equipment-containers.png" href="./product.html" price="1 000 ₴"}}
+            {{> card-product variant="compact" title="Подвійні контейнери для крові з розчином CPD/SAGM 450/400 мл" img="/src/assets/img/cards/equipment-containers.png" href="./product.html" priceRequest=true}}
+            {{> card-product variant="compact" title="Потрійні контейнери для крові з розчином CPD/SAGM 450/400/400 мл" img="/src/assets/img/cards/equipment-containers.png" href="./product.html" priceRequest=true}}
+            {{> card-product variant="compact" title="Термосумка медична для транспортування компонентів крові 10 л" img="/src/assets/img/products/thermobag-10l.png" href="./product.html" priceRequest=true}}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {{!-- ===== Аксесуари ===== --}}
+  {{> p-product-slider id="accessories" title="Аксесуари" kind="accessories"}}
+
+  {{!-- ===== Схожі товари ===== --}}
+  {{> p-product-slider id="similar" title="Схожі товари" kind="similar"}}
+
+  {{> home-articles }}
+  {{> home-faq }}
+  {{> home-contact }}
+  {{> home-seo }}
+
+  {{!-- ===== Фіксований компактний хедер товару (з'являється при скролі) ===== --}}
+  <div class="product-sticky" data-product-sticky aria-hidden="true">
+    <div class="container product-sticky__inner">
+      <img class="product-sticky__img" src="/src/assets/img/product/gallery-1.webp" alt="" width="48" height="48" />
+      <div class="product-sticky__main">
+        <p class="product-sticky__title">Центрифуга для банків крові SIGMA 8KBS на 6 стаканів для 12-ти потрійних/четверних контейнерів з кров’ю</p>
+        <div class="tabs-product product-sticky__tabs" role="tablist" aria-label="Розділи товару">
+          <button class="tabs-product__tab" type="button" data-sticky-tab="main" tabindex="-1"><span class="tabs-product__label">Інформація</span></button>
+          <button class="tabs-product__tab" type="button" data-sticky-tab="description" tabindex="-1"><span class="tabs-product__label">Опис</span></button>
+          <button class="tabs-product__tab" type="button" data-sticky-tab="specs" tabindex="-1"><span class="tabs-product__label">Характеристики</span></button>
+          <button class="tabs-product__tab" type="button" data-sticky-tab="docs" tabindex="-1"><span class="tabs-product__label">Документи</span></button>
+          <button class="tabs-product__tab" type="button" data-sticky-tab="support" tabindex="-1"><span class="tabs-product__label">Підтримка</span></button>
+          <button class="tabs-product__tab" type="button" data-sticky-tab="consumables" tabindex="-1"><span class="tabs-product__label">Витратні матеріали</span></button>
+        </div>
+      </div>
+      <p class="product-sticky__price">3 100 000 ₴</p>
+      <button class="btn-split product-sticky__add" type="button" data-product-add tabindex="-1"><span class="btn-split__icon">{{{icon "basket-22"}}}</span><span class="btn-split__label" data-product-add-label>Додати в запит</span></button>
+    </div>
+  </div>
+
+  {{!-- ===== Мобільна закріплена панель покупки (кіт .buy-panel) ===== --}}
+  <div class="buy-panel buy-panel--fixed product-buy-panel" data-product-buy-panel aria-hidden="true">
+    <span class="buy-panel__price">3 100 000 ₴</span>
+    <div class="buy-panel__actions">
+      <button class="buy-panel__icon-btn" type="button" aria-label="Додати в запит" data-product-add tabindex="-1">{{{icon "basket-18-bold"}}}</button>
+      <button class="buy-panel__btn" type="button" data-product-add tabindex="-1"><span data-product-add-label>Додати кошика</span></button>
+    </div>
+  </div>
+</div>
+
+{{> product-viewers }}
+{{> product-specialist }}

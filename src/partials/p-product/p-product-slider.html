@@ -1,0 +1,32 @@
+{{!-- Слайдер товарів сторінки товару («Аксесуари» / «Схожі товари»). Params: id, title, kind (accessories | similar) --}}
+<section class="section product-related" aria-labelledby="product-{{id}}-title">
+  <div class="container">
+    <div class="slider product-related__slider" data-slider>
+      <div class="product-related__head">
+        <h2 class="product-related__title" id="product-{{id}}-title">{{title}}</h2>
+        <div class="product-related__arrows">
+          <button class="slider-arrow slider-arrow--prev product-related__arrow" type="button" aria-label="Попередні товари" data-slider-prev>{{{icon "arrow-up-right-fill"}}}</button>
+          <button class="slider-arrow slider-arrow--next product-related__arrow" type="button" aria-label="Наступні товари" data-slider-next>{{{icon "arrow-up-right-fill"}}}</button>
+        </div>
+      </div>
+      <div class="slider__track product-related__track" data-slider-track>
+        {{#if (eq kind "accessories")}}
+        <div class="slider__slide">{{> card-product variant="compact" title="Поворотно-відкидний ротор (90 º) 11805 зі аеродинамічним щитом" img="/src/assets/img/products/rotor-11805.png" href="./product.html"}}</div>
+        <div class="slider__slide">{{> card-product variant="compact" title="Стакан 2000 мл для ротора 11805 з кришкою, комплект 2 шт." img="/src/assets/img/product/gallery-6.webp" href="./product.html"}}</div>
+        <div class="slider__slide">{{> card-product variant="compact" title="Адаптер для потрійних/четверних контейнерів з кров’ю" img="/src/assets/img/product/gallery-4.webp" href="./product.html"}}</div>
+        <div class="slider__slide">{{> card-product variant="compact" title="Хрестовина ротора для стаканів 2000 мл" img="/src/assets/img/product/gallery-5.webp" href="./product.html"}}</div>
+        <div class="slider__slide">{{> card-product variant="compact" title="Адаптери для балансування комплектів контейнерів" img="/src/assets/img/product/gallery-3.webp" href="./product.html"}}</div>
+        <div class="slider__slide">{{> card-product variant="compact" title="Термосумка медична для транспортування компонентів крові 10 л" img="/src/assets/img/products/thermobag-10l.png" href="./product.html"}}</div>
+        {{else}}
+        <div class="slider__slide">{{> card-product variant="compact" title="Центрифуга для банків крові SIGMA 6-16KS на 4 стакани по 1000 мл для четверних контейнерів" img="/src/assets/img/products/centrifuge-sigma-6-16ks.png" href="./product.html"}}</div>
+        <div class="slider__slide">{{> card-product variant="compact" title="Центрифуга підлогова з охолодженням та ротором для контейнерів з кров’ю" img="/src/assets/img/catalog/p-centrifuge-8kbs.webp" href="./product.html"}}</div>
+        <div class="slider__slide">{{> card-product variant="compact" title="Центрифуга для банків крові CELLSEP 6/720R на 6 стаканів" img="/src/assets/img/catalog/p-centrifuge-cellsep.webp" href="./product.html"}}</div>
+        <div class="slider__slide">{{> card-product variant="compact" title="Центрифуга для банків крові SIGMA 8KBS на 6 стаканів для 12-ти потрійних контейнерів" img="/src/assets/img/products/centrifuge-sigma.png" href="./product.html"}}</div>
+        <div class="slider__slide">{{> card-product variant="compact" title="Центрифуга для банків крові SIGMA 6-16KS на 4 стакани по 1000 мл" img="/src/assets/img/catalog/p-centrifuge-6-16ks.webp" href="./product.html"}}</div>
+        <div class="slider__slide">{{> card-product variant="compact" title="Плазмовий морозильник для зберігання компонентів крові −40 °C" img="/src/assets/img/catalog/p-freezer.webp" href="./product.html"}}</div>
+        <div class="slider__slide">{{> card-product variant="compact" title="Логер температури для холодового ланцюга крові" img="/src/assets/img/catalog/p-logger.webp" href="./product.html"}}</div>
+        {{/if}}
+      </div>
+    </div>
+  </div>
+</section>

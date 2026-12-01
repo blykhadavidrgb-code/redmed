@@ -1,0 +1,13 @@
+{{!-- Група характеристик (акордеон). Блок-партіал: {{#> p-product-spec-group title="…" open=true}} {{> row-spec …}} {{/p-product-spec-group}} --}}
+<div class="product-chars__group{{#if open}} is-open{{/if}}" data-accordion-item>
+  <h3 class="product-chars__head">
+    <button class="product-chars__trigger{{#if open}} is-open{{/if}}" type="button" aria-expanded="{{#if open}}true{{else}}false{{/if}}" data-accordion-trigger>
+      <span>{{title}}</span>{{{icon "chevron-down-14"}}}
+    </button>
+  </h3>
+  <div class="accordion__panel product-chars__panel" data-accordion-panel{{#unless open}} hidden{{/unless}}>
+    <div class="product-chars__rows">
+      {{> @partial-block }}
+    </div>
+  </div>
+</div>
