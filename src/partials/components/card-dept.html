@@ -1,11 +1,11 @@
-{{!-- Відділ / Картка. Params: title, phone, phone2, messengers (true — показати «Telegram, WhatsApp, Viber» біля першого телефону), email, email2, email3 --}}
+{{!-- Відділ / Картка. Params: title, phone, phone2, messengers (true — показати «Telegram, WhatsApp, Viber» біля першого телефону), email, email2, email3; tg / wa / viber — посилання месенджерів (за замовч. #) --}}
 <article class="card-dept">
   <h3 class="card-dept__title">{{title}}</h3>
   <ul class="card-dept__list">
     {{#if phone}}
     <li class="card-dept__item">
       <a class="card-dept__link" href="tel:{{phone}}">{{{icon "i-phone"}}}{{phone}}</a>
-      {{#if messengers}}<span class="card-dept__messengers">(<a href="#">Telegram</a>, <a href="#">WhatsApp</a>, <a href="#">Viber</a>)</span>{{/if}}
+      {{#if messengers}}<span class="card-dept__messengers">(<a href="{{#if tg}}{{tg}}{{else}}#{{/if}}" target="_blank" rel="noopener">Telegram</a>, <a href="{{#if wa}}{{wa}}{{else}}#{{/if}}" target="_blank" rel="noopener">WhatsApp</a>, <a href="{{#if viber}}{{viber}}{{else}}#{{/if}}">Viber</a>)</span>{{/if}}
     </li>
     {{/if}}
     {{#if phone2}}<li class="card-dept__item"><a class="card-dept__link" href="tel:{{phone2}}">{{{icon "i-phone"}}}{{phone2}}</a></li>{{/if}}

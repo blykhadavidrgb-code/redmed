@@ -1,1 +1,131 @@
-<!-- page-contacts -->
+{{!-- Сторінка «Контакти» (Figma 661:31756 / mobile 1272:70411).
+  Модалки сторінки — contacts-modals.html: «Запропонувати співпрацю» (contacts-partner) і «Пропозицію надіслано» (contacts-success). --}}
+<nav class="contacts-crumbs container" aria-label="Хлібні крихти">
+  <ol class="contacts-crumbs__list">
+    <li class="contacts-crumbs__item"><a class="contacts-crumbs__home" href="./index.html" aria-label="Головна">{{{icon "home-14"}}}</a></li>
+    <li class="contacts-crumbs__item" aria-current="page">{{{icon "chevron-down-10" class="contacts-crumbs__sep"}}}<span>Контакти</span></li>
+  </ol>
+</nav>
+
+<div class="contacts container">
+  {{!-- ---------- Hero ---------- --}}
+  <section class="contacts-hero" aria-labelledby="contacts-title">
+    <div class="contacts-hero__titles">
+      <h1 class="contacts-hero__title" id="contacts-title">Контакти</h1>
+      <p class="contacts-hero__subtitle">Зв'яжіться з нами - ми завжди на зв'язку</p>
+    </div>
+
+    <div class="contacts-hero__card">
+      <img class="contacts-hero__bg" src="/src/assets/img/contacts/contacts-hero-bg.jpg" width="1400" height="400" alt="" aria-hidden="true">
+      <div class="contacts-hero__company">
+        <h2 class="contacts-hero__name">ТОВ «РЕДМЕД»</h2>
+        <p class="contacts-hero__desc"><span>Дистриб'ютор медичного обладнання та постачальник рішень</span> для лікарень, банків крові та лабораторій.</p>
+      </div>
+      <div class="contacts-hero__cards">
+        {{> card-contact type="phone" label="Гаряча лінія" value="+38 (067) 363-80-10" href="tel:+380673638010" value2="+38 (067) 343-58-57" href2="tel:+380673435857"}}
+        {{> card-contact type="mail" label="Загальна пошта" value="tov.redmed@gmail.com" href="mailto:tov.redmed@gmail.com"}}
+        {{> card-contact type="address" label="Юридична адреса" value="01042 м. Київ, р-н Печерський, вул. Джона Маккейна, буд. 40" noteLabel="Склад:" note="м. Біла Церква"}}
+      </div>
+    </div>
+  </section>
+
+  {{!-- ---------- Відділи ---------- --}}
+  <section class="contacts-depts" aria-labelledby="contacts-depts-title">
+    <h2 class="contacts-depts__title" id="contacts-depts-title">Наші відділи</h2>
+    <div class="contacts-depts__grid">
+      {{> card-dept title="Дирекція" phone="+38 (096) 129-80-46" messengers=true tg="https://t.me/+380961298046" wa="https://wa.me/380961298046" viber="viber://chat?number=%2B380961298046" email="mk@redmedua.com"}}
+      {{> card-dept title="Бухгалтерія" phone="+38 (096) 600-90-40" messengers=true tg="https://t.me/+380966009040" wa="https://wa.me/380966009040" viber="viber://chat?number=%2B380966009040" email="buh@redmedua.com"}}
+      {{> card-dept title="Відділ продажу холодильного обладнання" phone="+38 (067) 363-80-10" messengers=true tg="https://t.me/+380673638010" wa="https://wa.me/380673638010" viber="viber://chat?number=%2B380673638010" email="sales@redmedua.com"}}
+      {{> card-dept title="Відділ продажу лабораторного обладнання" phone="+38 (067) 343-58-57" messengers=true tg="https://t.me/+380673435857" wa="https://wa.me/380673435857" viber="viber://chat?number=%2B380673435857" email="lab@redmedua.com" email2="lab2@redmedua.com"}}
+      {{> card-dept title="Відділ продажу обладнання для служби крові" phone="+38 (067) 820-54-32" email="sales2@redmedua.com"}}
+      {{> card-dept title="Відділ продажу стерилізаційного обладнання" phone="+38 (050) 355-10-28" phone2="+38 (067) 343-58-57" email="fs.ukraine@gmail.com" email2="avtoclav@redmedua.com"}}
+      {{> card-dept title="Відділ продажу обладнання для трансплантації органів" phone="+38 (067) 426-48-49" messengers=true tg="https://t.me/+380674264849" wa="https://wa.me/380674264849" viber="viber://chat?number=%2B380674264849" email="sales3@redmedua.com"}}
+      {{> card-dept title="Відділ логістики" phone="+38 (096) 600-90-40" messengers=true tg="https://t.me/+380966009040" wa="https://wa.me/380966009040" viber="viber://chat?number=%2B380966009040" email="logistics@redmedua.com"}}
+      {{> card-dept title="Відділ ремонту та сервісу обладнання" phone="0 (800) 30-10-80" messengers=true tg="https://t.me/redmed" wa="https://wa.me/380000000000" viber="viber://chat?number=%2B380000000000" email="service@redmedua.com"}}
+      {{> card-dept title="Відділ тендерних закупівель" phone="+38 (068) 688-62-61" email="tender@redmedua.com"}}
+      {{> card-dept title="Відділ зовнішньоекономічної діяльності" phone="+38 (067) 141-01-09" email="wed@redmedua.com"}}
+      {{> card-dept title="Відділ маркетингу та реклами" phone="+38 (067) 363-75-79" email="promotion@redmedua.com"}}
+      {{> card-dept title="Склад" phone="+38 (067) 355-72-17" messengers=true tg="https://t.me/+380673557217" wa="https://wa.me/380673557217" viber="viber://chat?number=%2B380673557217" email="logistics@redmedua.com"}}
+    </div>
+  </section>
+
+  {{!-- ---------- Співпраця ---------- --}}
+  <section class="contacts-coop" aria-labelledby="contacts-coop-title">
+    <div class="contacts-coop__media">
+      <div class="contacts-coop__main"><img src="/src/assets/img/contacts/coop-main.jpg" width="1106" height="829" alt="Партнери RedMed тиснуть руки в шоурумі медичного обладнання" loading="lazy"></div>
+      <img class="contacts-coop__small" src="/src/assets/img/contacts/coop-small.jpg" width="340" height="414" alt="Договір про партнерство з RedMed на столі" loading="lazy">
+    </div>
+    <div class="contacts-coop__body">
+      <h2 class="contacts-coop__title" id="contacts-coop-title">Розвивайте бізнес <br>разом із <span class="text-red">REDMED</span></h2>
+      <p class="contacts-coop__lead"><b>Відкрийте нові можливості для вашої продукції на медичному ринку України.</b> Ми зацікавлені у співпраці з виробниками, постачальниками та дистриб'юторами медичного обладнання.</p>
+      <p class="contacts-coop__text">Якщо ви хочете запропонувати свою продукцію, стати нашим постачальником або обговорити інші формати партнерства — <b>залишайте заявку, і ми розглянемо вашу пропозицію.</b></p>
+      <button class="btn btn--fill btn--h55 contacts-coop__btn" type="button" data-modal-open="contacts-partner"><span class="btn__label">Запропонувати співпрацю</span></button>
+    </div>
+  </section>
+
+  {{!-- ---------- Консультація + соцмережі ---------- --}}
+  <section class="contacts-consult" id="consultation" aria-labelledby="contacts-consult-title">
+    <div class="contacts-consult__head">
+      <h2 class="contacts-consult__title" id="contacts-consult-title">Підберемо <span class="text-red">обладнання</span> <span class="contacts-consult__light">для вашого закладу?</span></h2>
+      <p class="contacts-consult__lead">Залиште заявку, і наші <b>фахівці зв'яжуться</b> з вами, <b>проконсультують</b> щодо вибору та <b>підготують комерційну пропозицію</b> під ваші задачі.</p>
+    </div>
+
+    <div class="contacts-consult__card">
+      <div class="contacts-consult__card-head">
+        <h3 class="contacts-consult__form-title"><span class="contacts-consult__muted">Отримайте</span> БЕЗКОШТОВНУ <br>консультацію</h3>
+        <p class="contacts-consult__form-sub">Залишіть заявку та розкажіть про ваш запит, а ми підберемо рішення</p>
+      </div>
+      <form class="popup-form contacts-consult__form" data-request-form="contacts" novalidate>
+        <input type="hidden" name="source" value="Контакти — «Безкоштовна консультація»">
+        <div class="popup-form__fields">
+          <div class="popup-form__row">
+            {{> field-input label="Ім'я" name="name" placeholder="Ваше ім'я" required=true}}
+            {{> field-phone name="phone" required=true}}
+          </div>
+          <div class="popup-form__row popup-form__row--end">
+            {{> field-input label="Email" name="email" type="email" placeholder="Ваш email" required=true}}
+            <div class="popup-form__group popup-form__group--messenger" role="group" aria-labelledby="contacts-messenger-label">
+              <p class="popup-form__label" id="contacts-messenger-label">Зручний канал зв’язку</p>
+              <div class="popup-form__messengers" data-messenger-group data-name="messenger">
+                {{> btn-messenger type="telegram" size="32" pressed=true}}
+                {{> btn-messenger type="whatsapp" size="32"}}
+                {{> btn-messenger type="email" size="32"}}
+              </div>
+            </div>
+          </div>
+          <div class="popup-form__group popup-form__group--interest" role="group" aria-labelledby="contacts-interest-label">
+            <p class="popup-form__label" id="contacts-interest-label">Що вас цікавить?</p>
+            <div class="popup-form__chips" data-chip-group data-name="interest">
+              <button class="chip" type="button" data-chip aria-pressed="false">Підбір обладнання</button>
+              <button class="chip" type="button" data-chip aria-pressed="false">Сервіс та діагностика</button>
+              <button class="chip" type="button" data-chip aria-pressed="false">Консультація</button>
+              <button class="chip" type="button" data-chip aria-pressed="false">Інше</button>
+            </div>
+          </div>
+        </div>
+        <div class="popup-form__submit">
+          <button class="btn btn--fill btn--h55 popup-form__btn" type="submit"><span class="btn__label">Надіслати заявку</span></button>
+          <p class="popup-form__consent">Надсилаючи нам свої дані, ви погоджуєтесь<br> з <a href="./privacy.html" class="popup-form__link">політикою конфіденційності</a></p>
+        </div>
+      </form>
+    </div>
+
+    <div class="contacts-consult__social">
+      <div class="contacts-consult__social-head">
+        <h3 class="contacts-consult__social-title">Наші соціальні мережі</h3>
+        <p class="contacts-consult__social-desc">Слідкуйте за нами в соц.мережах <br class="only-mobile">та останніми новинами компанії:</p>
+      </div>
+      <div class="contacts-consult__social-list">
+        {{> btn-social type="viber" label="Viber" href="viber://chat?number=%2B380673638010"}}
+        {{> btn-social type="instagram" label="Instagram" href="https://www.instagram.com/"}}
+        {{> btn-social type="telegram" label="Telegram" href="https://t.me/"}}
+        {{> btn-social type="facebook" label="Facebook" href="https://www.facebook.com/"}}
+        {{> btn-social type="youtube" label="Youtube" href="https://www.youtube.com/"}}
+        {{> btn-social type="linkedin" label="Linkedin" href="https://www.linkedin.com/"}}
+      </div>
+      <img class="contacts-consult__illustration" src="/src/assets/img/contacts/contacts-social.jpg" width="1304" height="435" alt="Сторінки RedMed у соцмережах на смартфоні та ноутбуці" loading="lazy">
+    </div>
+  </section>
+</div>
+
+{{> contacts-modals }}

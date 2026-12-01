@@ -1,1 +1,473 @@
-// Сторінкові стилі: contacts
+// =====================================================
+// Сторінка «Контакти» (Figma 661:31756 / mobile 1272:70411)
+//   .contacts-crumbs     хлібні крихти
+//   .contacts-hero       заголовок + темна картка ТОВ «РЕДМЕД» (кіт .card-contact)
+//   .contacts-depts      «Наші відділи» (кіт .card-dept)
+//   .contacts-coop       «Розвивайте бізнес разом із REDMED» → модалка contacts-partner
+//   .contacts-consult    «Підберемо обладнання…» + форма (.popup-form) + соцмережі (кіт .btn-social)
+//   .contacts-partner / .contacts-success — модалки (оболонка .modal.popup з _popup.scss)
+// =====================================================
+
+// ---------- Хлібні крихти ----------
+.contacts-crumbs {
+  padding-top: var(--sp-12);
+
+  &__list { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-6) var(--sp-8); }
+  &__item {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-8);
+    font-size: var(--fs-caption);
+    line-height: var(--lh-tight);
+    color: var(--color-gray);
+  }
+  &__home {
+    display: inline-flex;
+    color: var(--color-dark);
+    transition: color var(--transition);
+    .icon { width: 14px; height: 14px; }
+    &:hover { color: var(--color-red); }
+  }
+  &__sep { width: 10px; height: 10px; flex-shrink: 0; transform: rotate(-90deg); color: var(--color-dark); }
+
+  @media (max-width: 767px) {
+    &__item { font-size: var(--fs-14); }
+    &__home .icon { width: 16px; height: 16px; }
+  }
+}
+
+.contacts {
+  padding-bottom: calc(var(--section-gap) - var(--sp-20));
+}
+
+// ---------- Hero ----------
+.contacts-hero {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-32);
+  margin-top: var(--sp-24);
+
+  &__titles { display: flex; flex-direction: column; gap: var(--sp-6); }
+  &__title {
+    font-size: var(--fs-36);
+    font-weight: var(--fw-medium);
+    line-height: var(--lh-120);
+    color: var(--color-dark);
+  }
+  &__subtitle { font-size: var(--fs-16); line-height: var(--lh-150); color: var(--color-gray-darken); }
+
+  &__card {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-32);
+    padding: var(--sp-32);
+    overflow: hidden;
+    border: 1px solid var(--color-red);
+    border-radius: var(--r-24);
+    background: var(--color-red-lighter-6);
+
+    // Червоні розмиті «плями» (Ellipse 155/156)
+    &::before,
+    &::after {
+      content: '';
+      position: absolute;
+      z-index: -1;
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      background: var(--color-red);
+      filter: var(--blur-glow);
+      pointer-events: none;
+    }
+    &::before { top: -263px; left: -249px; }
+    &::after { top: 228px; left: calc(100% - 140px); }
+  }
+
+  &__bg {
+    position: absolute;
+    z-index: -2;
+    inset: -38px -28px;
+    width: calc(100% + 56px);
+    height: calc(100% + 76px);
+    max-width: none;
+    object-fit: cover;
+    filter: var(--blur-hero-bg) brightness(0.36); // + шар rgba(0,0,0,.64)
+  }
+
+  &__company { display: flex; flex-direction: column; gap: var(--sp-6); }
+  &__name {
+    font-size: var(--fs-28);
+    font-weight: var(--fw-medium);
+    line-height: var(--lh-120);
+    color: var(--color-white);
+  }
+  &__desc {
+    font-size: var(--fs-16);
+    line-height: var(--lh-150);
+    color: var(--color-gray-light-80);
+    span { color: var(--color-white); }
+  }
+
+  &__cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--sp-20);
+
+    .card-contact {
+      gap: var(--sp-16);
+      min-height: 137px;
+      padding: var(--sp-24);
+    }
+    .card-contact__value {
+      font-size: var(--fs-18);
+      line-height: var(--lh-120);
+      overflow-wrap: anywhere;
+    }
+    .card-contact--address .card-contact__value { font-size: var(--fs-16); line-height: var(--lh-150); }
+  }
+
+  @media (max-width: 1279px) {
+    &__cards {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      .card-contact--address { grid-column: 1 / -1; }
+    }
+  }
+
+  @media (max-width: 1023px) {
+    &__cards { grid-template-columns: minmax(0, 1fr); gap: var(--sp-12); }
+  }
+
+  @media (max-width: 767px) {
+    gap: var(--sp-24);
+    margin-top: var(--sp-20);
+
+    &__titles { gap: var(--sp-4); }
+    &__title { font-size: var(--fs-26); }
+    &__subtitle { font-size: var(--fs-15); line-height: var(--lh-140); }
+
+    &__card { gap: var(--sp-24); padding: var(--sp-20) var(--sp-16); border-radius: var(--r-20); }
+    &__card::after { top: auto; bottom: -270px; left: auto; right: -200px; }
+    &__company { gap: var(--sp-8); }
+    &__name { font-size: var(--fs-22); }
+    &__desc { font-size: var(--fs-15); line-height: var(--lh-130); }
+
+    &__cards {
+      .card-contact { min-height: 0; padding: var(--sp-16); }
+      .card-contact__value { font-size: var(--fs-16); line-height: var(--lh-150); }
+      .card-contact__body { gap: var(--sp-4); }
+    }
+  }
+}
+
+// ---------- Відділи ----------
+.contacts-depts {
+  margin-top: var(--sp-64);
+
+  &__title {
+    margin-bottom: var(--sp-16);
+    font-size: var(--fs-32);
+    font-weight: var(--fw-medium);
+    line-height: var(--lh-120);
+    color: var(--color-dark);
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
+    gap: var(--sp-20);
+
+    .card-dept { height: auto; }
+  }
+
+  @media (max-width: 1279px) {
+    &__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  @media (max-width: 767px) {
+    margin-top: var(--sp-48);
+    &__title { margin-bottom: var(--sp-4); font-size: var(--fs-26); }
+    &__grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    &__grid .card-dept__title { font-size: var(--fs-16); }
+  }
+}
+
+// ---------- Співпраця ----------
+.contacts-coop {
+  display: flex;
+  align-items: center;
+  gap: clamp(var(--sp-40), 10vw, calc(var(--sp-120) + var(--sp-21)));
+  margin-top: var(--section-gap);
+  padding: var(--sp-80);
+  border-radius: var(--r-16);
+  background: var(--color-gray-lighter-1);
+
+  // Колаж 463 × 451: велике фото з фігурною маскою + мале фото
+  &__media {
+    position: relative;
+    flex: 0 1 463px;
+    min-width: 0;
+    aspect-ratio: 463 / 451;
+  }
+  &__main {
+    position: absolute;
+    top: 0;
+    left: 10.75%;
+    width: 89.25%;
+    height: 91.86%;
+    overflow: hidden;
+    mask: url('/src/assets/img/contacts/coop-mask.svg') center / 100% 100% no-repeat;
+    img {
+      position: absolute;
+      top: 0;
+      left: -14.93%;
+      width: 133.74%;
+      max-width: none;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+  &__small {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 36.68%;
+    height: 45.81%;
+    object-fit: cover;
+    border-radius: var(--r-26);
+  }
+
+  &__body {
+    flex: 0 1 472px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  &__title {
+    font-size: var(--fs-48);
+    font-weight: var(--fw-regular);
+    line-height: var(--lh-120);
+    color: var(--color-black);
+  }
+  &__lead {
+    max-width: 443px;
+    margin-top: var(--sp-24);
+    font-size: var(--fs-16);
+    line-height: var(--lh-150);
+    color: var(--color-gray-darken);
+    b { font-size: var(--fs-17); font-weight: var(--fw-medium); color: var(--color-dark); }
+  }
+  &__text {
+    margin-top: var(--sp-48);
+    font-size: var(--fs-16);
+    line-height: var(--lh-140);
+    color: var(--color-gray-darken);
+    b { font-weight: var(--fw-medium); line-height: var(--lh-150); color: var(--color-dark); }
+  }
+  &__btn { margin-top: var(--sp-32); }
+
+  @media (max-width: 1279px) {
+    padding: var(--sp-60) var(--sp-48);
+    &__title { font-size: var(--fs-40); }
+  }
+
+  @media (max-width: 1023px) {
+    flex-direction: column;
+    align-items: center;
+    gap: var(--sp-28);
+    padding: var(--sp-48) var(--sp-32);
+    text-align: center;
+
+    &__body { display: contents; }
+    &__title { order: 1; }
+    &__lead { order: 2; margin-top: calc(var(--sp-12) * -1); max-width: 560px; }
+    &__media { order: 3; flex: none; width: min(463px, 100%); }
+    &__text { order: 4; margin-top: 0; max-width: 560px; }
+    &__btn { order: 5; margin-top: 0; }
+  }
+
+  @media (max-width: 767px) {
+    gap: var(--sp-24);
+    padding: var(--sp-32) var(--sp-16);
+
+    &__title { font-size: var(--fs-28); }
+    &__lead { margin-top: calc(var(--sp-8) * -1); font-size: var(--fs-15); b { font-size: var(--fs-15); } }
+    &__media { width: min(332px, 100%); }
+    &__text { font-size: var(--fs-15); line-height: var(--lh-150); }
+    &__btn { width: 100%; }
+  }
+}
+
+// ---------- Консультація + соцмережі ----------
+.contacts-consult {
+  display: grid;
+  grid-template-columns: minmax(0, 652px) minmax(0, 636px);
+  grid-template-areas:
+    'head card'
+    'social card';
+  justify-content: space-between;
+  column-gap: var(--sp-32);
+  margin-top: var(--section-gap);
+
+  &__head {
+    grid-area: head;
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-18);
+  }
+  &__title {
+    font-size: var(--fs-52);
+    font-weight: var(--fw-medium);
+    line-height: var(--lh-120);
+    color: var(--color-black);
+  }
+  &__light { display: block; font-weight: var(--fw-light); }
+  &__lead {
+    max-width: 410px;
+    font-size: var(--fs-16);
+    line-height: var(--lh-150);
+    color: var(--color-gray-darken);
+    b { font-weight: var(--fw-medium); color: var(--color-dark); }
+  }
+
+  &__card {
+    grid-area: card;
+    align-self: end;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--sp-38);
+    padding: var(--sp-32);
+    border: 1px solid var(--color-gray-light);
+    border-radius: var(--r-32);
+    background: var(--color-gray-lighter-1);
+
+    // підкладка плаваючих лейблів полів — під колір картки
+    .field__label { background: linear-gradient(to bottom, var(--color-gray-lighter-1) 50%, var(--color-white) 50%); }
+  }
+  &__card-head { display: flex; flex-direction: column; align-items: center; gap: var(--sp-12); text-align: center; }
+  &__form-title {
+    max-width: 496px;
+    font-size: var(--fs-28);
+    font-weight: var(--fw-medium);
+    line-height: var(--lh-120);
+    color: var(--color-black);
+  }
+  &__muted { color: var(--color-gray-darken); }
+  &__form-sub { display: none; }
+
+  &__social {
+    grid-area: social;
+    align-self: end;
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-16);
+    padding-top: var(--sp-12);
+  }
+  &__social-head { display: flex; flex-direction: column; gap: var(--sp-6); }
+  &__social-title {
+    font-size: var(--fs-24);
+    font-weight: var(--fw-medium);
+    line-height: var(--lh-120);
+    color: var(--color-dark);
+  }
+  &__social-desc { font-size: var(--fs-14); line-height: var(--lh-150); color: var(--color-gray-dark); }
+  &__social-list { display: flex; flex-wrap: wrap; gap: var(--sp-12); max-width: 420px; }
+  &__illustration {
+    width: 100%;
+    height: 216px;
+    margin-top: var(--sp-8);
+    object-fit: cover;
+    border-radius: var(--r-12);
+  }
+
+  @media (max-width: 1279px) {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'head' 'card' 'social';
+    row-gap: var(--sp-40);
+
+    &__head { align-items: center; text-align: center; }
+    &__card { justify-self: center; width: 100%; max-width: 636px; }
+    &__social { align-items: center; padding-top: 0; text-align: center; }
+    &__social-list { justify-content: center; }
+    &__illustration { max-width: 652px; }
+  }
+
+  @media (max-width: 767px) {
+    row-gap: var(--sp-28);
+
+    &__head { gap: var(--sp-12); }
+    &__title { font-size: var(--fs-30); }
+    &__lead { font-size: var(--fs-14); }
+
+    &__card { gap: var(--sp-28); padding: var(--sp-24) var(--sp-16); border-radius: var(--r-24); }
+    &__card-head { gap: var(--sp-10); }
+    &__form-title { font-size: var(--fs-24); }
+    &__form-sub {
+      display: block;
+      max-width: 300px;
+      font-size: var(--fs-14);
+      line-height: var(--lh-150);
+      color: var(--color-gray-darken);
+    }
+
+    &__social { gap: var(--sp-16); margin-top: var(--sp-20); }
+    &__social-title { font-size: var(--fs-20); }
+    &__social-desc { font-size: var(--fs-13); }
+    &__social-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 132px));
+      justify-content: center;
+      max-width: none;
+      gap: var(--sp-12);
+      .btn-social { justify-content: center; padding: 0 var(--sp-14) 0 var(--sp-12); }
+    }
+    &__illustration { height: auto; aspect-ratio: 652 / 216; margin-top: var(--sp-4); }
+  }
+}
+
+// ---------- Модалка «Запропонувати співпрацю» ----------
+.contacts-partner {
+  .popup-form__fields > .field,
+  .popup-form__fields > .upload { width: 100%; }
+  .field--textarea .field__control { min-height: 120px; }
+  .popup__subtitle br { display: inline; }
+
+  @media (max-width: 767px) {
+    .popup__subtitle { max-width: 300px; }
+  }
+}
+
+// ---------- Модалка «Пропозицію надіслано» ----------
+.contacts-success {
+  .popup__window.contacts-success__window { max-width: 466px; }
+  .popup__scroll.contacts-success__body { gap: var(--sp-48); padding: var(--sp-48) var(--sp-40) var(--sp-28); }
+
+  &__title { font-size: var(--fs-26); }
+  &__desc { color: var(--color-gray-darken); }
+
+  &__actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--sp-24);
+    width: 100%;
+  }
+  &__btn { width: 100%; max-width: 326px; }
+  &__hint {
+    font-size: var(--fs-14);
+    line-height: var(--lh-150);
+    color: var(--color-gray);
+    text-align: center;
+    a { font-weight: var(--fw-medium); color: var(--color-dark); transition: color var(--transition); &:hover { color: var(--color-red); } }
+  }
+
+  @media (max-width: 767px) {
+    .popup__scroll.contacts-success__body { justify-content: center; padding: var(--sp-24) var(--sp-16); }
+    &__title { font-size: var(--fs-24); }
+    &__btn { max-width: none; }
+  }
+}

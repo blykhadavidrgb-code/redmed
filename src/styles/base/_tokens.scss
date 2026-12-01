@@ -370,3 +370,11 @@
 :root {
   --shadow-cart-detail: 0 0 14px rgba(0, 0, 0, 0.08); // Кошик — «Відкритий товар» (поповер)
 }
+
+// ---------- contacts: сторінка «Контакти» ----------
+:root {
+  --color-black-64: rgba(0, 0, 0, 0.64); // Контакти / Hero — затемнення фону
+  --color-red-lighter-6: #fffbfc; // Контакти / Hero — підкладка картки
+  --blur-hero-bg: blur(11px);
+  --blur-glow: blur(125px); // Ellipse 340, Layer blur 251
+}

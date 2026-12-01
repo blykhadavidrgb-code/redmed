@@ -1,0 +1,57 @@
+{{!-- Модалки сторінки «Контакти».
+  contacts-partner — «Запропонувати співпрацю» (Figma 866:46419 / 866:47467, mobile 1383:78789 / 1383:79496)
+  contacts-success — «Дякуємо за вашу пропозицію!» (Figma 1499:23866 / mobile 1499:23936)
+  Оболонка — .modal.popup (src/styles/pages/_popup.scss), поля — кіт; валідація/відправка — src/js/pages/popup.js --}}
+<div class="modal popup contacts-partner" id="modal-contacts-partner" aria-hidden="true">
+  <div class="modal__overlay" data-modal-close></div>
+  <div class="modal__window popup__window" role="dialog" aria-modal="true" aria-labelledby="contacts-partner-title">
+    <button class="modal__close popup__close" type="button" data-modal-close aria-label="Закрити">{{{icon "close"}}}</button>
+    <div class="popup__scroll">
+      <div class="popup__head">
+        <h2 class="popup__title" id="contacts-partner-title">Запропонувати співпрацю</h2>
+        <p class="popup__subtitle">Залишіть заявку та розкажіть <br>про ваш запит, а <b>ми підберемо рішення</b></p>
+      </div>
+
+      <form class="popup-form contacts-partner__form" data-request-form="partner" data-success-modal="contacts-success" novalidate>
+        <input type="hidden" name="source" value="Контакти — «Запропонувати співпрацю»">
+        <div class="popup-form__fields contacts-partner__fields">
+          <div class="popup-form__row">
+            {{> field-input label="Назва компанії" name="company" placeholder="Введіть назву компанії" required=true}}
+            {{> field-input label="Контактна особа" name="name" placeholder="Ваше ім’я" required=true}}
+          </div>
+          <div class="popup-form__row">
+            {{> field-input label="Email" name="email" type="email" placeholder="Ваш email" required=true}}
+            {{> field-phone name="phone" required=true}}
+          </div>
+          {{> field-input label="Сайт компанії" name="site" type="url" placeholder="https://"}}
+          {{> field-textarea label="Коротко про компанію та вашу пропозицію" name="comment" placeholder="Чим займається ваша компанія, яку продукцію або умови співпраці пропонуєте?" required=true}}
+          {{> field-upload name="presentation"}}
+        </div>
+        <div class="popup-form__submit">
+          <button class="btn btn--fill btn--h55 popup-form__btn" type="submit"><span class="btn__label">Надіслати пропозицію</span></button>
+          <p class="popup-form__consent">Надсилаючи нам свої дані,<br> ви погоджуюсь з <a href="./privacy.html" class="popup-form__link">політикою конфіденційності</a></p>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div class="modal popup popup--success contacts-success" id="modal-contacts-success" aria-hidden="true">
+  <div class="modal__overlay" data-modal-close></div>
+  <div class="modal__window popup__window popup-success contacts-success__window" role="dialog" aria-modal="true" aria-labelledby="contacts-success-title">
+    <button class="modal__close popup__close" type="button" data-modal-close aria-label="Закрити">{{{icon "close"}}}</button>
+    <div class="popup__scroll contacts-success__body">
+      <div class="popup-success__head">
+        <span class="popup-success__ring">{{{icon "success-check-44" keep=true}}}</span>
+        <div class="popup-success__text">
+          <h2 class="popup-success__title contacts-success__title" id="contacts-success-title">Дякуємо за вашу пропозицію!</h2>
+          <p class="popup-success__desc contacts-success__desc">Ми отримали вашу заявку на співпрацю.<br class="only-desktop"> Наш менеджер уважно розгляне її та зв'яжеться з вами протягом <b>1–2 робочих днів</b>.</p>
+        </div>
+      </div>
+      <div class="contacts-success__actions">
+        <button class="btn btn--fill btn--h55 contacts-success__btn" type="button" data-modal-close><span class="btn__label">Продовжити</span></button>
+        <p class="contacts-success__hint">Маєте термінові питання? <br>Телефонуйте: <a href="tel:0800301079">0 (800) 30-10-79</a></p>
+      </div>
+    </div>
+  </div>
+</div>
