@@ -1,0 +1,137 @@
+// Про компанію / Сервіс та послуги (Figma 1239:81702 · mobile 1358:81615)
+.about-service {
+  padding-top: var(--section-gap);
+
+  &__head {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--sp-12);
+    max-width: 600px;
+    margin: 0 auto var(--sp-120);
+    text-align: center;
+  }
+  &__title {
+    font-size: var(--fs-48);
+    font-weight: var(--fw-regular);
+    line-height: var(--lh-120);
+    color: var(--color-black);
+  }
+  &__lead {
+    font-size: var(--fs-18);
+    line-height: var(--lh-150);
+    color: var(--color-gray-darken);
+    b { font-weight: var(--fw-medium); color: var(--color-dark); }
+  }
+
+  &__block {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--sp-120);
+    & + & { margin-top: var(--sp-120); }
+    &--reverse { justify-content: flex-start; gap: var(--sp-64); padding-inline: 65px; }
+  }
+
+  &__content {
+    flex: 0 1 443px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--sp-48);
+  }
+  &__text { display: flex; flex-direction: column; gap: var(--sp-16); }
+  &__subtitle {
+    max-width: 360px;
+    font-size: var(--fs-38);
+    font-weight: var(--fw-medium);
+    line-height: var(--lh-120);
+    color: var(--color-black);
+    &--stack > span { display: block; }
+  }
+  &__light { font-weight: var(--fw-light); }
+  &__desc {
+    font-size: var(--fs-16);
+    line-height: var(--lh-150);
+    color: var(--color-gray-dark);
+    b { font-weight: var(--fw-medium); color: var(--color-dark); }
+  }
+
+  &__features { display: flex; align-items: center; gap: var(--sp-48); }
+  &__feature {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--sp-8);
+    text-align: center;
+    font-size: var(--fs-14);
+    line-height: var(--lh-150);
+    color: var(--color-gray-darken);
+    white-space: nowrap;
+    .icon { width: 24px; height: 24px; }
+    b { display: block; font-weight: var(--fw-medium); line-height: var(--lh-120); color: var(--color-dark); }
+    &:not(:first-child)::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: calc(-1 * var(--sp-24));
+      width: 1px;
+      height: 48px;
+      transform: translateY(-50%);
+      background: var(--color-gray-light);
+    }
+  }
+
+  &__media {
+    flex: 0 1 628px;
+    min-width: 0;
+    img { display: block; width: 100%; height: auto; }
+  }
+
+  @media (max-width: 1279px) {
+    &__block { gap: var(--sp-60); &--reverse { padding-inline: 0; } }
+  }
+
+  @media (max-width: 1023px) {
+    &__head { margin-bottom: var(--sp-80); }
+    &__block, &__block--reverse { flex-direction: column; gap: var(--sp-40); }
+    &__block + &__block { margin-top: var(--sp-80); }
+    &__media { order: -1; flex: none; width: min(628px, 100%); }
+    &__content { flex: none; width: 100%; max-width: 560px; align-items: center; gap: var(--sp-36); text-align: center; }
+    &__text { align-items: center; }
+    &__subtitle { max-width: none; font-size: var(--fs-32); &--stack > span { display: inline; } }
+    &__features { justify-content: center; }
+  }
+
+  @media (max-width: 767px) {
+    &__title { font-size: var(--fs-26); }
+    &__lead { font-size: var(--fs-14); b { display: inline; } }
+    &__head { margin-bottom: var(--sp-60); }
+    &__block + &__block { margin-top: var(--sp-60); }
+    &__block, &__block--reverse { gap: var(--sp-32); }
+    &__subtitle { font-size: var(--fs-26); }
+    &__accent { display: block; }
+    &__desc { font-size: var(--fs-16); }
+    &__features { gap: var(--sp-24); }
+    &__feature {
+      font-size: var(--fs-13);
+      white-space: normal;
+      &:not(:first-child)::before { left: calc(-1 * var(--sp-12)); }
+    }
+
+    // «Дізнатися більше» — кнопка-капсула з макета
+    &__more {
+      justify-content: center;
+      min-width: 228px;
+      height: 60px;
+      padding: 0 var(--sp-28);
+      border: 1px solid var(--color-gray-light);
+      border-radius: var(--r-round);
+      background: var(--color-white);
+      font-size: var(--fs-16);
+      gap: var(--sp-10);
+    }
+  }
+}

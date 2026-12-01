@@ -1,0 +1,40 @@
+{{!-- Про компанію / Сервіс та послуги (Figma 1239:81702 · mobile 1358:81615) --}}
+<section class="about-service" aria-labelledby="about-service-title">
+  <div class="container">
+    <div class="about-service__head">
+      <h2 class="about-service__title" id="about-service-title">Сервіс та послуги</h2>
+      <p class="about-service__lead"><b>Забезпечуємо повний цикл підтримки медичного обладнання</b> -<br class="about-br"> від введення в експлуатацію до планового технічного обслуговування</p>
+    </div>
+
+    <article class="about-service__block">
+      <div class="about-service__content">
+        <div class="about-service__text">
+          <h3 class="about-service__subtitle">Власний сервісний центр <span class="text-red about-service__accent">RM SERVICE</span></h3>
+          <p class="about-service__desc"><b>Забезпечуємо стабільну</b> та <b>безперебійну роботу</b> медичної техніки, допомагаючи закладам уникати простоїв і підтримувати обладнання в належному технічному стані</p>
+        </div>
+        <ul class="about-service__features">
+          <li class="about-service__feature">{{{icon "about-wrench-24" keep=true}}}<span><b>Ремонт</b> <b>та обслуговування</b></span></li>
+          <li class="about-service__feature">{{{icon "about-award-24" keep=true}}}<span><b>Сертифіковані</b> спеціалісти</span></li>
+          <li class="about-service__feature">{{{icon "about-chip-24" keep=true}}}<span><b>Оригінальні</b> запчастини</span></li>
+        </ul>
+        {{> link-arrow href="./service.html" label="Дізнатися більше" circle=true icon="arrow-up-right-14" class="link-arrow--circle link-arrow--c22 about-service__more"}}
+      </div>
+      <div class="about-service__media">
+        <img src="/src/assets/img/about/service-center.webp" alt="Сервісний центр RM SERVICE: інженери ремонтують медичне обладнання" width="628" height="383" loading="lazy" />
+      </div>
+    </article>
+
+    <article class="about-service__block about-service__block--reverse">
+      <div class="about-service__media about-service__media--wide">
+        <img src="/src/assets/img/about/service-maintenance.webp" alt="Інженер виконує технічне обслуговування монітора пацієнта" width="628" height="380" loading="lazy" />
+      </div>
+      <div class="about-service__content">
+        <div class="about-service__text">
+          <h3 class="about-service__subtitle about-service__subtitle--stack"><span class="text-red">Технічне</span> <span class="about-service__light">обслуговування</span> приладів</h3>
+          <p class="about-service__desc">Планове та Технічне обслуговування обладнання. Гарантійний та післягарантійний супровід.</p>
+        </div>
+        {{> link-arrow href="./service.html" label="Дізнатися більше" circle=true icon="arrow-up-right-14" class="link-arrow--circle link-arrow--c22 about-service__more"}}
+      </div>
+    </article>
+  </div>
+</section>

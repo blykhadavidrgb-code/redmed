@@ -1,0 +1,74 @@
+{{!-- Про компанію / Хіро (Figma 1251:82897 · mobile 1358:81240). Лічильники цифр анімуються при появі — about.js ([data-count]) --}}
+<section class="about-hero" aria-labelledby="about-hero-title">
+  <div class="about-hero__decor" aria-hidden="true">
+    <div class="about-hero__orb about-hero__orb--left">
+      <img class="about-hero__orb-part" src="/src/assets/img/about/decor-l-shadow.svg" alt="" style="left:0;top:40px;width:150px" />
+      <img class="about-hero__orb-part" src="/src/assets/img/about/decor-l-arc.png" alt="" style="left:-30px;top:10px;width:210px" />
+      <img class="about-hero__orb-part" src="/src/assets/img/about/decor-l-arc2.svg" alt="" style="left:-3px;top:37px;width:156px" />
+      <img class="about-hero__orb-part" src="/src/assets/img/about/decor-l-dot1.svg" alt="" style="left:162px;top:60px;width:8px" />
+      <img class="about-hero__orb-part" src="/src/assets/img/about/decor-l-dot2.svg" alt="" style="left:19.5px;top:197.5px;width:5px" />
+      <img class="about-hero__orb-part" src="/src/assets/img/about/decor-l-cross.svg" alt="" style="left:120px;top:150px;width:22px" />
+    </div>
+    <div class="about-hero__orb about-hero__orb--right">
+      <img class="about-hero__orb-part" src="/src/assets/img/about/decor-r-shadow.svg" alt="" style="left:21.49px;top:21.49px;width:128.97px" />
+      <img class="about-hero__orb-part" src="/src/assets/img/about/decor-r-arc.png" alt="" style="left:5.73px;top:5.73px;width:160.49px" />
+      <img class="about-hero__orb-part" src="/src/assets/img/about/decor-r-arc2.svg" alt="" style="left:24.36px;top:24.36px;width:123.23px" />
+      <img class="about-hero__orb-part about-hero__pulse" src="/src/assets/img/about/decor-r-pulse.svg" alt="" style="left:22.36px;top:66.06px;width:127.24px" />
+      <img class="about-hero__orb-part" src="/src/assets/img/about/decor-r-dot1.svg" alt="" style="left:144.73px;top:65.92px;width:5.73px" />
+      <img class="about-hero__orb-part" src="/src/assets/img/about/decor-r-dot2.svg" alt="" style="left:26.87px;top:151.53px;width:3.58px" />
+      <img class="about-hero__orb-part" src="/src/assets/img/about/decor-r-cross.svg" alt="" style="left:5.3px;top:28.23px;width:13.76px" />
+    </div>
+    <img class="about-hero__sparks about-hero__sparks--left" src="/src/assets/img/about/decor-cross-dots.svg" alt="" width="60" height="40" />
+    <img class="about-hero__sparks about-hero__sparks--right" src="/src/assets/img/about/decor-cross-dots.svg" alt="" width="60" height="40" />
+  </div>
+
+  <div class="container about-hero__inner">
+    <div class="about-hero__text">
+      <h1 class="about-hero__title" id="about-hero-title"><span class="about-hero__brand">ТОВ РЕДМЕД</span> <span class="about-hero__title-light">Офіційний дистриб’ютор медичного обладнання</span> <span class="about-hero__title-end">по всій Україні</span></h1>
+      <p class="about-hero__lead">Компанія була створена <b>групою молодих</b> та <b>досвідчених людей</b>,<br class="about-br"> які працюють у сфері <b>медицини</b>, <b>інженерії</b> та <b>маркетингу</b></p>
+    </div>
+
+    {{> card-rating }}
+
+    <div class="about-hero__visual">
+      <div class="about-hero__photos">
+        <figure class="about-hero__photo about-hero__photo--side">
+          <img src="/src/assets/img/about/hero-photo-1.jpg" alt="Холодильне обладнання для зберігання крові в лабораторії" width="288" height="320" />
+          <figcaption class="about-hero__badge about-hero__badge--left">{{{icon "about-pin-16"}}}<span>Доставка<br><b>по всій Україні</b></span></figcaption>
+        </figure>
+        <figure class="about-hero__photo">
+          <img src="/src/assets/img/about/hero-photo-2.jpg" alt="Склад медичного обладнання REDMED" width="348" height="400" />
+        </figure>
+        <figure class="about-hero__photo">
+          <img src="/src/assets/img/about/hero-photo-3.jpg" alt="Монітори пацієнта та апарати ШВЛ" width="348" height="400" />
+        </figure>
+        <figure class="about-hero__photo about-hero__photo--side">
+          <img src="/src/assets/img/about/hero-photo-4.jpg" alt="Лабораторний аналізатор з пробірками" width="288" height="320" />
+          <figcaption class="about-hero__badge about-hero__badge--right"><span class="about-hero__badge-icon">{{{icon "about-box-16"}}}</span><span>Різновид<br>товару: <b>120 видів</b></span></figcaption>
+        </figure>
+      </div>
+
+      <ul class="about-hero__stats" aria-label="РЕДМЕД у цифрах" data-about-stats>
+        <li class="about-hero__stat">
+          <p class="about-hero__stat-value"><b data-count="19">19</b> <span>років</span></p>
+          <p class="about-hero__stat-text">на ринку <b>медичного</b><br><b>обладнання</b></p>
+        </li>
+        <li class="about-hero__divider" aria-hidden="true"></li>
+        <li class="about-hero__stat">
+          <p class="about-hero__stat-value"><b data-count="43">43</b> <span>категорії</span></p>
+          <p class="about-hero__stat-text">обладнання<br><b>в асортименті</b></p>
+        </li>
+        <li class="about-hero__divider" aria-hidden="true"></li>
+        <li class="about-hero__stat">
+          <p class="about-hero__stat-value"><b data-count="62">62</b> <span>партнери</span></p>
+          <p class="about-hero__stat-text">та виробники<br><b>з усього світу</b></p>
+        </li>
+        <li class="about-hero__divider" aria-hidden="true"></li>
+        <li class="about-hero__stat">
+          <p class="about-hero__stat-value about-hero__stat-value--pct"><b data-count="82">82</b> <span>%</span></p>
+          <p class="about-hero__stat-text">ринку контейнерів<br>для крові</p>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>

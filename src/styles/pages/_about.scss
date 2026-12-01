@@ -1,1 +1,20 @@
-// Сторінкові стилі: about
+// =====================================================
+// Сторінка «Про компанію» (Figma 1239:81390 · mobile 1358:81171)
+// Секції — у src/styles/pages/about/*. JS — src/js/pages/about.js
+// =====================================================
+@use 'about/hero';
+@use 'about/mission';
+@use 'about/timeline';
+@use 'about/certs';
+@use 'about/service';
+
+.page-about {
+  // Перевикористані секції головної: відступи за макетом «Про компанію»
+  .home-contact { margin-top: var(--sp-80); }
+  @media (max-width: 767px) {
+    .home-contact { margin-top: var(--sp-60); }
+  }
+}
+
+// Ручні переноси рядків з десктопного макета
+.about-br { @media (max-width: 1279px) { display: none; } }

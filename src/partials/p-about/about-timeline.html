@@ -1,0 +1,40 @@
+{{!-- Про компанію / «Наший шлях» — таймлайн (Figma 1239:81526 · mobile 1358:81398). Картки — Card / Stat з UI-кіту (card-stat).
+  Картки з'являються при прокрутці (about.js, [data-about-reveal]); hover — логотипи партнерів стають кольоровими --}}
+<section class="about-timeline" aria-labelledby="about-timeline-title">
+  <div class="about-timeline__panel">
+    <div class="about-timeline__head">
+      <h2 class="about-timeline__title" id="about-timeline-title">Наший шлях</h2>
+      <p class="about-timeline__subtitle"><b>Історія розвитку ТОВ РЕДМЕД</b> — від заснування до статусу лідера галузі</p>
+    </div>
+
+    <ol class="about-timeline__list">
+      <li class="about-timeline__item" data-about-reveal>
+        {{#> card-stat year="2008" title="Заснування компанії та старт поставок" logo1="/src/assets/img/cards/logos/ravimed.png" logoW1="110"}}Заснування компанії <b>ТОВ РЕДМЕД</b>, початок роботи з інноваційними контейнерами для крові <b>RAVIMED (Польща)</b>, успішне завоювання перших позицій на вітчизняному ринку.{{/card-stat}}
+      </li>
+      <li class="about-timeline__item about-timeline__item--right about-timeline__item--redmed" data-about-reveal>
+        {{#> card-stat year="2016" title="Запуск власного виробництва" dot="right" logo1="/src/assets/img/logo.svg" logoW1="91"}}<b>Розширення асортименту продукції</b>, запуск власного сертифікованого виробництва термосумок для медичного транспортування та зберігання.{{/card-stat}}
+      </li>
+      <li class="about-timeline__item" data-about-reveal>
+        {{#> card-stat year="2017" title="Нові ексклюзивні угоди" logo1="/src/assets/img/cards/logos/abmedical.png" logoW1="67" logo2="/src/assets/img/cards/logos/vasini.jpg" logoW2="90"}}Укладання довгострокових ексклюзивних контрактів з <b>AB Medical (Корея)</b> та <b>Vasini Strumenti (Італія)</b>, розширення каталогу лабораторного обладнання.{{/card-stat}}
+      </li>
+      <li class="about-timeline__item about-timeline__item--right" data-about-reveal>
+        {{#> card-stat year="2018" title="Європейські партнерства" dot="right" logo1="/src/assets/img/cards/logos/sigma.png" logoW1="69" logo2="/src/assets/img/cards/logos/strub.png" logoW2="41" logo3="/src/assets/img/cards/logos/bio.png" logoW3="56"}}Підписання партнерських угод з брендами <b>Sigma, Strub (Німеччина)</b> та <b>Bioelettronica (Італія)</b>, посилення інженерно-технологічної складової.{{/card-stat}}
+      </li>
+      <li class="about-timeline__item" data-about-reveal>
+        {{#> card-stat year="2020" title="Протистояння викликам пандемії" logo1="/src/assets/img/cards/logos/coolermed.png" logoW1="44" logo2="/src/assets/img/cards/logos/sms.png" logoW2="81"}}Підписання важливих контрактів з <b>COOLERMED (Туреччина)</b> та <b>SMS (Польща)</b>, забезпечення українських лікарень критично необхідним обладнанням під час пандемії.{{/card-stat}}
+      </li>
+      <li class="about-timeline__item about-timeline__item--right" data-about-reveal>
+        {{#> card-stat year="2021" title="Новий вектор у трансплантології" dot="right" logo1="/src/assets/img/cards/logos/lmb.png" logoW1="63"}}Початок стратегічного партнерства з <b>Lmb Technologie (Німеччина)</b>, вихід на ринок спеціалізованих товарів та витратних матеріалів для трансплантації органів.{{/card-stat}}
+      </li>
+      <li class="about-timeline__item" data-about-reveal>
+        {{#> card-stat year="2022" title="Стабільність в умовах війни" logo1="/src/assets/img/cards/logos/clst.png" logoW1="63"}}<b>Безперебійна робота компанії</b> та підтримка медичної системи України під час воєнного стану. Укладання контракту з <b>Cryo Life Science (Австрія).</b>{{/card-stat}}
+      </li>
+      <li class="about-timeline__item about-timeline__item--right" data-about-reveal>
+        {{#> card-stat year="2023" title="Глобальне масштабування" dot="right" logo1="/src/assets/img/cards/logos/frimed.png" logoW1="55" logo2="/src/assets/img/cards/logos/hermle.png" logoW2="49" logo3="/src/assets/img/cards/logos/haier.jpg" logoW3="26"}}Диверсифікація поставок та партнерство з іноземними гігантами <b>FriMed (Італія), HERMLE (Німеччина), Haier Biomedical (КНР).</b>{{/card-stat}}
+      </li>
+      <li class="about-timeline__item" data-about-reveal>
+        {{#> card-stat year="2024" title="Новітні інновації" logo1="/src/assets/img/cards/logos/kaltek.jpg" logoW1="63" logo2="/src/assets/img/cards/logos/ebers.jpg" logoW2="63" logo3="/src/assets/img/cards/logos/deko.jpg" logoW3="49"}}Укладання контрактів з передовими технологічними розробниками <b>KALTEK, EBERS (Іспанія) та DEKO MedTech (Фінляндія)</b> для впровадження інноваційних рішень в українську медицину.{{/card-stat}}
+      </li>
+    </ol>
+  </div>
+</section>

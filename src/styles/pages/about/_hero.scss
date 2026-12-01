@@ -1,0 +1,281 @@
+// Про компанію / Хіро (Figma 1251:82897 · mobile 1358:81240)
+.about-hero {
+  position: relative;
+  overflow: hidden;
+  padding: var(--sp-80) 0;
+
+  // ---------- Декор (позиції з фрейму 1440) ----------
+  &__decor {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 1440px;
+    height: 560px;
+    margin-left: -720px;
+    pointer-events: none;
+  }
+  &__orb {
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    &--left { left: -40px; top: 110px; }
+    &--right { left: 1243px; top: 276px; width: 158px; height: 158px; }
+  }
+  &__orb-part { position: absolute; max-width: none; height: auto; }
+  &__pulse { animation: about-pulse 2.4s ease-in-out infinite; }
+  &__sparks {
+    position: absolute;
+    &--left { left: 252px; top: 424px; }
+    &--right { left: 1128px; top: 440px; }
+  }
+
+  &__inner {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--sp-56);
+  }
+
+  // ---------- Текст ----------
+  &__text {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--sp-28);
+    max-width: 1100px;
+    text-align: center;
+  }
+  &__title {
+    font-size: var(--fs-64);
+    font-weight: var(--fw-medium);
+    line-height: var(--lh-120);
+    color: var(--color-black);
+  }
+  &__brand { display: block; color: var(--color-red); }
+  &__title-light { font-weight: var(--fw-light); }
+  &__lead {
+    max-width: 726px;
+    font-size: var(--fs-18);
+    line-height: var(--lh-150);
+    color: var(--color-gray-darken);
+    b { font-weight: var(--fw-medium); color: var(--color-dark); }
+  }
+
+  // ---------- Фото + цифри ----------
+  &__visual {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+  }
+  &__photos {
+    position: relative;
+    display: grid;
+    grid-template-columns: 288fr 348fr 348fr 288fr;
+    align-items: end;
+    gap: var(--sp-16);
+    width: 100%;
+    margin-bottom: -72px;
+
+    // Плавне згасання до білого внизу
+    &::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      bottom: 0;
+      width: calc(100% + 98px);
+      height: 164px;
+      transform: translateX(-50%);
+      background: linear-gradient(to bottom, transparent, var(--color-white));
+      pointer-events: none;
+    }
+  }
+  &__photo {
+    position: relative;
+    margin: 0;
+    aspect-ratio: 348 / 400;
+    border-radius: var(--r-32);
+    overflow: hidden;
+    img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+    &:hover img { transform: scale(1.04); }
+    &--side { aspect-ratio: 288 / 320; }
+  }
+  &__badge {
+    position: absolute;
+    top: var(--sp-20);
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: var(--sp-8);
+    padding: var(--sp-8) var(--sp-12) var(--sp-8) var(--sp-8);
+    border: 1px solid var(--color-gray-light);
+    border-radius: var(--r-12);
+    background: var(--color-white);
+    box-shadow: var(--shadow-badge);
+    font-size: var(--fs-12);
+    line-height: var(--lh-120);
+    color: var(--color-gray-darken);
+    white-space: nowrap;
+    b { font-weight: var(--fw-medium); color: var(--color-dark); }
+    .icon { flex-shrink: 0; width: 16px; height: 16px; color: var(--color-red); }
+    &--left { left: var(--sp-20); }
+    &--right { right: var(--sp-20); }
+  }
+  &__badge-icon {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 16px; height: 16px; flex-shrink: 0;
+    .icon { width: 13px; height: 13.67px; }
+  }
+
+  &__stats {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: min(1014px, 100%);
+    padding: var(--sp-28) 56px;
+    border: 1px solid var(--color-gray-light);
+    border-radius: var(--r-28);
+    background: var(--color-white);
+    box-shadow: var(--shadow-popup-6);
+  }
+  &__stat {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-4);
+  }
+  &__divider { flex-shrink: 0; width: 1px; height: 48px; background: var(--color-gray-light); }
+  &__stat-value {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-6);
+    line-height: var(--lh-120);
+    b { font-size: var(--fs-38); font-weight: var(--fw-medium); color: var(--color-black); font-variant-numeric: tabular-nums; }
+    span { font-size: var(--fs-16); line-height: var(--lh-150); color: var(--color-gray-darken); }
+    &--pct span { font-size: var(--fs-24); font-weight: var(--fw-medium); line-height: var(--lh-120); color: var(--color-black); }
+  }
+  &__stat-text {
+    font-size: var(--fs-14);
+    line-height: var(--lh-120);
+    color: var(--color-gray-dark);
+    b { font-weight: var(--fw-medium); color: var(--color-dark); }
+  }
+
+  @media (max-width: 1279px) {
+    &__orb--right { left: auto; right: 0; }
+    &__title { font-size: var(--fs-52); }
+    &__stats { padding-inline: var(--sp-40); }
+  }
+
+  @media (max-width: 1023px) {
+    &__decor { left: 0; width: 100%; margin-left: 0; }
+    &__orb--left { left: -90px; }
+    &__orb--right { right: -60px; }
+    &__sparks { display: none; }
+    &__title { font-size: var(--fs-48); }
+    &__photos { margin-bottom: -48px; }
+    &__badge { top: var(--sp-12); &--left { left: var(--sp-12); } &--right { right: var(--sp-12); } }
+    &__stats { padding: var(--sp-24); }
+    &__stat-value b { font-size: var(--fs-30); }
+  }
+
+  @media (max-width: 767px) {
+    padding: var(--sp-28) 0 0;
+
+    &__decor { height: 400px; }
+    &__orb {
+      transform-origin: 0 0;
+      &--left { left: -46px; top: 287px; transform: scale(0.42); }
+      &--right { left: auto; right: -25px; top: 257px; transform: scale(0.4); transform-origin: 100% 0; }
+    }
+
+    &__inner { gap: var(--sp-28); padding-inline: 0; }
+    &__text { gap: var(--sp-18); padding-inline: var(--sp-12); }
+    &__title { font-size: var(--fs-30); }
+    &__title-end { display: block; }
+    &__lead { font-size: var(--fs-16); }
+
+    .card-rating {
+      --rating-av: 33px;
+      --rating-overlap: -10px;
+      --rating-divider: 38px;
+      --rating-star: 16px;
+      gap: var(--sp-17);
+      .card-rating__source { gap: 0; }
+      .card-rating__value { font-size: var(--fs-rating-m); font-weight: var(--fw-semibold); small { font-size: var(--fs-caption); } }
+      .card-rating__label { font-size: var(--fs-caption); }
+    }
+
+    &__visual { overflow: hidden; }
+    &__photos {
+      grid-template-columns: repeat(4, 116px);
+      justify-content: center;
+      gap: var(--sp-10);
+      width: 494px;
+      margin-bottom: -20px;
+      &::after { height: 70px; }
+    }
+    &__photo { aspect-ratio: auto; height: 152px; border-radius: var(--r-20); &--side { height: 112px; } }
+    &__badge { display: none; }
+
+    &__stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--sp-20) var(--sp-36);
+      width: calc(100% - var(--sp-12));
+      padding: var(--sp-20);
+      border-radius: var(--r-20);
+    }
+    &__divider { display: none; }
+    &__stat {
+      position: relative;
+      &:nth-child(3)::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: calc(-1 * var(--sp-18));
+        width: 1px;
+        height: 100%;
+        background: var(--color-gray-light);
+      }
+      &:nth-child(n + 5) { padding-top: var(--sp-20); }
+      &:nth-child(n + 5)::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: var(--color-gray-light);
+      }
+      &:nth-child(7)::before {
+        content: '';
+        position: absolute;
+        top: var(--sp-20);
+        bottom: 0;
+        left: calc(-1 * var(--sp-18));
+        width: 1px;
+        background: var(--color-gray-light);
+      }
+    }
+    &__stat-value {
+      gap: var(--sp-4);
+      b { font-size: var(--fs-20); }
+      span { font-size: var(--fs-13); }
+      &--pct span { font-size: var(--fs-16); }
+    }
+    &__stat-text { font-size: var(--fs-12); }
+  }
+}
+
+@keyframes about-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-hero__pulse { animation: none; }
+  .about-hero__photo img { transition: none; }
+}

@@ -1,0 +1,175 @@
+// Про компанію / Мета компанії (варіант з фото команди, Figma 1270:86065 · mobile 1358:81982)
+.about-mission {
+  padding: 140px 0 var(--sp-80);
+
+  &__inner {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--sp-60);
+  }
+
+  // ---------- Візуал (позиції у % від фрейму 630×380) ----------
+  &__visual {
+    position: relative;
+    flex: 1 1 0;
+    min-width: 0;
+    aspect-ratio: 630 / 380;
+  }
+  &__rings { position: absolute; left: 6.667%; top: -11.05%; width: 91.43%; height: 111.05%; max-width: none; }
+  &__base {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 25.79%;
+    border: 1px solid var(--color-red-24);
+    border-top: 0;
+    border-radius: 0 0 38px 38px;
+    background: linear-gradient(to top, var(--color-red-5), transparent);
+  }
+  &__brand {
+    position: absolute;
+    height: auto;
+    object-fit: contain;
+    filter: grayscale(1);
+    &--kaltek { left: 48.73%; top: -7.63%; width: 10.32%; opacity: 0.6; }
+    &--sensacore { left: 76.83%; top: 5.79%; width: 14.76%; opacity: 0.3; }
+    &--gilardoni { left: 4.13%; top: 41.58%; width: 8.73%; opacity: 0.3; }
+    &--alcor { left: 89.52%; top: 31.58%; width: 7.46%; opacity: 0.4; }
+  }
+  &__hub {
+    position: absolute;
+    left: 10.32%;
+    top: -14.74%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 16.87%;
+    height: 26.84%;
+    border: 1px solid var(--color-red);
+    border-radius: 21px 21px 0 21px;
+    background: var(--color-white);
+    filter: drop-shadow(0 0 10px var(--color-red-8));
+    img { width: 59%; height: auto; }
+  }
+  &__team {
+    position: absolute;
+    left: 4.6%;
+    bottom: 0;
+    width: 90.79%;
+    height: 100.26%;
+    max-width: none;
+    object-fit: cover;
+  }
+
+  // ---------- Текст ----------
+  &__text {
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-24);
+  }
+  &__title {
+    max-width: 353px;
+    font-size: var(--fs-48);
+    font-weight: var(--fw-regular);
+    line-height: var(--lh-120);
+    color: var(--color-black);
+  }
+  &__lead {
+    max-width: 518px;
+    font-size: var(--fs-18);
+    line-height: var(--lh-150);
+    color: var(--color-gray-darken);
+    b { font-weight: var(--fw-medium); color: var(--color-dark); }
+  }
+
+  @media (max-width: 1023px) {
+    padding-top: 100px;
+    &__inner { gap: var(--sp-32); }
+    &__title { font-size: var(--fs-36); max-width: none; }
+    &__lead { font-size: var(--fs-16); }
+  }
+
+  @media (max-width: 767px) {
+    padding: var(--sp-60) 0 var(--sp-60);
+
+    &__inner { flex-direction: column; align-items: stretch; gap: var(--sp-36); padding-inline: var(--sp-8); }
+    &__visual { flex: none; width: 100%; }
+    &__base { border-radius: 0 0 22px 22px; }
+    &__hub { border-radius: 12px 12px 0 12px; }
+    &__text { align-items: center; gap: var(--sp-10); text-align: center; }
+    &__title { font-size: var(--fs-26); }
+    &__lead { font-size: var(--fs-16); }
+  }
+}
+
+// Переваги «Сучасне обладнання / Європейські стандарти / Доступні ціни»
+.about-values {
+  display: flex;
+  gap: var(--sp-24);
+  margin-top: var(--sp-60);
+
+  &__item {
+    position: relative;
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    &:not(:first-child) {
+      padding-left: var(--sp-24);
+      &::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 1px;
+        background: linear-gradient(to bottom, var(--color-gray-light), transparent 74%);
+      }
+    }
+  }
+  &__icon { width: 28px; height: 28px; color: var(--color-red); margin-bottom: var(--sp-18); }
+  &__title {
+    margin-bottom: var(--sp-12);
+    font-size: var(--fs-24);
+    font-weight: var(--fw-regular);
+    line-height: var(--lh-120);
+    color: var(--color-gray-darken);
+    b { font-weight: var(--fw-medium); color: var(--color-dark); }
+  }
+  &__text {
+    max-width: 340px;
+    font-size: var(--fs-16);
+    line-height: var(--lh-150);
+    color: var(--color-gray-darken);
+    b { font-weight: var(--fw-medium); color: var(--color-dark); }
+  }
+
+  @media (max-width: 1023px) {
+    &__title { font-size: var(--fs-20); }
+    &__text { font-size: var(--fs-14); }
+  }
+
+  @media (max-width: 767px) {
+    flex-direction: column;
+    gap: var(--sp-26);
+    margin-top: var(--sp-60);
+
+    &__item {
+      align-items: center;
+      text-align: center;
+      &:not(:first-child) {
+        padding: var(--sp-26) 0 0;
+        &::before {
+          top: 0; bottom: auto; left: 0; right: 0; width: auto; height: 1px;
+          background: linear-gradient(to right, transparent, var(--color-gray-light), transparent);
+        }
+      }
+    }
+    &__title { font-size: var(--fs-20); }
+    &__text { font-size: var(--fs-14); }
+  }
+}
