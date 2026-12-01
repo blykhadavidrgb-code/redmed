@@ -46,9 +46,8 @@ const KEY_FAV = 'redmed:favorites';
 const KEY_SEEDED = 'redmed:seeded';
 
 const IMG_SIGMA = new URL('../../assets/img/cart/centrifuge-sigma-8kbs.webp', import.meta.url).href;
-const IMG_SIGMA_616 = new URL('../../assets/img/products/centrifuge-sigma-6-16ks.png', import.meta.url).href;
-const IMG_ROTOR = new URL('../../assets/img/products/rotor-11805.png', import.meta.url).href;
-const IMG_THERMOBAG = new URL('../../assets/img/products/thermobag-10l.png', import.meta.url).href;
+const IMG_SIGMA_616 = new URL('../../assets/img/cart/centrifuge-sigma-6-16ks.webp', import.meta.url).href;
+const IMG_ROTOR = new URL('../../assets/img/cart/rotor-11805.webp', import.meta.url).href;
 const IMG_CE = new URL('../../assets/img/cards/ce-mark.png', import.meta.url).href;
 const IMG_FLAG_DE = new URL('../../assets/icons/flag-de.svg', import.meta.url).href;
 
@@ -136,8 +135,6 @@ const SEED_FAV = [
   { id: 'sigma-6-16ks', title: 'Центрифуга SIGMA 6-16KS для банків крові', img: IMG_SIGMA_616, href: './product.html' },
   { id: 'rotor-11805', title: 'Поворотно-відкидний ротор (90 º) 11805 з аеродинамічним щитом', img: IMG_ROTOR, href: './product.html' },
 ];
-// Термосумку лишаємо як приклад для каталогу/тестів
-void IMG_THERMOBAG;
 
 // ---------- Сховище (localStorage → пам'ять) ----------
 const memory = {};

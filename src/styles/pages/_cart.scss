@@ -486,9 +486,6 @@
   .cart-form__row--end { gap: var(--sp-26); }
   // Поповер не влазить праворуч — відкриваємо поверх правої колонки
   .cart-detail { left: calc(50% + var(--sp-14)); width: min(460px, calc(50% - var(--sp-28))); }
-  .cart-detail__top { flex-direction: column; padding: 0 var(--sp-12); }
-  .cart-detail__media { width: 100%; height: auto; aspect-ratio: 16 / 10; }
-  .cart-detail__info { padding-top: 0; }
 }
 
 @media (max-width: 1023px) {
