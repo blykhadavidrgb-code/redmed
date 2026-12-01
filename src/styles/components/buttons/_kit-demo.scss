@@ -11,3 +11,7 @@
 .kit-block--dark .kit-btn-row code { color: var(--color-gray-light); }
 
 .kit-w160 { width: 160px; }
+
+// Мінімальна ширина колонки станів задається на блоці (--kit-col), щоб широкі кнопки
+// не налазили одна на одну і заголовки Default/Hover/… стояли над своїми колонками
+#buttons .kit-states { grid-template-columns: repeat(4, minmax(var(--kit-col, 160px), 1fr)); }
