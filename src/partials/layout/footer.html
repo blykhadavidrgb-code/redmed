@@ -1,0 +1,89 @@
+{{!-- Футер сайту. Мобільний (≤767px): акордеон розділів ([data-footer-toggle], JS у src/js/kit/modals.js) --}}
+<footer class="footer">
+  <div class="footer__inner">
+    <div class="footer__bg" aria-hidden="true"></div>
+
+    <div class="footer__top">
+      <div class="footer__brand">
+        <div class="footer__logo-wrap">
+          <a class="footer__logo" href="./index.html" aria-label="RedMed — на головну">
+            <img src="/src/assets/img/footer/logo-white.svg" alt="RedMed — дистриб'ютор медичного обладнання" width="154" height="32" loading="lazy" />
+          </a>
+          <p class="footer__caption">ТОВ "РЕДМЕД" - дистрибʼютор<br />медичного обладнання</p>
+        </div>
+        <div class="footer__partner">
+          <img src="/src/assets/img/footer/partner-blood-service.png" alt="Партнер Служби крові України" width="480" height="228" loading="lazy" />
+        </div>
+      </div>
+
+      <nav class="footer__nav" aria-label="Навігація у футері">
+        <div class="footer__col footer__col--catalog is-open">
+          <h3 class="footer__col-title">
+            <button class="footer__col-btn" type="button" data-footer-toggle aria-expanded="true">
+              <span>Каталог</span>{{{icon "chevron-down-20" class="footer__col-chevron"}}}
+            </button>
+          </h3>
+          <ul class="footer__list">
+            <li><a class="footer__item" href="#"><span>Стерилізаційне обладнання</span></a></li>
+            <li><a class="footer__item" href="#"><span>Обладнання для системи крові</span></a></li>
+            <li><a class="footer__item" href="#"><span>Медичне холодильне обладнання</span></a></li>
+            <li><a class="footer__item" href="#"><span>Лабораторне обладнання та витратні матеріали</span></a></li>
+            <li><a class="footer__item" href="#"><span>Обладнання та витратні матеріали для трансплантації органів</span></a></li>
+          </ul>
+        </div>
+
+        <div class="footer__nav-right">
+          <div class="footer__cols">
+            <div class="footer__col">
+              <h3 class="footer__col-title">
+                <button class="footer__col-btn" type="button" data-footer-toggle aria-expanded="false">
+                  <span>Медіа</span>{{{icon "chevron-down-20" class="footer__col-chevron"}}}
+                </button>
+              </h3>
+              <ul class="footer__list">
+                <li><a class="footer__item" href="#"><span>Новини</span></a></li>
+                <li><a class="footer__item" href="#"><span>Статті</span></a></li>
+                <li><a class="footer__item" href="#"><span>Донору</span></a></li>
+                <li><a class="footer__item" href="#"><span>Спеціалісту</span></a></li>
+              </ul>
+            </div>
+            <div class="footer__col">
+              <h3 class="footer__col-title">
+                <button class="footer__col-btn" type="button" data-footer-toggle aria-expanded="false">
+                  <span>Сервіс та послуги</span>{{{icon "chevron-down-20" class="footer__col-chevron"}}}
+                </button>
+              </h3>
+              <ul class="footer__list">
+                <li><a class="footer__item" href="#"><span>Сервіс</span></a></li>
+                <li><a class="footer__item" href="#"><span>Послуги</span></a></li>
+              </ul>
+            </div>
+            <div class="footer__col">
+              <h3 class="footer__col-title">
+                <button class="footer__col-btn" type="button" data-footer-toggle aria-expanded="false">
+                  <span>Загальне</span>{{{icon "chevron-down-20" class="footer__col-chevron"}}}
+                </button>
+              </h3>
+              <ul class="footer__list">
+                <li><a class="footer__item" href="#"><span>Про компанію</span></a></li>
+                <li><a class="footer__item" href="#"><span>Контакти</span></a></li>
+              </ul>
+            </div>
+          </div>
+          {{> social-footer class="footer__social"}}
+        </div>
+      </nav>
+    </div>
+
+    <div class="footer__bottom">
+      <div class="footer__bottom-row">
+        <p class="footer__copy">© 2008— 2026 Всі права захищені</p>
+        <div class="footer__legal">
+          <a class="footer__link" href="#">Умови постачання, оплати та підключення обладнання</a>
+          <a class="footer__link" href="#">Політика конфіденційності та файли Cookie</a>
+        </div>
+        <a class="footer__dev" href="#" target="_blank" rel="noopener">Designed by RGB Studio</a>
+      </div>
+    </div>
+  </div>
+</footer>

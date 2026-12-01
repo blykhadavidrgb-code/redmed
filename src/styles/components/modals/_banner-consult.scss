@@ -1,0 +1,96 @@
+// ---------- Банер / Безкоштовна консультація ----------
+.banner-consult {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-64);
+  padding: var(--sp-40) var(--sp-64);
+  border-radius: var(--r-26);
+  background: var(--color-black);
+  color: var(--color-white);
+
+  &__bg {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background: url('/src/assets/img/footer/blood-cells.jpg') 62% 46% / 150% auto no-repeat;
+    transform: scaleX(-1);
+    &::after { content: ''; position: absolute; inset: 0; background: var(--gradient-consult); transform: scaleX(-1); }
+  }
+
+  &__icon-wrap {
+    position: relative;
+    flex-shrink: 0;
+    width: 88px;
+    height: 88px;
+    &::before,
+    &::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      z-index: -1;
+      width: 122px;
+      height: 122px;
+      margin: -61px 0 0 -61px;
+      border-radius: var(--r-20);
+      background: var(--color-red);
+    }
+    &::before { opacity: 0.08; transform: rotate(15deg); }
+    &::after { opacity: 0.12; transform: rotate(-15deg); }
+  }
+  &__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 88px;
+    height: 88px;
+    border: 1.5px solid var(--color-red-light-2);
+    border-radius: var(--r-20);
+    background: var(--gradient-consult-icon);
+    box-shadow: var(--shadow-red);
+    backdrop-filter: var(--blur-red);
+    img { width: 49.5px; height: 52.67px; max-width: none; }
+  }
+
+  &__text { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: var(--sp-12); }
+  &__title {
+    font-size: var(--fs-36);
+    font-weight: var(--fw-medium);
+    line-height: var(--lh-tight);
+    span { display: block; color: var(--color-red); }
+  }
+  &__desc {
+    max-width: 480px;
+    font-size: var(--fs-18);
+    line-height: var(--lh-text);
+    color: var(--color-gray-light-80);
+    b { font-weight: var(--fw-medium); color: var(--color-white); }
+  }
+  &__btn { flex-shrink: 0; }
+
+  @media (max-width: 1023px) {
+    gap: var(--sp-32);
+    padding: var(--sp-32);
+    flex-wrap: wrap;
+  }
+
+  @media (max-width: 767px) {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--sp-24);
+    padding: var(--sp-28) var(--sp-20);
+    border-radius: var(--r-20);
+
+    &__icon-wrap,
+    &__icon { width: 64px; height: 64px; }
+    &__icon-wrap::before,
+    &__icon-wrap::after { width: 88px; height: 88px; margin: -44px 0 0 -44px; }
+    &__icon img { width: 40px; height: 42.5px; }
+    &__title { font-size: var(--fs-24); }
+    &__desc { font-size: var(--fs-15); }
+    &__btn { width: 100%; }
+  }
+}

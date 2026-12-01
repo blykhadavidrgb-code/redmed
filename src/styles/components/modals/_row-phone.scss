@@ -1,0 +1,25 @@
+// ---------- Телефон / Великий (2003:59132) ----------
+.row-phone {
+  display: inline-flex;
+  font-size: var(--fs-24);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-tight);
+  color: var(--color-black);
+  white-space: nowrap;
+  transition: color var(--transition), opacity var(--transition);
+
+  &:hover,
+  &.is-hover { color: var(--color-red); }
+  &:active,
+  &.is-active { color: var(--color-red-darken); }
+  &.is-disabled,
+  &[aria-disabled='true'] { opacity: 0.5; pointer-events: none; }
+
+  @media (max-width: 767px) {
+    font-size: var(--fs-22);
+    font-weight: var(--fw-semibold);
+    &:hover { color: var(--color-black); }
+    &:active,
+    &.is-active { color: var(--color-red-darken); }
+  }
+}

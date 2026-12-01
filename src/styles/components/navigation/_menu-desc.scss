@@ -1,0 +1,24 @@
+@use 'mixins' as m;
+
+// Меню / Пункт з описом — «Про компанію / Історія, команда та сертифікати»
+.menu-desc {
+  display: flex; align-items: center; gap: var(--sp-16); width: 100%; min-height: 66px;
+  padding: var(--sp-12) var(--sp-14); border-radius: var(--r-10);
+  transition: background var(--transition);
+  &__body { display: flex; flex-direction: column; gap: var(--sp-2); flex: 1 0 0; min-width: 1px; }
+  &__title { font-size: var(--fs-16); font-weight: var(--fw-medium); line-height: var(--lh-120); color: var(--color-dark); }
+  &__desc { font-size: var(--fs-14); line-height: var(--lh-150); color: var(--color-gray-dark); }
+  .arrow-round { display: none; }
+  &:hover, &.is-hover, &.is-active { background: var(--color-gray-lighter-2); .arrow-round { display: inline-flex; } }
+
+  @include m.mobile {
+    min-height: 0; padding: var(--sp-20) var(--sp-14); border-radius: 0;
+    border-bottom: 1px solid var(--color-gray-lighter-3);
+    .menu-desc__body { gap: var(--sp-4); }
+    .menu-desc__title { font-size: var(--fs-18); }
+    .menu-desc__desc { font-size: var(--fs-13); }
+    &:hover, &.is-hover { background: transparent; }
+    &.is-active { background: var(--color-gray-lighter-2); }
+    &:hover .arrow-round, &.is-hover .arrow-round, &.is-active .arrow-round { display: none; }
+  }
+}

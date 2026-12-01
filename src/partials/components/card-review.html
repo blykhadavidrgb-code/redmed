@@ -1,0 +1,14 @@
+{{!-- Відгук. Params: name, role, org, text, avatar --}}
+<article class="card-review">
+  <div class="card-review__head">
+    <div class="card-review__top">
+      <img class="card-review__avatar" src="{{#if avatar}}{{avatar}}{{else}}/src/assets/img/cards/review-avatar.jpg{{/if}}" alt="{{name}}" width="46" height="46" loading="lazy" />
+      <span class="card-review__quote">{{{icon "quote"}}}{{{icon "quote-sm"}}}</span>
+    </div>
+    <div class="card-review__author">
+      <p class="card-review__name">{{name}}</p>
+      <p class="card-review__role">{{role}} {{#if org}}<span>{{org}}</span>{{/if}}</p>
+    </div>
+  </div>
+  <p class="card-review__text">{{text}}</p>
+</article>

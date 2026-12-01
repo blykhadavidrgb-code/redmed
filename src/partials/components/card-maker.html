@@ -1,0 +1,9 @@
+{{!-- Виробник / Картка. Params: name, country, href, logo (шлях; без нього — плейсхолдер), flagIcon (назва іконки прапора, напр. flag-de) або flag="pl", class (is-hover | is-active) --}}
+<a class="card-maker {{class}}" href="{{#if href}}{{href}}{{else}}#{{/if}}">
+  <span class="card-maker__logo">{{#if logo}}<img src="{{logo}}" alt="{{name}}" loading="lazy" />{{else}}<span class="card-maker__logo-ph"></span>{{/if}}</span>
+  <span class="card-maker__body">
+    <span class="card-maker__name">{{name}}{{#if flagIcon}}{{{icon flagIcon keep=true}}}{{else if (eq flag "pl")}}<span class="card-maker__flag-pl" aria-hidden="true"></span>{{/if}}</span>
+    <span class="card-maker__country">{{country}}</span>
+  </span>
+  <span class="card-maker__arrow">{{{icon "arrow-up-right-18"}}}{{{icon "arrow-up-right"}}}</span>
+</a>

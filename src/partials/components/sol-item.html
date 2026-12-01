@@ -1,0 +1,9 @@
+{{!-- Рішення / Пункт списку (Figma 2258:76412). ico (sol-solution-*), title, desc, href, state: is-hover | is-active | is-disabled --}}
+<a class="sol-item{{#if state}} {{state}}{{/if}}" href="{{#if href}}{{href}}{{else}}#{{/if}}">
+  <span class="sol-item__icon">{{{icon ico}}}</span>
+  <span class="sol-item__text">
+    <span class="sol-item__title">{{title}}</span>
+    <span class="sol-item__desc">{{desc}}</span>
+  </span>
+  <span class="sol-item__arrow">{{{icon "arrow-up-right-18"}}}</span>
+</a>

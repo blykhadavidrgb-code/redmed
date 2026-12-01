@@ -1,0 +1,47 @@
+@use 'mixins' as m;
+
+// Icon / Медіа + Медіа / Розділ — розділи медіа в мега-меню
+.media-icon { display: inline-flex; flex-shrink: 0; .icon { width: 24px; height: 24px; } &--34 .icon { width: 34px; height: 34px; } }
+
+.media-section {
+  display: flex; flex-direction: column; align-items: flex-start; gap: var(--sp-8); width: 100%;
+  transition: opacity var(--transition);
+  .media-icon--34 { display: none; }
+  &__body { display: flex; flex-direction: column; gap: var(--sp-6); width: 100%; min-width: 1px; }
+  &__title-row { display: flex; align-items: flex-end; gap: var(--sp-12); }
+  &__title-row .arrow-round { display: none; margin-bottom: var(--sp-3); }
+  &__title {
+    font-size: var(--fs-18); font-weight: var(--fw-medium); line-height: var(--lh-120); color: var(--color-black);
+    transition: color var(--transition);
+  }
+  &__desc {
+    font-size: var(--fs-14); line-height: var(--lh-150); color: var(--color-gray-darken);
+    b, strong { font-weight: var(--fw-medium); color: var(--color-dark); }
+  }
+  &__chevron { display: none; flex-shrink: 0; color: var(--color-gray); .icon { width: 20px; height: 20px; } }
+
+  &:hover, &.is-hover {
+    .media-section__title { color: var(--color-red); }
+    .arrow-round { display: inline-flex; }
+  }
+  &.is-active {
+    .media-section__title { color: var(--color-red-darken); }
+    .arrow-round { display: inline-flex; background: var(--color-red-darken); }
+  }
+  &.is-disabled { opacity: 0.5; pointer-events: none; }
+
+  @include m.mobile {
+    flex-direction: row; align-items: center; gap: var(--sp-14);
+    padding: var(--sp-16) var(--sp-12); border-bottom: 1px solid var(--color-gray-lighter-3);
+    .media-icon--24 { display: none; }
+    .media-icon--34 { display: inline-flex; }
+    .media-section__body { flex: 1 0 0; gap: var(--sp-4); }
+    .media-section__title { color: var(--color-dark); }
+    &.is-active .media-section__title { color: var(--color-red-darken); }
+    .media-section__desc { font-size: var(--fs-13); }
+    .media-section__chevron { display: inline-flex; }
+    &:hover, &.is-hover { .media-section__title { color: var(--color-dark); } }
+    .arrow-round, &:hover .arrow-round, &.is-hover .arrow-round, &.is-active .arrow-round { display: none; }
+    &.is-active .media-section__chevron { color: var(--color-red-darken); }
+  }
+}

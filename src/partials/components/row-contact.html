@@ -1,0 +1,2 @@
+{{!-- Контакт / Рядок. Параметри: type="phone|mail", value, href, state --}}
+<a class="row-contact {{state}}" href="{{href}}">{{#if (eq type "mail")}}{{{icon "mail-16"}}}{{else}}{{{icon "phone-16"}}}{{/if}}<span>{{value}}</span></a>

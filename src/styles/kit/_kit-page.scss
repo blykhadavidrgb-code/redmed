@@ -17,6 +17,7 @@
 .kit-main { padding: var(--sp-40) var(--gutter) var(--sp-120); display: grid; gap: var(--sp-64); }
 .kit-group {
   scroll-margin-top: 120px;
+  min-width: 0;
   &__title { font-size: var(--fs-h4-s); margin-bottom: var(--sp-28); }
 }
 // Блок одного компонента в демо

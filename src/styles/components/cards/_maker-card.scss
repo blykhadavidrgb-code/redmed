@@ -1,0 +1,100 @@
+// Виробник / Картка (2061:58985): Desktop Default / Hover, Mobile Default / Active
+.card-maker {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-16);
+  width: 100%;
+  padding: var(--sp-8) var(--sp-20) var(--sp-8) var(--sp-8);
+  border: 1px solid var(--color-gray-light-60);
+  border-radius: var(--r-18);
+  background: var(--color-gray-lighter-5-80);
+  color: var(--color-black);
+  transition: background var(--transition), border-color var(--transition), filter var(--transition);
+
+  &__logo {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 96px;
+    height: 60px;
+    padding: var(--sp-10);
+    border-radius: var(--r-8);
+    background: var(--color-white);
+    overflow: hidden;
+
+    img { max-width: 100%; max-height: 100%; object-fit: contain; }
+  }
+
+  // Плейсхолдер логотипу (як у макеті)
+  &__logo-ph { width: 75px; height: 40px; background: var(--color-gray-lighter-2); }
+
+  &__body { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: var(--sp-4); }
+
+  &__name {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-6);
+    font-size: var(--fs-text);
+    font-weight: var(--fw-medium);
+    line-height: var(--lh-tight);
+    transition: color var(--transition);
+    .icon { width: 16px; height: 16px; flex-shrink: 0; }
+  }
+
+  &__flag-pl {
+    position: relative;
+    flex-shrink: 0;
+    width: 16px;
+    height: 11px;
+    border-radius: 2px;
+    background: linear-gradient(to bottom, var(--color-white) 50%, var(--color-flag-pl-red) 50%);
+    box-shadow: inset 0 0 0 1px var(--color-black-12);
+  }
+
+  &__country {
+    font-size: var(--fs-caption);
+    line-height: var(--lh-tight);
+    color: var(--color-gray);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  &__arrow {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border-radius: var(--r-round);
+    color: var(--color-gray);
+    transition: background var(--transition), color var(--transition);
+    .icon--arrow-up-right-18 { width: 18px; height: 18px; }
+    .icon--arrow-up-right { display: none; width: 11px; height: 11px; }
+  }
+
+  &:hover,
+  &.is-hover,
+  &.is-active {
+    border-color: var(--color-red);
+    background: var(--color-white);
+    filter: drop-shadow(0 0 6px var(--color-black-4));
+    .card-maker__name { color: var(--color-red); }
+    .card-maker__arrow {
+      background: var(--color-red);
+      color: var(--color-white);
+      .icon--arrow-up-right-18 { display: none; }
+      .icon--arrow-up-right { display: block; }
+    }
+  }
+
+  @media (max-width: 767px) {
+    gap: var(--sp-12);
+    padding: var(--sp-12) var(--sp-16) var(--sp-12) var(--sp-12);
+    border-radius: var(--r-16);
+    &__logo { width: 80px; height: 52px; border-radius: var(--r-10); padding: var(--sp-8); }
+    &__logo-ph { width: 64px; height: 34px; }
+  }
+}

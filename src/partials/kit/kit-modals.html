@@ -1,1 +1,184 @@
 <!-- kit-modals: демо компонентів групи modals -->
+
+<div class="kit-block">
+  <p class="kit-block__title">Modal / Header</p>
+  <p class="kit-block__desc">.modal__header · партіал <code>\{{> modal-header title badge fav}}</code> · Кошик / Вибране. На ≤767px — мобільний варіант (20px, відступи 16/12).</p>
+  <div class="kit-modals-stack">
+    <div class="kit-modals-frame">{{> modal-header title="Кошик запиту" badge="3 товари"}}</div>
+    <div class="kit-modals-frame kit-modals-frame--sm">{{> modal-header title="Вибране" badge="6 товарів" fav=true}}</div>
+  </div>
+  <p class="kit-block__desc kit-modals-mt">Хрестик закриття · .modal__close</p>
+  <div class="kit-states">
+    <span class="kit-states__label">Default</span><span class="kit-states__label">Hover</span><span class="kit-states__label">Active</span><span class="kit-states__label">—</span>
+    <span><button class="modal__close" type="button" aria-label="Закрити">{{{icon "close"}}}</button></span>
+    <span><button class="modal__close is-hover" type="button" aria-label="Закрити">{{{icon "close"}}}</button></span>
+    <span><button class="modal__close is-active" type="button" aria-label="Закрити">{{{icon "close"}}}</button></span>
+    <span></span>
+  </div>
+</div>
+
+<div class="kit-block">
+  <p class="kit-block__title">Modal — вікно</p>
+  <p class="kit-block__desc">.modal &gt; .modal__overlay + .modal__window · відкриття data-modal-open="cart" · закриття ×, overlay, Esc · desktop по центру, mobile — bottom sheet. JS: openModal(id) / closeModal().</p>
+  <div class="kit-row kit-modals-mb">
+    <button class="banner-btn" type="button" data-modal-open="cart">Відкрити «Кошик запиту»</button>
+    <button class="banner-btn kit-modals-btn-outline" type="button" data-modal-open="cart-empty">Відкрити порожній кошик</button>
+  </div>
+  <p class="kit-block__desc">Статичне превʼю (Variant=1 і Variant=3):</p>
+  <div class="kit-modals-stack">
+    {{> modal-cart id="preview" static=true badge="3 товари"}}
+    {{> modal-cart id="preview-empty" static=true empty=true badge="0 товари"}}
+  </div>
+</div>
+
+{{> modal-cart id="cart" badge="3 товари"}}
+{{> modal-cart id="cart-empty" empty=true badge="0 товари"}}
+
+<div class="kit-block">
+  <p class="kit-block__title">Footer</p>
+  <p class="kit-block__desc">Партіал src/partials/layout/footer.html · <code>\{{> footer}}</code> · ≤767px: акордеон розділів (data-footer-toggle), партнер у плашці, нижній рядок по центру.</p>
+  <div class="kit-modals-footer">{{> footer}}</div>
+</div>
+
+<div class="kit-block kit-block--dark">
+  <p class="kit-block__title">Footer / Пункт</p>
+  <p class="kit-block__desc">.footer__item</p>
+  <div class="kit-states">
+    <span class="kit-states__label">Default</span><span class="kit-states__label">Hover</span><span class="kit-states__label">Active</span><span class="kit-states__label">Disabled</span>
+    <span><a class="footer__item" href="#"><span>Стерилізаційне обладнання</span></a></span>
+    <span><a class="footer__item is-hover" href="#"><span>Стерилізаційне обладнання</span></a></span>
+    <span><a class="footer__item is-active" href="#"><span>Стерилізаційне обладнання</span></a></span>
+    <span><a class="footer__item is-disabled" href="#" aria-disabled="true"><span>Стерилізаційне обладнання</span></a></span>
+  </div>
+</div>
+
+<div class="kit-block kit-block--dark">
+  <p class="kit-block__title">Footer / Посилання</p>
+  <p class="kit-block__desc">.footer__link</p>
+  <div class="kit-states">
+    <span class="kit-states__label">Default</span><span class="kit-states__label">Hover</span><span class="kit-states__label">Active</span><span class="kit-states__label">Disabled</span>
+    <span><a class="footer__link" href="#">Умови постачання, оплати та підключення обладнання</a></span>
+    <span><a class="footer__link is-hover" href="#">Умови постачання, оплати та підключення обладнання</a></span>
+    <span><a class="footer__link is-active" href="#">Умови постачання, оплати та підключення обладнання</a></span>
+    <span><a class="footer__link is-disabled" href="#" aria-disabled="true">Умови постачання, оплати та підключення обладнання</a></span>
+  </div>
+</div>
+
+<div class="kit-block kit-block--dark">
+  <p class="kit-block__title">Icons / Social Footer</p>
+  <p class="kit-block__desc">.social-footer · партіал <code>\{{> social-footer state}}</code> · 38px, темний фон</p>
+  <div class="kit-states">
+    <span class="kit-states__label">Default</span><span class="kit-states__label">Hover</span><span class="kit-states__label">Active</span><span class="kit-states__label">Disabled</span>
+    <span>{{> social-footer class="kit-modals-col"}}</span>
+    <span>{{> social-footer class="kit-modals-col" state="is-hover"}}</span>
+    <span>{{> social-footer class="kit-modals-col" state="is-active"}}</span>
+    <span>{{> social-footer class="kit-modals-col" state="is-disabled"}}</span>
+  </div>
+  <p class="kit-block__desc kit-modals-mt">Також доступні (для месенджерів): <a class="social-footer__link" href="#" aria-label="Viber">{{{icon "social-viber"}}}</a> <a class="social-footer__link" href="#" aria-label="Telegram">{{{icon "social-telegram"}}}</a></p>
+</div>
+
+<div class="kit-block">
+  <p class="kit-block__title">Icons / Social</p>
+  <p class="kit-block__desc">.social · партіал <code>\{{> social-list state}}</code> · 44px, світлий фон</p>
+  <div class="kit-states">
+    <span class="kit-states__label">Default</span><span class="kit-states__label">Hover</span><span class="kit-states__label">Active</span><span class="kit-states__label">Disabled</span>
+    <span>{{> social-list class="kit-modals-col"}}</span>
+    <span>{{> social-list class="kit-modals-col" state="is-hover"}}</span>
+    <span>{{> social-list class="kit-modals-col" state="is-active"}}</span>
+    <span>{{> social-list class="kit-modals-col" state="is-disabled"}}</span>
+  </div>
+</div>
+
+<div class="kit-block">
+  <p class="kit-block__title">Icons / Social / Месенджер</p>
+  <p class="kit-block__desc">.messenger.messenger--telegram|whatsapp|viber · партіал <code>\{{> social-messenger type label state}}</code></p>
+  <div class="kit-states">
+    <span class="kit-states__label">Default</span><span class="kit-states__label">Hover</span><span class="kit-states__label">Active</span><span class="kit-states__label">Disabled</span>
+    <span class="kit-row">{{> social-messenger type="telegram" label="Telegram"}}{{> social-messenger type="whatsapp" label="WhatsApp"}}{{> social-messenger type="viber" label="Viber"}}</span>
+    <span class="kit-row">{{> social-messenger type="telegram" label="Telegram" state="is-hover"}}{{> social-messenger type="whatsapp" label="WhatsApp" state="is-hover"}}{{> social-messenger type="viber" label="Viber" state="is-hover"}}</span>
+    <span class="kit-row">{{> social-messenger type="telegram" label="Telegram" state="is-active"}}{{> social-messenger type="whatsapp" label="WhatsApp" state="is-active"}}{{> social-messenger type="viber" label="Viber" state="is-active"}}</span>
+    <span class="kit-row">{{> social-messenger type="telegram" label="Telegram" state="is-disabled"}}{{> social-messenger type="whatsapp" label="WhatsApp" state="is-disabled"}}{{> social-messenger type="viber" label="Viber" state="is-disabled"}}</span>
+  </div>
+</div>
+
+<div class="kit-block">
+  <p class="kit-block__title">Месенджер / Посилання</p>
+  <p class="kit-block__desc">.messenger-link</p>
+  <div class="kit-states">
+    <span class="kit-states__label">Default</span><span class="kit-states__label">Hover</span><span class="kit-states__label">Active</span><span class="kit-states__label">Disabled</span>
+    <span class="kit-modals-col"><a class="messenger-link" href="#">Telegram</a><a class="messenger-link" href="#">WhatsApp</a><a class="messenger-link" href="#">Viber</a></span>
+    <span class="kit-modals-col"><a class="messenger-link is-hover" href="#">Telegram</a><a class="messenger-link is-hover" href="#">WhatsApp</a><a class="messenger-link is-hover" href="#">Viber</a></span>
+    <span class="kit-modals-col"><a class="messenger-link is-active" href="#">Telegram</a><a class="messenger-link is-active" href="#">WhatsApp</a><a class="messenger-link is-active" href="#">Viber</a></span>
+    <span class="kit-modals-col"><a class="messenger-link is-disabled" href="#">Telegram</a><a class="messenger-link is-disabled" href="#">WhatsApp</a><a class="messenger-link is-disabled" href="#">Viber</a></span>
+  </div>
+</div>
+
+<div class="kit-block">
+  <p class="kit-block__title">SEO text</p>
+  <p class="kit-block__desc">.seo-text · партіал <code>\{{#> seo-text title}}…\{{/seo-text}}</code> · кастомний скролбар, fade внизу (зникає в кінці прокрутки)</p>
+  {{#> seo-text title="Медичне обладнання в Україні від ТОВ «РЕДМЕД»"}}
+    <p>ТОВ «РЕДМЕД» — офіційний дистриб'ютор медичного обладнання в Україні, що спеціалізується на постачанні техніки для служби крові, лабораторій та медичних установ. У каталозі компанії представлено холодильне та морозильне обладнання для зберігання крові й реагентів, лабораторні центрифуги та аналізатори, парові й плазмові стерилізатори, а також обладнання для трансплантології. Продукція відповідає європейським і світовим стандартам якості та постачається від перевірених іноземних виробників.</p>
+    <p>Компанія співпрацює з обласними центрами крові, відділеннями переливання крові, лікарнями, лабораторіями та науковими установами по всій Україні — від Києва та Одеси до Харкова, Львова, Дніпра та Запоріжжя. Окрім продажу обладнання, REDMED забезпечує технічну підтримку, монтаж та сервісне обслуговування, допомагаючи медичним закладам підтримувати безперебійну роботу техніки протягом усього терміну експлуатації.</p>
+    <p>Якщо вам потрібне надійне медичне, лабораторне чи холодильне обладнання для служби крові — фахівці REDMED допоможуть підібрати рішення під задачі вашого закладу та нададуть консультацію щодо постачання й вартості.</p>
+  {{/seo-text}}
+</div>
+
+<div class="kit-block">
+  <p class="kit-block__title">Банер / Нові відділи</p>
+  <p class="kit-block__desc">.banner-news · партіал <code>\{{> banner-news}}</code></p>
+  {{> banner-news}}
+</div>
+
+<div class="kit-block">
+  <p class="kit-block__title">Банер / Підписка</p>
+  <p class="kit-block__desc">.banner-subscribe · партіал <code>\{{> banner-subscribe}}</code></p>
+  {{> banner-subscribe}}
+</div>
+
+<div class="kit-block">
+  <p class="kit-block__title">Банер / Безкоштовна консультація</p>
+  <p class="kit-block__desc">.banner-consult · партіал <code>\{{> banner-consult modal="cart"}}</code> (головна, 1226:67580)</p>
+  {{> banner-consult modal="cart-empty"}}
+</div>
+
+<div class="kit-block">
+  <p class="kit-block__title">Характеристика / Рядок</p>
+  <p class="kit-block__desc">.row-spec · партіал <code>\{{> row-spec label value}}</code></p>
+  <div class="kit-modals-narrow">
+    {{> row-spec label="Максимальна ємність" value="[мл]"}}
+  </div>
+</div>
+
+<div class="kit-block">
+  <p class="kit-block__title">Контакт / Рядок</p>
+  <p class="kit-block__desc">.row-contact · партіал <code>\{{> row-contact type="phone|mail" value href state}}</code> · на мобайлі hover відсутній</p>
+  <div class="kit-states">
+    <span class="kit-states__label">Default</span><span class="kit-states__label">Hover</span><span class="kit-states__label">Active</span><span class="kit-states__label">Disabled</span>
+    <span class="kit-modals-col">{{> row-contact type="phone" value="mk@redmedua.com" href="tel:0800301080"}}{{> row-contact type="mail" value="mk@redmedua.com" href="mailto:mk@redmedua.com"}}</span>
+    <span class="kit-modals-col">{{> row-contact type="phone" value="mk@redmedua.com" href="tel:0800301080" state="is-hover"}}{{> row-contact type="mail" value="mk@redmedua.com" href="mailto:mk@redmedua.com" state="is-hover"}}</span>
+    <span class="kit-modals-col">{{> row-contact type="phone" value="mk@redmedua.com" href="tel:0800301080" state="is-active"}}{{> row-contact type="mail" value="mk@redmedua.com" href="mailto:mk@redmedua.com" state="is-active"}}</span>
+    <span class="kit-modals-col">{{> row-contact type="phone" value="mk@redmedua.com" href="tel:0800301080" state="is-disabled"}}{{> row-contact type="mail" value="mk@redmedua.com" href="mailto:mk@redmedua.com" state="is-disabled"}}</span>
+  </div>
+</div>
+
+<div class="kit-block">
+  <p class="kit-block__title">Телефон / Великий</p>
+  <p class="kit-block__desc">.row-phone · партіал <code>\{{> row-phone value href state}}</code></p>
+  <div class="kit-states">
+    <span class="kit-states__label">Default</span><span class="kit-states__label">Hover</span><span class="kit-states__label">Active</span><span class="kit-states__label">Disabled</span>
+    <span>{{> row-phone}}</span>
+    <span>{{> row-phone state="is-hover"}}</span>
+    <span>{{> row-phone state="is-active"}}</span>
+    <span>{{> row-phone state="is-disabled"}}</span>
+  </div>
+</div>
+
+<div class="kit-block">
+  <p class="kit-block__title">Заявка / Рядок</p>
+  <p class="kit-block__desc">.row-request · партіал <code>\{{> row-request title href state small}}</code></p>
+  <div class="kit-states kit-modals-states-2">
+    <span class="kit-states__label">Default</span><span class="kit-states__label">Hover</span>
+    <span>{{> row-request title="Заявка на ремонт"}}</span>
+    <span>{{> row-request title="Заявка на ремонт" state="is-hover"}}</span>
+  </div>
+</div>

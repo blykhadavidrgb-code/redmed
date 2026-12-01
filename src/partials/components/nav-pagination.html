@@ -1,0 +1,12 @@
+{{!-- Pagination / Mobile (Figma 1902:44874): ‹ 1 [2] 3 … 12 ›. Приклад розмітки — номери підставляє бекенд --}}
+<nav class="pagination" aria-label="Сторінки">
+  <a class="pagination__arrow pagination__arrow--prev" href="#" aria-label="Попередня сторінка">{{{icon "chevron-down-14"}}}</a>
+  <div class="pagination__pages">
+    <a class="pagination__page" href="#">1</a>
+    <a class="pagination__page is-active" href="#" aria-current="page">2</a>
+    <a class="pagination__page" href="#">3</a>
+  </div>
+  <span class="pagination__dots" aria-hidden="true"><span></span><span></span><span></span></span>
+  <a class="pagination__page" href="#">12</a>
+  <a class="pagination__arrow pagination__arrow--next" href="#" aria-label="Наступна сторінка">{{{icon "chevron-down-14"}}}</a>
+</nav>

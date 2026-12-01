@@ -1,0 +1,13 @@
+// Проєкт / Пункт з іконкою (Figma 2282:77158)
+.sol-project-item {
+  display: flex; align-items: center; gap: var(--sp-10); width: 100%; max-width: 288px; min-height: 56px;
+  border-radius: var(--r-16); transition: opacity var(--transition);
+  &__icon {
+    flex-shrink: 0; display: flex; align-items: center; justify-content: center; width: 36px; height: 36px;
+    border-radius: var(--r-10); background: var(--color-gray-lighter-2); color: var(--color-red); transition: color var(--transition);
+    .icon { display: block; }
+  }
+  &__text { flex: 1 0 0; min-width: 0; font-size: var(--fs-14); font-weight: var(--fw-medium); line-height: var(--lh-120); color: var(--color-dark); }
+  &:hover, &.is-hover { .sol-project-item__icon { color: var(--color-black); } }
+  &.is-disabled { opacity: 0.5; pointer-events: none; }
+}

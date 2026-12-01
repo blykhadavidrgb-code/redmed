@@ -1,0 +1,43 @@
+// Зона / Сегмент (Figma 2294:77451) + Icon / Етап (2286:77258)
+.sol-stage-icon { display: inline-flex; color: var(--color-red); .icon { display: block; } }
+
+.sol-zones { display: flex; flex-wrap: wrap; gap: var(--sp-24); padding: var(--sp-24); border-radius: var(--r-32); background: var(--color-gray-lighter-3); }
+.sol-zone {
+  display: flex; align-items: center; justify-content: center; gap: var(--sp-12); width: 162.5px;
+  padding: var(--sp-12) var(--sp-20); border: 0; border-radius: var(--r-100); background: transparent; cursor: pointer;
+  text-align: left; transition: background-color var(--transition), opacity var(--transition);
+  &__circle {
+    flex-shrink: 0; display: flex; align-items: center; justify-content: center; width: 36px; height: 36px;
+    border-radius: var(--r-100); background: var(--color-white-60); color: var(--color-dark);
+    transition: background-color var(--transition), color var(--transition);
+    .icon { display: block; }
+  }
+  &__text { display: flex; flex-direction: column; gap: var(--sp-2); line-height: var(--lh-120); white-space: nowrap; }
+  &__title { font-size: var(--fs-16); font-weight: var(--fw-medium); color: var(--color-dark); }
+  &__count { font-size: var(--fs-12); color: var(--color-gray-dark); }
+
+  &:hover, &.is-hover {
+    background: var(--color-white-50);
+    .sol-zone__circle { background: var(--color-white); color: var(--color-red); }
+  }
+  &.is-active {
+    background: var(--color-white);
+    // У Figma іконка на активному колі теж червона (зливається з фоном) — відтворено 1:1
+    .sol-zone__circle { background: var(--color-red); color: var(--color-red); }
+    .sol-zone__title { color: var(--color-black); }
+    .sol-zone__count { color: var(--color-red); }
+  }
+  &.is-disabled, &:disabled { opacity: 0.5; cursor: default; pointer-events: none; }
+
+  @mixin mobile {
+    flex-direction: column; gap: 0; width: 110px; padding: var(--sp-10) var(--sp-4);
+    .sol-zone__circle { display: none; }
+    .sol-zone__text { width: 100%; align-items: center; text-align: center; font-weight: var(--fw-medium); white-space: normal; }
+    .sol-zone__title { font-size: var(--fs-13); }
+    .sol-zone__count { font-size: var(--fs-11); font-weight: var(--fw-medium); }
+    &:hover { background: transparent; }
+    &.is-active { background: var(--color-white); }
+  }
+  &--mobile { @include mobile; }
+  @media (max-width: 767px) { @include mobile; }
+}

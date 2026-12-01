@@ -1,0 +1,87 @@
+// Крок / Картка (2028:61519): Desktop Default / Hover (фігурний «квиток» 254×365), Mobile
+.card-step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--sp-32);
+  width: 100%;
+  aspect-ratio: 254 / 365;
+  padding: var(--sp-28);
+  overflow: hidden;
+  isolation: isolate;
+
+  // Фон-«квиток» з вирізами (svg з макету)
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background: url('../../../assets/img/cards/step-bg.svg') center / 100% 100% no-repeat;
+    transition: opacity var(--transition);
+  }
+  &::after { background-image: url('../../../assets/img/cards/step-bg-hover.svg'); opacity: 0; }
+
+  &__arcs,
+  &__glow {
+    position: absolute;
+    z-index: -1;
+    max-width: none;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity var(--transition);
+  }
+  &__arcs { left: 50%; top: 53%; width: 123.6%; transform: translateX(-50%); }
+  &__glow { right: -102.7%; bottom: -128%; width: 300%; }
+
+  &__num {
+    font-size: var(--fs-h2);
+    font-weight: var(--fw-medium);
+    line-height: var(--lh-tight);
+    color: var(--color-gray-light);
+    white-space: nowrap;
+    span { color: var(--color-gray-50); }
+  }
+
+  &__body { display: flex; flex-direction: column; gap: var(--sp-10); max-width: 198px; }
+
+  &__title {
+    font-size: var(--fs-h6);
+    font-weight: var(--fw-medium);
+    line-height: var(--lh-tight);
+    color: var(--color-dark);
+  }
+
+  &__text {
+    font-size: var(--fs-text);
+    line-height: var(--lh-text);
+    color: var(--color-gray-dark);
+    b { font-weight: var(--fw-medium); color: var(--color-dark); }
+  }
+
+  &:hover,
+  &.is-hover {
+    &::before { opacity: 0; }
+    &::after { opacity: 1; }
+    .card-step__arcs { opacity: 1; }
+    .card-step__glow { opacity: 1; }
+  }
+
+  @media (max-width: 767px) {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--sp-16);
+    aspect-ratio: auto;
+    padding: var(--sp-20);
+    border: 1px solid var(--color-gray-light-50);
+    border-radius: var(--r-20);
+    background: var(--color-white);
+
+    &::before, &::after, &__arcs, &__glow { display: none; }
+    &__num { font-size: var(--fs-step-m); font-weight: var(--fw-regular); }
+    &__body { flex: 1 1 0; min-width: 0; max-width: none; gap: var(--sp-8); }
+    &__title { font-size: var(--fs-subtitle); }
+    &__text { font-size: var(--fs-small-d); }
+  }
+}

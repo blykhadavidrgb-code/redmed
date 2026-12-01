@@ -19,3 +19,112 @@
 .c-gray { color: var(--color-gray); }
 .c-gray-dark { color: var(--color-gray-dark); }
 .c-red { color: var(--color-red); }
+
+// ===== Стилі тексту UI-кіту 1:1 (фрейм «Типографіка») =====
+// .td-* — Desktop, .tm-* — Mobile. Формат: роль-накреслення-розмір-lineheight[-u підкреслення][-caps]
+.td-h1-light-64-120 { font-size: var(--fs-64); font-weight: var(--fw-light); line-height: var(--lh-120); }
+.td-h1-medium-64-120 { font-size: var(--fs-64); font-weight: var(--fw-medium); line-height: var(--lh-120); }
+.td-h2-medium-56-120 { font-size: var(--fs-56); font-weight: var(--fw-medium); line-height: var(--lh-120); }
+.td-h2-light-52-120 { font-size: var(--fs-52); font-weight: var(--fw-light); line-height: var(--lh-120); }
+.td-h2-medium-52-120 { font-size: var(--fs-52); font-weight: var(--fw-medium); line-height: var(--lh-120); }
+.td-h2-regular-48-120 { font-size: var(--fs-48); font-weight: var(--fw-regular); line-height: var(--lh-120); }
+.td-h3-medium-42-120 { font-size: var(--fs-42); font-weight: var(--fw-medium); line-height: var(--lh-120); }
+.td-h4-light-38-120 { font-size: var(--fs-38); font-weight: var(--fw-light); line-height: var(--lh-120); }
+.td-h4-medium-38-120 { font-size: var(--fs-38); font-weight: var(--fw-medium); line-height: var(--lh-120); }
+.td-h4-medium-36-120 { font-size: var(--fs-36); font-weight: var(--fw-medium); line-height: var(--lh-120); }
+.td-h4-medium-32-120 { font-size: var(--fs-32); font-weight: var(--fw-medium); line-height: var(--lh-120); }
+.td-h4-light-30-120 { font-size: var(--fs-30); font-weight: var(--fw-light); line-height: var(--lh-120); }
+.td-h4-medium-30-120 { font-size: var(--fs-30); font-weight: var(--fw-medium); line-height: var(--lh-120); }
+.td-h5-light-28-120 { font-size: var(--fs-28); font-weight: var(--fw-light); line-height: var(--lh-120); }
+.td-h5-medium-28-120 { font-size: var(--fs-28); font-weight: var(--fw-medium); line-height: var(--lh-120); }
+.td-h5-light-26-120 { font-size: var(--fs-26); font-weight: var(--fw-light); line-height: var(--lh-120); }
+.td-h5-medium-26-120 { font-size: var(--fs-26); font-weight: var(--fw-medium); line-height: var(--lh-120); }
+.td-h6-regular-24-120 { font-size: var(--fs-24); font-weight: var(--fw-regular); line-height: var(--lh-120); }
+.td-h6-medium-24-120 { font-size: var(--fs-24); font-weight: var(--fw-medium); line-height: var(--lh-120); }
+.td-subtitle-regular-20-150 { font-size: var(--fs-20); font-weight: var(--fw-regular); line-height: var(--lh-150); }
+.td-subtitle-medium-20-120 { font-size: var(--fs-20); font-weight: var(--fw-medium); line-height: var(--lh-120); }
+.td-subtitle-regular-18-150 { font-size: var(--fs-18); font-weight: var(--fw-regular); line-height: var(--lh-150); }
+.td-subtitle-medium-18-120 { font-size: var(--fs-18); font-weight: var(--fw-medium); line-height: var(--lh-120); }
+.td-text-medium-17-150 { font-size: var(--fs-17); font-weight: var(--fw-medium); line-height: var(--lh-150); }
+.td-text-regular-16-120 { font-size: var(--fs-16); font-weight: var(--fw-regular); line-height: var(--lh-120); }
+.td-text-regular-16-140 { font-size: var(--fs-16); font-weight: var(--fw-regular); line-height: var(--lh-140); }
+.td-text-regular-16-150 { font-size: var(--fs-16); font-weight: var(--fw-regular); line-height: var(--lh-150); }
+.td-text-medium-16-120 { font-size: var(--fs-16); font-weight: var(--fw-medium); line-height: var(--lh-120); }
+.td-text-medium-16-150 { font-size: var(--fs-16); font-weight: var(--fw-medium); line-height: var(--lh-150); }
+.td-text-regular-15-120 { font-size: var(--fs-15); font-weight: var(--fw-regular); line-height: var(--lh-120); }
+.td-text-medium-15-150 { font-size: var(--fs-15); font-weight: var(--fw-medium); line-height: var(--lh-150); }
+.td-small-light-14-120 { font-size: var(--fs-14); font-weight: var(--fw-light); line-height: var(--lh-120); }
+.td-small-regular-14-120 { font-size: var(--fs-14); font-weight: var(--fw-regular); line-height: var(--lh-120); }
+.td-small-regular-14-150 { font-size: var(--fs-14); font-weight: var(--fw-regular); line-height: var(--lh-150); }
+.td-small-regular-14-150-u { font-size: var(--fs-14); font-weight: var(--fw-regular); line-height: var(--lh-150); text-decoration: underline; }
+.td-small-medium-14-auto-u { font-size: var(--fs-14); font-weight: var(--fw-medium); line-height: var(--lh-auto); text-decoration: underline; }
+.td-small-medium-14-120 { font-size: var(--fs-14); font-weight: var(--fw-medium); line-height: var(--lh-120); }
+.td-small-medium-14-140-u { font-size: var(--fs-14); font-weight: var(--fw-medium); line-height: var(--lh-140); text-decoration: underline; }
+.td-small-medium-14-150 { font-size: var(--fs-14); font-weight: var(--fw-medium); line-height: var(--lh-150); }
+.td-small-semibold-14-auto-caps { font-size: var(--fs-14); font-weight: var(--fw-semibold); line-height: var(--lh-auto); letter-spacing: var(--ls-caps); text-transform: uppercase; }
+.td-caption-regular-13-150 { font-size: var(--fs-13); font-weight: var(--fw-regular); line-height: var(--lh-150); }
+.td-caption-medium-13-auto-u { font-size: var(--fs-13); font-weight: var(--fw-medium); line-height: var(--lh-auto); text-decoration: underline; }
+.td-caption-medium-13-150 { font-size: var(--fs-13); font-weight: var(--fw-medium); line-height: var(--lh-150); }
+.td-caption-regular-12-120 { font-size: var(--fs-12); font-weight: var(--fw-regular); line-height: var(--lh-120); }
+.td-caption-regular-12-150 { font-size: var(--fs-12); font-weight: var(--fw-regular); line-height: var(--lh-150); }
+.td-caption-medium-12-120 { font-size: var(--fs-12); font-weight: var(--fw-medium); line-height: var(--lh-120); }
+.td-caption-medium-12-150 { font-size: var(--fs-12); font-weight: var(--fw-medium); line-height: var(--lh-150); }
+.td-caption-regular-13-120 { font-size: var(--fs-13); font-weight: var(--fw-regular); line-height: var(--lh-120); }
+.td-caption-medium-13-120 { font-size: var(--fs-13); font-weight: var(--fw-medium); line-height: var(--lh-120); }
+.td-micro-regular-11-auto { font-size: var(--fs-11); font-weight: var(--fw-regular); line-height: var(--lh-auto); }
+.td-micro-regular-10-auto { font-size: var(--fs-10); font-weight: var(--fw-regular); line-height: var(--lh-auto); }
+.td-micro-medium-10-auto { font-size: var(--fs-10); font-weight: var(--fw-medium); line-height: var(--lh-auto); }
+.tm-h1-semibold-42-120 { font-size: var(--fs-42); font-weight: var(--fw-semibold); line-height: var(--lh-120); }
+.tm-h1-regular-40-120 { font-size: var(--fs-40); font-weight: var(--fw-regular); line-height: var(--lh-120); }
+.tm-h1-light-36-108 { font-size: var(--fs-36); font-weight: var(--fw-light); line-height: var(--lh-108); }
+.tm-h1-semibold-36-108 { font-size: var(--fs-36); font-weight: var(--fw-semibold); line-height: var(--lh-108); }
+.tm-h2-light-32-120 { font-size: var(--fs-32); font-weight: var(--fw-light); line-height: var(--lh-120); }
+.tm-h2-medium-32-120 { font-size: var(--fs-32); font-weight: var(--fw-medium); line-height: var(--lh-120); }
+.tm-h2-light-30-120 { font-size: var(--fs-30); font-weight: var(--fw-light); line-height: var(--lh-120); }
+.tm-h2-medium-30-120 { font-size: var(--fs-30); font-weight: var(--fw-medium); line-height: var(--lh-120); }
+.tm-h2-regular-28-120 { font-size: var(--fs-28); font-weight: var(--fw-regular); line-height: var(--lh-120); }
+.tm-h2-medium-28-120 { font-size: var(--fs-28); font-weight: var(--fw-medium); line-height: var(--lh-120); }
+.tm-h3-medium-26-120 { font-size: var(--fs-26); font-weight: var(--fw-medium); line-height: var(--lh-120); }
+.tm-h3-regular-24-120 { font-size: var(--fs-24); font-weight: var(--fw-regular); line-height: var(--lh-120); }
+.tm-h3-medium-24-120 { font-size: var(--fs-24); font-weight: var(--fw-medium); line-height: var(--lh-120); }
+.tm-h4-regular-22-120 { font-size: var(--fs-22); font-weight: var(--fw-regular); line-height: var(--lh-120); }
+.tm-h4-semibold-22-120 { font-size: var(--fs-22); font-weight: var(--fw-semibold); line-height: var(--lh-120); }
+.tm-h4-medium-20-120 { font-size: var(--fs-20); font-weight: var(--fw-medium); line-height: var(--lh-120); }
+.tm-subtitle-light-18-120 { font-size: var(--fs-18); font-weight: var(--fw-light); line-height: var(--lh-120); }
+.tm-subtitle-regular-18-auto { font-size: var(--fs-18); font-weight: var(--fw-regular); line-height: var(--lh-auto); }
+.tm-subtitle-medium-18-auto { font-size: var(--fs-18); font-weight: var(--fw-medium); line-height: var(--lh-auto); }
+.tm-subtitle-medium-18-120 { font-size: var(--fs-18); font-weight: var(--fw-medium); line-height: var(--lh-120); }
+.tm-subtitle-medium-18-140 { font-size: var(--fs-18); font-weight: var(--fw-medium); line-height: var(--lh-140); }
+.tm-subtitle-regular-17-150 { font-size: var(--fs-17); font-weight: var(--fw-regular); line-height: var(--lh-150); }
+.tm-text-light-16-auto { font-size: var(--fs-16); font-weight: var(--fw-light); line-height: var(--lh-auto); }
+.tm-text-regular-16-auto { font-size: var(--fs-16); font-weight: var(--fw-regular); line-height: var(--lh-auto); }
+.tm-text-regular-16-150 { font-size: var(--fs-16); font-weight: var(--fw-regular); line-height: var(--lh-150); }
+.tm-text-medium-16-120 { font-size: var(--fs-16); font-weight: var(--fw-medium); line-height: var(--lh-120); }
+.tm-text-medium-16-150 { font-size: var(--fs-16); font-weight: var(--fw-medium); line-height: var(--lh-150); }
+.tm-text-regular-15-auto { font-size: var(--fs-15); font-weight: var(--fw-regular); line-height: var(--lh-auto); }
+.tm-text-regular-15-150 { font-size: var(--fs-15); font-weight: var(--fw-regular); line-height: var(--lh-150); }
+.tm-text-regular-14-120 { font-size: var(--fs-14); font-weight: var(--fw-regular); line-height: var(--lh-120); }
+.tm-text-regular-14-150 { font-size: var(--fs-14); font-weight: var(--fw-regular); line-height: var(--lh-150); }
+.tm-text-medium-14-120 { font-size: var(--fs-14); font-weight: var(--fw-medium); line-height: var(--lh-120); }
+.tm-text-medium-14-140-u { font-size: var(--fs-14); font-weight: var(--fw-medium); line-height: var(--lh-140); text-decoration: underline; }
+.tm-text-medium-14-150 { font-size: var(--fs-14); font-weight: var(--fw-medium); line-height: var(--lh-150); }
+.tm-text-semibold-14-auto-caps { font-size: var(--fs-14); font-weight: var(--fw-semibold); line-height: var(--lh-auto); letter-spacing: var(--ls-caps); text-transform: uppercase; }
+.tm-small-regular-13-120 { font-size: var(--fs-13); font-weight: var(--fw-regular); line-height: var(--lh-120); }
+.tm-small-regular-13-150 { font-size: var(--fs-13); font-weight: var(--fw-regular); line-height: var(--lh-150); }
+.tm-small-regular-13-150-u { font-size: var(--fs-13); font-weight: var(--fw-regular); line-height: var(--lh-150); text-decoration: underline; }
+.tm-small-medium-13-auto { font-size: var(--fs-13); font-weight: var(--fw-medium); line-height: var(--lh-auto); }
+.tm-small-medium-13-auto-u { font-size: var(--fs-13); font-weight: var(--fw-medium); line-height: var(--lh-auto); text-decoration: underline; }
+.tm-small-medium-13-120 { font-size: var(--fs-13); font-weight: var(--fw-medium); line-height: var(--lh-120); }
+.tm-small-medium-13-150 { font-size: var(--fs-13); font-weight: var(--fw-medium); line-height: var(--lh-150); }
+.tm-caption-light-12-130 { font-size: var(--fs-12); font-weight: var(--fw-light); line-height: var(--lh-130); }
+.tm-caption-regular-12-120 { font-size: var(--fs-12); font-weight: var(--fw-regular); line-height: var(--lh-120); }
+.tm-caption-regular-12-150 { font-size: var(--fs-12); font-weight: var(--fw-regular); line-height: var(--lh-150); }
+.tm-caption-medium-12-120 { font-size: var(--fs-12); font-weight: var(--fw-medium); line-height: var(--lh-120); }
+.tm-caption-medium-12-140 { font-size: var(--fs-12); font-weight: var(--fw-medium); line-height: var(--lh-140); }
+.tm-micro-regular-11-120 { font-size: var(--fs-11); font-weight: var(--fw-regular); line-height: var(--lh-120); }
+.tm-micro-regular-11-150 { font-size: var(--fs-11); font-weight: var(--fw-regular); line-height: var(--lh-150); }
+.tm-micro-medium-11-120 { font-size: var(--fs-11); font-weight: var(--fw-medium); line-height: var(--lh-120); }
+.tm-micro-regular-10-120 { font-size: var(--fs-10); font-weight: var(--fw-regular); line-height: var(--lh-120); }
+.tm-micro-medium-10-120 { font-size: var(--fs-10); font-weight: var(--fw-medium); line-height: var(--lh-120); }
+.tm-micro-regular-9-auto { font-size: var(--fs-9); font-weight: var(--fw-regular); line-height: var(--lh-auto); }
+.tm-micro-medium-9-auto { font-size: var(--fs-9); font-weight: var(--fw-medium); line-height: var(--lh-auto); }

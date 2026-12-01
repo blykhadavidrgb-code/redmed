@@ -1,0 +1,28 @@
+// ---------- Контакт / Рядок (1993:57141) ----------
+.row-contact {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-10);
+  font-size: var(--fs-14);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-text);
+  color: var(--color-dark);
+  transition: color var(--transition), opacity var(--transition);
+
+  .icon { flex-shrink: 0; width: 16px; height: 16px; color: var(--color-red); }
+
+  &:hover,
+  &.is-hover { color: var(--color-red); }
+  &:active,
+  &.is-active { color: var(--color-red-darken); }
+  &.is-disabled,
+  &[aria-disabled='true'] { opacity: 0.5; pointer-events: none; }
+
+  @media (max-width: 767px) {
+    flex-wrap: wrap;
+    gap: var(--sp-4) var(--sp-10);
+    &:hover { color: var(--color-dark); }
+    &:active,
+    &.is-active { color: var(--color-red-darken); }
+  }
+}

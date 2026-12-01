@@ -1,0 +1,4 @@
+{{!-- Схема / Пункт легенди (Figma 2258:76302). num, label, state: is-active; target — id точки --}}
+<button class="sol-legend{{#if state}} {{state}}{{/if}}" type="button"{{#if target}} data-sol-legend="{{target}}"{{/if}}>
+  <span class="sol-legend__num">{{num}}</span><span class="sol-legend__label">{{label}}</span>
+</button>

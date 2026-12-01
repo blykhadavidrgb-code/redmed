@@ -1,0 +1,2 @@
+{{!-- Акордеон / Заголовок (Figma 1986:55998). label, state: is-hover | is-open | is-disabled. У живому акордеоні — data-accordion-trigger --}}
+<button class="accordion-head{{#if state}} {{state}}{{/if}}" type="button"{{#if trigger}} data-accordion-trigger{{/if}} aria-expanded="{{#if (eq state "is-open")}}true{{else}}false{{/if}}"{{#if (eq state "is-disabled")}} disabled{{/if}}>{{label}}{{{icon "chevron-up-18"}}}</button>

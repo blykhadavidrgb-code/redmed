@@ -1,0 +1,10 @@
+{{!-- Напрям / Меню (Figma 1978:49583). title, desc (HTML, <b> — виділення), img, href, state: is-hover | is-active | is-disabled, mobile=true — примусово мобільний вигляд --}}
+<a class="dir-card{{#if state}} {{state}}{{/if}}{{#if mobile}} is-mobile{{/if}}" href="{{#if href}}{{href}}{{else}}#{{/if}}">
+  <span class="dir-card__photo"><img src="{{img}}" alt="" width="88" height="64" loading="lazy" /></span>
+  <span class="dir-card__body">
+    <span class="dir-card__title">{{title}}</span>
+    <span class="dir-card__desc">{{{desc}}}</span>
+  </span>
+  <span class="dir-card__icon">{{{icon "arrow-up-right-18"}}}</span>
+  <span class="arrow-round arrow-round--19">{{{icon "arrow-up-right"}}}</span>
+</a>

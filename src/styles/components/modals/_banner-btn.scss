@@ -1,0 +1,21 @@
+// ---------- Кнопка банера (fallback, щоб не залежати від групи buttons) ----------
+.banner-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-8);
+  padding: var(--sp-18) var(--sp-32);
+  border: 0;
+  border-radius: var(--r-round);
+  background: var(--color-red);
+  font-size: var(--fs-16);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-tight);
+  color: var(--color-white);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--transition), box-shadow var(--transition);
+  &:hover { background: var(--color-red-dark); box-shadow: var(--shadow-red); }
+  &:active { background: var(--color-red-darken); }
+  &--lg { padding: var(--sp-16) 38px; }
+}

@@ -33,6 +33,56 @@
   --color-blue: #0f9fd3;
   --color-green: #1db355;
 
+  // Повна палітра UI-кіту (фрейм «Кольори»). Число в назві = прозорість, %
+  --color-red-50: rgba(227, 8, 19, 0.5);
+  --color-red-28: rgba(227, 8, 19, 0.28);
+  --color-red-12: rgba(227, 8, 19, 0.12);
+  --color-red-16: rgba(227, 8, 19, 0.16); // Схема / Точка — Active
+  --color-red-lighter-50: rgba(255, 238, 239, 0.5);
+  --color-red-lighter-2-24: rgba(255, 228, 229, 0.24);
+  --color-red-lighter-2-20: rgba(255, 228, 229, 0.2);
+  --color-red-dark-10: rgba(206, 24, 31, 0.1);
+  --color-red-darken: #d3000b;
+  --color-red-darkest-80: rgba(20, 5, 8, 0.8);
+  --color-white-90: rgba(255, 255, 255, 0.9);
+  --color-white-85: rgba(255, 255, 255, 0.85);
+  --color-white-60: rgba(255, 255, 255, 0.6);
+  --color-white-50: rgba(255, 255, 255, 0.5);
+  --color-white-55: rgba(255, 255, 255, 0.55); // Схема / Точка — Default
+  --color-white-22: rgba(255, 255, 255, 0.22);
+  --color-black-48: rgba(0, 0, 0, 0.48);
+  --color-black-32: rgba(0, 0, 0, 0.32);
+  --color-black-20: rgba(0, 0, 0, 0.2);
+  --color-black-16: rgba(0, 0, 0, 0.16);
+  --color-black-10: rgba(0, 0, 0, 0.1);
+  --color-black-4: rgba(0, 0, 0, 0.04);
+  --color-dark-50: rgba(27, 27, 27, 0.5);
+  --color-gray-lighter-2-90: rgba(246, 246, 246, 0.9);
+  --color-gray-lighter-2-70: rgba(246, 246, 246, 0.7);
+  --color-gray-lighter-2-50: rgba(246, 246, 246, 0.5);
+  --color-gray-lighter-3: #e8e8e8;
+  --color-gray-lighter-4-20: rgba(240, 240, 240, 0.2);
+  --color-gray-lighter-5-80: rgba(247, 247, 247, 0.8);
+  --color-gray-lighter-6: #f9f9f9;
+  --color-gray-lighter-7-34: rgba(235, 235, 235, 0.34);
+  --color-gray-lighter-7-20: rgba(235, 235, 235, 0.2);
+  --color-gray-light-80: rgba(229, 229, 229, 0.8);
+  --color-gray-light-60: rgba(229, 229, 229, 0.6);
+  --color-gray-light-50: rgba(229, 229, 229, 0.5);
+  --color-gray-light-40: rgba(229, 229, 229, 0.4);
+  --color-gray-medium-2: #d8d8d8;
+  --color-gray-medium-2-50: rgba(216, 216, 216, 0.5);
+  --color-gray-50: rgba(128, 128, 128, 0.5);
+  --color-gray-12: rgba(128, 128, 128, 0.12);
+  --color-gray-darken-50: rgba(75, 75, 75, 0.5);
+  --color-blue-50: rgba(15, 159, 211, 0.5);
+  --color-blue-8: rgba(15, 159, 211, 0.08);
+  --color-green-light: #1db355;
+  --color-green-light-10: rgba(29, 179, 85, 0.1);
+  --color-orange: #d88526;
+  --color-orange-25: rgba(216, 133, 38, 0.25);
+  --color-orange-lighter: #fff7ee;
+
   // ---------- Шрифт ----------
   --font-base: 'Roboto', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
   --fw-light: 300;
@@ -41,6 +91,13 @@
   --fw-semibold: 600;
   --lh-tight: 1.2;
   --lh-text: 1.5;
+  --lh-108: 1.08;
+  --lh-120: 1.2;
+  --lh-130: 1.3;
+  --lh-140: 1.4;
+  --lh-150: 1.5;
+  --lh-auto: normal;
+  --ls-caps: 1px;
 
   // Типографіка — Desktop
   --fs-h1: 64px;
@@ -58,6 +115,35 @@
   --fs-caption: 12px;
   --fs-micro: 11px;
   --fs-micro-s: 10px;
+  --fs-h5: 28px;
+  --fs-h5-s: 26px;
+
+  // Шкала розмірів з UI-кіту (фіксовані, без адаптиву)
+  --fs-64: 64px;
+  --fs-56: 56px;
+  --fs-52: 52px;
+  --fs-48: 48px;
+  --fs-42: 42px;
+  --fs-40: 40px;
+  --fs-38: 38px;
+  --fs-36: 36px;
+  --fs-32: 32px;
+  --fs-30: 30px;
+  --fs-28: 28px;
+  --fs-26: 26px;
+  --fs-24: 24px;
+  --fs-22: 22px;
+  --fs-20: 20px;
+  --fs-18: 18px;
+  --fs-17: 17px;
+  --fs-16: 16px;
+  --fs-15: 15px;
+  --fs-14: 14px;
+  --fs-13: 13px;
+  --fs-12: 12px;
+  --fs-11: 11px;
+  --fs-10: 10px;
+  --fs-9: 9px;
 
   // ---------- Відступи ----------
   --sp-2: 2px;
@@ -80,6 +166,28 @@
   --sp-64: 64px;
   --sp-80: 80px;
   --sp-120: 120px;
+  // Решта шкали Spacing з UI-кіту
+  --sp-3: 3px;
+  --sp-5: 5px;
+  --sp-7: 7px;
+  --sp-9: 9px;
+  --sp-11: 11px;
+  --sp-13: 13px;
+  --sp-15: 15px;
+  --sp-17: 17px;
+  --sp-21: 21px;
+  --sp-22: 22px;
+  --sp-23: 23px;
+  --sp-26: 26px;
+  --sp-30: 30px;
+  --sp-34: 34px;
+  --sp-38: 38px;
+  --sp-42: 42px;
+  --sp-44: 44px;
+  --sp-62: 62px;
+  --sp-82: 82px;
+  --sp-110: 110px;
+  --sp-136: 136px;
 
   // ---------- Радіуси ----------
   --r-12: 12px;
@@ -91,6 +199,19 @@
   --r-32: 32px;
   --r-64: 64px;
   --r-round: 100px;
+  --r-4: 4px;
+  --r-6: 6px;
+  --r-8: 8px;
+  --r-10: 10px;
+  --r-18: 18px;
+  --r-22: 22px;
+  --r-26: 26px;
+  --r-30: 30px;
+  --r-36: 36px;
+  --r-40: 40px;
+  --r-42: 42px;
+  --r-80: 80px;
+  --r-100: 100px;
 
   // ---------- Ефекти ----------
   --shadow-12: 0 0 12px rgba(0, 0, 0, 0.04);
@@ -99,7 +220,22 @@
   --shadow-32: 0 0 32px rgba(0, 0, 0, 0.03);
   --shadow-nav: 0 0 18px rgba(0, 0, 0, 0.08);
   --shadow-red: 0 0 28px -6px rgba(227, 8, 18, 0.45);
-  --blur-4: blur(4px);
+  --shadow-10: 0 1px 10px rgba(17, 25, 38, 0.02);
+  --shadow-navy-10: 0 0 10px rgba(12, 19, 60, 0.03);
+  --shadow-navy-24: 0 8px 24px rgba(15, 23, 42, 0.04);
+  --shadow-24: 0 8px 24px rgba(0, 0, 0, 0.12);
+  --shadow-popup-20: 0 12px 32px rgba(0, 0, 0, 0.2);
+  --shadow-popup-10: 0 12px 32px rgba(0, 0, 0, 0.1);
+  --shadow-point: 0 4px 12px rgba(0, 0, 0, 0.14); // Схема / Точка
+  --shadow-point-active: 0 6px 14px rgba(227, 8, 19, 0.35);
+  --shadow-tooltip: 0 8px 24px rgba(0, 0, 0, 0.08); // Схема / Підказка
+  --shadow-icon-red: 0 4.167px 6.25px rgba(227, 8, 18, 0.15); // для filter: drop-shadow() — Рішення / Пункт списку, Active
+  // Background blur: радіус Figma = 2 × CSS blur() (так само конвертує Figma Dev Mode)
+  --blur-4: blur(2px);
+  --blur-8: blur(4px);
+  --blur-12: blur(6px);
+  --blur-nav: blur(3px); // Shadow Nav 18 8% + BG blur 6
+  --blur-red: blur(6px); // Shadow Red 28 45% + BG blur 12
 
   // ---------- Layout ----------
   --container: 1320px;
@@ -118,7 +254,9 @@
     --fs-h1: 42px;
     --fs-h2: 30px;
     --fs-h2-s: 28px;
-    --fs-h3: 28px;
+    --fs-h3: 26px; // Mobile H3 Medium 26 · 120%
+    --fs-h5: 22px;
+    --fs-h5-s: 20px;
     --fs-h4: 22px;
     --fs-h4-s: 20px;
     --fs-h6: 20px;
@@ -129,4 +267,43 @@
     --section-gap: 60px;
     --header-h: 63px;
   }
+}
+
+// ---------- modals group: модалки, футер, соцмережі, банери ----------
+:root {
+  --color-white-5: rgba(255, 255, 255, 0.05);
+  --color-overlay: rgba(27, 27, 27, 0.5);
+  --color-telegram: #26a5e4;
+  --color-telegram-10: rgba(38, 165, 228, 0.1);
+  --color-telegram-18: rgba(38, 165, 228, 0.18);
+  --color-viber: #7360f2;
+  --color-viber-10: rgba(115, 96, 242, 0.1);
+  --color-viber-18: rgba(115, 96, 242, 0.18);
+  --color-green-light-18: rgba(29, 179, 85, 0.18);
+  --color-red-light-2: #ff616b;
+  --shadow-3: 0 0 3px rgba(0, 0, 0, 0.04);
+  --gradient-footer: linear-gradient(90deg, rgba(0, 0, 0, 0.48) 0%, rgba(0, 0, 0, 0.48) 100%),
+    linear-gradient(-80deg, #000000 0.37%, rgba(0, 0, 0, 0.6) 57%, #000000 100%);
+  --gradient-consult: linear-gradient(90deg, rgba(0, 0, 0, 0.24) 0%, rgba(0, 0, 0, 0.24) 100%),
+    linear-gradient(-71deg, rgba(0, 0, 0, 0.8) 0.37%, rgba(0, 0, 0, 0.6) 57%, #000000 100%);
+  --gradient-consult-icon: linear-gradient(135deg, rgba(227, 8, 18, 0.28) 0%, rgba(227, 8, 18, 0) 71.4%),
+    linear-gradient(90deg, rgba(20, 5, 8, 0.8) 0%, rgba(20, 5, 8, 0.8) 100%);
+}
+
+// ---------- navigation group: таби, меню, зміст, акордеони ----------
+:root {
+  --shadow-toc: 0 6px 16px rgba(0, 0, 0, 0.05);
+  --shadow-menu: 0 12px 40px rgba(0, 0, 0, 0.08);
+}
+
+// ---------- buttons group: кнопки і посилання ----------
+:root {
+  --color-black-24: rgba(0, 0, 0, 0.24);
+  --color-red-20: rgba(227, 8, 19, 0.2);
+  --color-messenger-telegram: #417df0; // Месенджер (кругла кнопка) — Telegram
+  --color-messenger-telegram-10: rgba(65, 125, 240, 0.1);
+  --color-facebook: #0866ff;
+  --color-linkedin: #0a66c2;
+  --shadow-12-8: 0 0 12px rgba(0, 0, 0, 0.08); // Btn round / Call
+  --shadow-10-3: 0 0 10px rgba(0, 0, 0, 0.03); // Btn border / Small
 }

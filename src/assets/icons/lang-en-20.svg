@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="20" height="14" viewBox="244 88 20 14" fill="none"><g>
+<g>
+<path d="M244 92C244 89.7909 245.791 88 248 88H260C262.209 88 264 89.7909 264 92V98C264 100.209 262.209 102 260 102H248C245.791 102 244 100.209 244 98V92Z" fill="#012169" />
+<rect x="243.164" y="85.707" width="28.4131" height="2.8" transform="rotate(34.992 243.164 85.707)" fill="white" />
+<rect x="241.559" y="102" width="28.4131" height="2.8" transform="rotate(-34.992 241.559 102)" fill="white" />
+<rect x="242.684" y="86.3945" width="28.4131" height="1.12" transform="rotate(34.992 242.684 86.3945)" fill="#C8102E" />
+<rect x="242.039" y="102.688" width="28.4131" height="1.12" transform="rotate(-34.992 242.039 102.688)" fill="#C8102E" />
+<rect x="244" y="92.7598" width="20" height="4.48" fill="white" />
+<rect x="251.762" y="88" width="4.48" height="14" fill="white" />
+<rect x="244" y="93.7402" width="20" height="2.52" fill="#C8102E" />
+<rect x="252.738" y="88" width="2.52" height="14" fill="#C8102E" />
+<path d="M248 102H260C262.209 102 264 100.209 264 98V92C264 89.7909 262.209 88 260 88H248C245.791 88 244 89.7909 244 92V98C244 100.209 245.791 102 248 102Z" stroke-width="2" stroke="black" stroke-opacity="0.08" />
+</g>
+</g>
+</svg>

@@ -1,0 +1,25 @@
+{{!-- Звʼязатися з фахівцем. Params: name, role, phone, email, avatar --}}
+<div class="card-specialist">
+  <div class="card-specialist__head">
+    <p class="card-specialist__title">Звʼязатися з фахівцем</p>
+    <button class="card-specialist__close" type="button" aria-label="Закрити" data-specialist-close>{{{icon "close-19"}}}</button>
+  </div>
+  <div class="card-specialist__person">
+    <img class="card-specialist__avatar" src="{{#if avatar}}{{avatar}}{{else}}/src/assets/img/cards/review-avatar.jpg{{/if}}" alt="{{name}}" width="42" height="42" loading="lazy" />
+    <div>
+      <p class="card-specialist__name">{{name}}</p>
+      <p class="card-specialist__role">{{role}}</p>
+    </div>
+  </div>
+  <div class="card-specialist__contacts">
+    <div class="card-specialist__links">
+      <a class="card-specialist__link" href="tel:{{phone}}">{{{icon "phone-14"}}}{{phone}}</a>
+      <a class="card-specialist__link" href="mailto:{{email}}">{{{icon "mail-14"}}}{{email}}</a>
+    </div>
+    <div class="card-specialist__socials">
+      <a class="card-specialist__social" href="#" aria-label="Telegram">{{{icon "telegram-19"}}}</a>
+      <a class="card-specialist__social" href="#" aria-label="WhatsApp">{{{icon "whatsapp-19"}}}</a>
+      <a class="card-specialist__social" href="#" aria-label="Viber">{{{icon "viber-19"}}}</a>
+    </div>
+  </div>
+</div>

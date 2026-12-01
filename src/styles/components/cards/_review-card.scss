@@ -1,0 +1,54 @@
+// Відгук (1963:46646): Desktop / Mobile
+.card-review {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-12);
+  width: 100%;
+  height: 100%;
+  padding: var(--sp-24);
+  border: 1px solid var(--color-gray-light-60);
+  border-radius: var(--r-16);
+  background: var(--color-white);
+  filter: drop-shadow(var(--shadow-8));
+
+  &__head { display: flex; flex-direction: column; gap: var(--sp-8); }
+  &__top { display: flex; align-items: flex-start; justify-content: space-between; }
+
+  &__avatar {
+    width: 46px;
+    height: 46px;
+    border-radius: var(--r-round);
+    object-fit: cover;
+  }
+
+  &__quote { color: var(--color-red-lighter); line-height: 0; }
+  &__quote .icon--quote-sm { display: none; }
+
+  &__author { display: flex; flex-direction: column; gap: var(--sp-2); }
+
+  &__name {
+    font-size: var(--fs-text);
+    font-weight: var(--fw-medium);
+    line-height: var(--lh-tight);
+    color: var(--color-black);
+  }
+
+  &__role {
+    font-size: var(--fs-caption);
+    line-height: var(--lh-text);
+    color: var(--color-gray);
+    span { color: var(--color-gray-darken); }
+  }
+
+  &__text {
+    font-size: var(--fs-small);
+    line-height: var(--lh-text);
+    color: var(--color-gray-darken);
+  }
+
+  @media (max-width: 767px) {
+    padding: var(--sp-20);
+    &__quote .icon--quote { display: none; }
+    &__quote .icon--quote-sm { display: block; }
+  }
+}

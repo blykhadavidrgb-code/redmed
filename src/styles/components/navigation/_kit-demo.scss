@@ -1,0 +1,26 @@
+// Лише для демо на ui-kit.html (група navigation)
+.kit-nav-demo {
+  &__grid { display: grid; grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); gap: var(--sp-24) var(--sp-20); align-items: start; }
+  &__grid--2 { --cols: 2; }
+  &__grid--3 { --cols: 3; }
+  &__cell { display: flex; flex-direction: column; gap: var(--sp-8); min-width: 0; }
+  &__label { font-size: var(--fs-caption); color: var(--color-gray); }
+  &__mobile { max-width: 366px; }
+  &__sub { margin: var(--sp-24) 0 var(--sp-12); font-size: var(--fs-small); font-weight: var(--fw-medium); }
+  &__bg { padding: var(--sp-16); border-radius: var(--r-16); background: var(--color-gray-lighter-2); display: flex; gap: var(--sp-12); flex-wrap: wrap; }
+  &__stage { background: var(--color-gray-lighter-2); border-radius: var(--r-24); padding: var(--sp-24); }
+  &__slide {
+    display: flex; align-items: flex-end; height: 180px; padding: var(--sp-20);
+    border-radius: var(--r-20); background: var(--color-gray-lighter-2);
+    font-size: var(--fs-18); font-weight: var(--fw-medium);
+  }
+  &__section { padding: var(--sp-16); border-radius: var(--r-12); background: var(--color-gray-lighter-1); margin-bottom: var(--sp-12); min-height: 220px; scroll-margin-top: 140px; }
+  &__toc-layout { display: grid; grid-template-columns: 260px 1fr; gap: var(--sp-32); align-items: start; }
+  &__toc-layout > nav { position: sticky; top: 140px; }
+  @media (max-width: 1023px) { &__grid { --cols: 2; } }
+  @media (max-width: 767px) {
+    &__grid, &__grid--2, &__grid--3 { --cols: 1; }
+    &__toc-layout { grid-template-columns: 1fr; }
+    &__toc-layout > nav { position: static; }
+  }
+}

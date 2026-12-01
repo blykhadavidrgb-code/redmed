@@ -1,0 +1,13 @@
+{{!-- Документ (буклет). Params: title, img, href, locked (true — доступ за запитом), class (is-hover) --}}
+<div class="card-doc-file{{#if locked}} card-doc-file--locked{{/if}} {{class}}">
+  <div class="card-doc-file__cover">
+    <img class="card-doc-file__img" src="{{#if img}}{{img}}{{else}}/src/assets/img/cards/booklet-sigma.jpg{{/if}}" alt="" loading="lazy" />
+    <span class="card-doc-file__badge">{{#if locked}}{{{icon "lock-12"}}}{{else}}{{{icon "download-12"}}}{{/if}}</span>
+    {{#if locked}}
+    <button class="card-doc-file__action" type="button" data-modal-open="request">Надіслати запит {{{icon "arrow-up-right-10"}}}</button>
+    {{else}}
+    <a class="card-doc-file__action" href="{{#if href}}{{href}}{{else}}#{{/if}}" download>Завантажити {{{icon "download-10"}}}</a>
+    {{/if}}
+  </div>
+  <p class="card-doc-file__title">{{title}}</p>
+</div>

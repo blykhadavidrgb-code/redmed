@@ -1,0 +1,2 @@
+{{!-- Кругла кнопка месенджера (32px). Параметри: type="telegram|whatsapp|viber", label, state="is-hover|is-active|is-disabled", href --}}
+<a class="messenger messenger--{{type}} {{state}}" href="{{#if href}}{{href}}{{else}}#{{/if}}" target="_blank" rel="noopener" aria-label="{{label}}">{{#if (eq type "whatsapp")}}{{{icon "social-whatsapp"}}}{{else if (eq type "viber")}}{{{icon "social-viber"}}}{{else}}{{{icon "social-telegram"}}}{{/if}}</a>

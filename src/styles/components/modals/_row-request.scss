@@ -1,0 +1,67 @@
+// ---------- Заявка / Рядок (2030:61457) ----------
+.row-request {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-12);
+  width: 100%;
+  max-width: 432px;
+  padding: var(--sp-12) var(--sp-16);
+  border: 1px solid var(--color-gray-light-50);
+  border-radius: var(--r-14);
+  background: var(--color-white);
+  color: var(--color-dark);
+  transition: border-color var(--transition), filter var(--transition);
+
+  &__main { display: flex; align-items: center; gap: var(--sp-12); min-width: 0; }
+  &__icon {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--sp-8);
+    border-radius: var(--r-8);
+    background: var(--color-gray-lighter-2);
+    color: var(--color-gray-darken);
+    transition: background-color var(--transition), color var(--transition);
+    .icon { width: 18px; height: 18px; }
+  }
+  &__title {
+    font-size: var(--fs-15);
+    font-weight: var(--fw-medium);
+    line-height: var(--lh-text);
+  }
+  &__btn {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--color-gray-light);
+    border-radius: var(--r-round);
+    color: var(--color-gray);
+    transition: color var(--transition);
+    .icon { width: 16px; height: 16px; }
+  }
+
+  &:hover,
+  &.is-hover {
+    border-color: var(--color-red);
+    filter: drop-shadow(var(--shadow-3));
+    .row-request__icon { background: var(--color-red-lighter-50); color: var(--color-red); }
+    .row-request__btn { color: var(--color-red); }
+  }
+
+  @media (max-width: 767px) {
+    max-width: none;
+    padding: var(--sp-8);
+    border-color: transparent;
+    border-radius: var(--r-12);
+    background: transparent;
+    &__main { flex: 1 1 0; }
+    &__title { font-size: var(--fs-14); line-height: var(--lh-tight); }
+    &--icon-16 .row-request__icon .icon { width: 16px; height: 16px; }
+    &:hover { border-color: transparent; filter: none; }
+  }
+}

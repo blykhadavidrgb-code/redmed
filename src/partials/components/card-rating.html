@@ -1,0 +1,17 @@
+{{!-- Рейтинг Google. Params: size (m | s; без — L), score (деф. 5), href (посилання на Google Карти) --}}
+<a class="card-rating{{#if size}} card-rating--{{size}}{{/if}}" href="{{#if href}}{{href}}{{else}}#{{/if}}" target="_blank" rel="noopener">
+  <span class="card-rating__avatars" aria-hidden="true">
+    <img class="card-rating__avatar" src="/src/assets/img/cards/rating-avatar-1.png" alt="" />
+    <img class="card-rating__avatar" src="/src/assets/img/cards/rating-avatar-2.png" alt="" />
+    <img class="card-rating__avatar" src="/src/assets/img/cards/rating-avatar-3.png" alt="" />
+    <img class="card-rating__avatar" src="/src/assets/img/cards/rating-avatar-4.png" alt="" />
+  </span>
+  <span class="card-rating__divider" aria-hidden="true"></span>
+  <span class="card-rating__source">
+    <span class="card-rating__score">
+      <span class="card-rating__value">{{#if score}}{{score}}{{else}}5{{/if}}<small>/5</small></span>
+      <span class="card-rating__stars" aria-label="5 з 5">{{{icon "rating-star-18"}}}{{{icon "rating-star-18"}}}{{{icon "rating-star-18"}}}{{{icon "rating-star-18"}}}{{{icon "rating-star-18"}}}</span>
+    </span>
+    <span class="card-rating__label">Рейтинг у <b>Google Картах</b></span>
+  </span>
+</a>

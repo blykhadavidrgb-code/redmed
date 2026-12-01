@@ -1,0 +1,38 @@
+// Рішення / Пункт списку (Figma 2258:76412) + Icon / Рішення (2288:77235)
+.sol-solution-icon { display: inline-flex; color: var(--color-red); .icon { display: block; } }
+
+.sol-item {
+  display: flex; align-items: center; gap: var(--sp-24); width: 100%; max-width: 600px; min-height: 97px;
+  padding: var(--sp-22) var(--sp-24); border-radius: var(--r-20); color: inherit;
+  transition: background-color var(--transition), opacity var(--transition);
+  &__icon {
+    flex-shrink: 0; display: flex; align-items: center; justify-content: center; width: 30px; height: 30px;
+    color: var(--color-gray); transition: color var(--transition);
+    .icon { display: block; opacity: 0.7; }
+  }
+  &__text { flex: 1 0 0; min-width: 0; display: flex; flex-direction: column; gap: var(--sp-2); }
+  &__title { font-size: var(--fs-20); line-height: var(--lh-150); color: var(--color-dark); }
+  &__desc { font-size: var(--fs-14); line-height: var(--lh-150); color: var(--color-gray-dark); }
+  &__arrow {
+    flex-shrink: 0; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px;
+    border: 1px solid var(--color-gray-light); border-radius: var(--r-100); background: var(--color-white); color: var(--color-dark);
+    transition: background-color var(--transition), border-color var(--transition), color var(--transition);
+    .icon { display: block; }
+  }
+  &:hover, &.is-hover {
+    background: var(--color-gray-lighter-1);
+    .sol-item__icon { color: var(--color-red); .icon { opacity: 1; } }
+    .sol-item__arrow { border-color: var(--color-red); }
+  }
+  &.is-active {
+    background: var(--color-gray-lighter-1);
+    .sol-item__icon { color: var(--color-red); filter: drop-shadow(var(--shadow-icon-red)); .icon { opacity: 1; } }
+    .sol-item__title { font-weight: var(--fw-medium); line-height: var(--lh-120); color: var(--color-black); }
+    .sol-item__arrow { border-color: var(--color-red); background: var(--color-red); color: var(--color-white); }
+  }
+  &.is-disabled { opacity: 0.5; pointer-events: none; }
+  @media (max-width: 767px) {
+    gap: var(--sp-12); padding: var(--sp-12);
+    &__title { font-size: var(--fs-18); }
+  }
+}

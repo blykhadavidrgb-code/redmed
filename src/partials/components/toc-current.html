@@ -1,0 +1,13 @@
+{{!-- Зміст / Поточний розділ + Зміст / Випадаючий (Figma 1993:56983, 1993:56999). title — поточний розділ, open=true, static=true — без absolute. Список — через @partial-block --}}
+<div class="toc-mobile{{#if static}} toc-mobile--static{{/if}}{{#if open}} is-open{{/if}}" data-accordion-item>
+  <button class="toc-current{{#if open}} is-open{{/if}}" type="button" data-accordion-trigger aria-expanded="{{#if open}}true{{else}}false{{/if}}">
+    <span class="toc-current__text">
+      <span class="toc-current__label">Зміст документа</span>
+      <span class="toc-current__title" data-toc-current>{{title}}</span>
+    </span>
+    {{{icon "chevron-down-20"}}}
+  </button>
+  <div class="toc-dropdown accordion__panel" data-accordion-panel{{#unless open}} hidden{{/unless}}>
+    {{> @partial-block }}
+  </div>
+</div>

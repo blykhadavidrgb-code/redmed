@@ -1,0 +1,27 @@
+// Допоміжні стилі лише для демо групи modals на ui-kit.html
+.kit-modals-stack { display: grid; gap: var(--sp-24); }
+.kit-modals-frame {
+  max-width: 1200px;
+  border: 1px dashed var(--color-gray-light);
+  border-radius: var(--r-16);
+  background: var(--color-white);
+  &--sm { max-width: 720px; .modal__header { border-bottom: 0; } }
+}
+.kit-modals-mt { margin-top: var(--sp-24); }
+.kit-modals-mb { margin-bottom: var(--sp-24); }
+.kit-modals-col { display: flex; flex-direction: column; align-items: flex-start; gap: var(--sp-12); }
+.kit-modals-narrow { max-width: 604px; }
+.kit-states.kit-modals-states-2 {
+  grid-template-columns: repeat(2, minmax(0, 432px));
+  @media (max-width: 767px) { grid-template-columns: minmax(0, 1fr); }
+}
+.kit-modals-btn-outline {
+  background: var(--color-white);
+  border: 1px solid var(--color-gray-light);
+  color: var(--color-dark);
+  &:hover { background: var(--color-white); border-color: var(--color-red); color: var(--color-red); box-shadow: none; }
+}
+.kit-modals-footer { margin-inline: calc(var(--sp-28) * -1); .footer { padding-bottom: 0; } }
+@media (max-width: 767px) {
+  .kit-modals-footer { margin-inline: calc(var(--sp-16) * -1); }
+}

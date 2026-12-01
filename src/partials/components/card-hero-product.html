@@ -1,0 +1,6 @@
+{{!-- Product (hero). Params: accent (червоний рядок), title, img, href, class (is-hover) --}}
+<a class="card-hero-product {{class}}" href="{{#if href}}{{href}}{{else}}#{{/if}}">
+  <p class="card-hero-product__title"><span>{{accent}}</span>{{title}}</p>
+  <img class="card-hero-product__img" src="{{#if img}}{{img}}{{else}}/src/assets/img/cards/hero-fridges.png{{/if}}" alt="" loading="lazy" />
+  <span class="card-hero-product__arrow">{{{icon "arrow-up-right-20"}}}</span>
+</a>

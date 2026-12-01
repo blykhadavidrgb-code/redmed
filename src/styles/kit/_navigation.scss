@@ -1,1 +1,18 @@
 // Група компонентів: navigation — @use окремих файлів src/styles/components/navigation/*
+@use '../components/navigation/arrow-round';
+@use '../components/navigation/slider-pagination';
+@use '../components/navigation/slider-arrow';
+@use '../components/navigation/pagination';
+@use '../components/navigation/tabs';
+@use '../components/navigation/menu-item';
+@use '../components/navigation/category-tag';
+@use '../components/navigation/dir-card';
+@use '../components/navigation/service-card';
+@use '../components/navigation/media-section';
+@use '../components/navigation/menu-desc';
+@use '../components/navigation/toc';
+@use '../components/navigation/accordion';
+@use '../components/navigation/faq';
+@use '../components/navigation/gallery-thumb';
+@use '../components/navigation/slider';
+@use '../components/navigation/kit-demo';

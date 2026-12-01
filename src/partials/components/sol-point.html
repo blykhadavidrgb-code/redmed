@@ -1,0 +1,4 @@
+{{!-- Схема / Точка (Figma 2234:73815). num, state: is-hover | is-active; target — id підказки (data-sol-point) --}}
+<button class="sol-point{{#if cls}} {{cls}}{{/if}}{{#if state}} {{state}}{{/if}}" type="button"{{#if target}} data-sol-point="{{target}}"{{/if}} aria-label="Точка {{num}}"{{#if style}} style="{{style}}"{{/if}}>
+  <span class="sol-point__dot">{{num}}</span>
+</button>

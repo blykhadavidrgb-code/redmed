@@ -1,0 +1,22 @@
+{{!-- Карточка товару (каталог).
+  Params: title, img, href, category (для variant=row), price (напр. «3 100 000 ₴»; якщо не задано і priceRequest=true — «Ціна за запитом»),
+          priceRequest, badge, badgeColor (blue | green), fav (true = в обраному), inRequest (true = вже в запиті),
+          variant (compact | large | mobile | row), class (is-hover) --}}
+<article class="card-product{{#if variant}} card-product--{{variant}}{{/if}} {{class}}" data-product-card>
+  {{#if (eq variant "row")}}<div class="card-product__main">{{/if}}
+  <div class="card-product__media">
+    <img class="card-product__img" src="{{img}}" alt="{{title}}" loading="lazy" />
+    {{#if badge}}<div class="card-product__badges"><span class="card-product__badge{{#if badgeColor}} card-product__badge--{{badgeColor}}{{/if}}">{{badge}}</span></div>{{/if}}
+    <button class="card-product__fav{{#if fav}} is-active{{/if}}" type="button" aria-label="Додати в обране" aria-pressed="{{#if fav}}true{{else}}false{{/if}}" data-fav-toggle>{{{icon "i-heart"}}}</button>
+  </div>
+  <div class="card-product__body">
+    {{#if category}}<p class="card-product__category">{{category}}</p>{{/if}}
+    <h3 class="card-product__title"><a href="{{#if href}}{{href}}{{else}}#{{/if}}">{{title}}</a></h3>
+    {{#if price}}<p class="card-product__price">{{price}}</p>{{else if priceRequest}}<p class="card-product__price card-product__price--request">Ціна за запитом</p>{{/if}}
+  </div>
+  {{#if (eq variant "row")}}</div>{{/if}}
+  <div class="card-product__actions">
+    <a class="card-product__more" href="{{#if href}}{{href}}{{else}}#{{/if}}">Детальніше {{{icon "arrow-up-right-14-detail"}}}</a>
+    <button class="card-product__cart{{#if inRequest}} is-active{{/if}}" type="button" aria-label="Додати до запиту" aria-pressed="{{#if inRequest}}true{{else}}false{{/if}}" data-request-toggle>{{{icon "basket-18"}}}</button>
+  </div>
+</article>

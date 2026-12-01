@@ -1,0 +1,56 @@
+@use 'mixins' as m;
+
+// Послуга / Меню — послуга в мега-меню «Сервіс та послуги»
+.service-card {
+  display: flex; flex-direction: column; gap: var(--sp-16); width: 100%; height: 223px;
+  transition: opacity var(--transition);
+
+  &__head { display: flex; flex-direction: column; gap: var(--sp-8); }
+  &__title-row { display: flex; align-items: flex-end; gap: var(--sp-12); }
+  &__title {
+    font-size: var(--fs-18); font-weight: var(--fw-medium); line-height: var(--lh-120); color: var(--color-black);
+    white-space: nowrap; transition: color var(--transition);
+  }
+  &__title-row .arrow-round { display: none; margin-bottom: var(--sp-3); }
+  &__text { display: flex; align-items: flex-end; gap: var(--sp-6); }
+  &__text .arrow-round { display: none; }
+  &__desc {
+    flex: 1 0 0; min-width: 1px;
+    font-size: var(--fs-14); line-height: var(--lh-150); color: var(--color-gray-dark);
+    b, strong { font-weight: var(--fw-medium); color: var(--color-dark); }
+  }
+  &__photo {
+    flex: 1 0 0; min-height: 1px; border-radius: var(--r-16); overflow: hidden; background: var(--color-gray-lighter-2);
+    img { width: 100%; height: 100%; object-fit: cover; }
+  }
+
+  &:hover, &.is-hover {
+    .service-card__title { color: var(--color-red); }
+    .service-card__title-row .arrow-round { display: inline-flex; }
+  }
+  &.is-active {
+    .service-card__title { color: var(--color-red-darken); }
+    .service-card__title-row .arrow-round { display: inline-flex; background: var(--color-red-darken); }
+  }
+  &.is-disabled { opacity: 0.5; pointer-events: none; }
+
+  @include m.mobile {
+    height: auto; gap: var(--sp-14);
+    padding: var(--sp-8) var(--sp-8) var(--sp-18);
+    background: var(--color-gray-lighter-2); border-radius: var(--r-24); overflow: hidden;
+    .service-card__photo { order: -1; flex: none; height: 176px; border-radius: var(--r-18); }
+    .service-card__head { gap: var(--sp-6); padding: 0 var(--sp-12); }
+    .service-card__title { color: var(--color-dark); }
+    &.is-active .service-card__title { color: var(--color-red-darken); }
+    .service-card__desc { font-size: var(--fs-13); }
+    .service-card__text .arrow-round { display: inline-flex; }
+    &:hover, &.is-hover {
+      .service-card__title { color: var(--color-dark); }
+      .service-card__title-row .arrow-round { display: none; }
+    }
+    &.is-active {
+      .service-card__title-row .arrow-round { display: none; }
+      .service-card__text .arrow-round { background: var(--color-red-darken); }
+    }
+  }
+}

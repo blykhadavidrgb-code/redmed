@@ -1,0 +1,2 @@
+{{!-- Tabs / Product — таб картки товару (Figma 577:16105). label, id (для data-tab), state: is-hover | is-active | is-disabled --}}
+<button class="tabs-product__tab{{#if state}} {{state}}{{/if}}" type="button" role="tab"{{#if id}} data-tab="{{id}}"{{/if}} aria-selected="{{#if (eq state "is-active")}}true{{else}}false{{/if}}"{{#if (eq state "is-disabled")}} disabled{{/if}}><span class="tabs-product__label">{{label}}</span></button>

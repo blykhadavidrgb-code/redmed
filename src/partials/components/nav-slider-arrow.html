@@ -1,0 +1,2 @@
+{{!-- Стрілка слайдера 46×46 (Figma 535:1079). dir: prev | next, state: is-hover | is-active | is-disabled, attr: data-slider-prev / data-slider-next --}}
+<button class="slider-arrow slider-arrow--{{#if dir}}{{dir}}{{else}}next{{/if}}{{#if state}} {{state}}{{/if}}" type="button" aria-label="{{#if (eq dir "prev")}}Попередній слайд{{else}}Наступний слайд{{/if}}"{{#if (eq dir "prev")}} data-slider-prev{{else}} data-slider-next{{/if}}{{#if (eq state "is-disabled")}} disabled{{/if}}>{{{icon "arrow-up-right-fill"}}}</button>

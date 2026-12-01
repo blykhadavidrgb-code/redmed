@@ -1,0 +1,11 @@
+{{!-- Документ / Рядок. Params: title, href, btn (текст кнопки, деф. «Надіслати запит»), class (is-hover | is-active | is-disabled) --}}
+<a class="card-doc {{class}}" href="{{#if href}}{{href}}{{else}}#{{/if}}"{{#if (eq class "is-disabled")}} aria-disabled="true" tabindex="-1"{{/if}}>
+  <span class="card-doc__main">
+    <span class="card-doc__icon">{{{icon "file-text"}}}</span>
+    <span class="card-doc__title">{{title}}</span>
+  </span>
+  <span class="card-doc__btn">
+    <span class="card-doc__btn-label">{{#if btn}}{{btn}}{{else}}Надіслати запит{{/if}}</span>
+    {{{icon "arrow-up-right-14-thin"}}}
+  </span>
+</a>

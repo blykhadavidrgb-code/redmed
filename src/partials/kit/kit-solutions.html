@@ -1,1 +1,181 @@
-<!-- kit-solutions: демо компонентів групи solutions -->
+<!-- kit-solutions: демо компонентів групи «Рішення, сервіс, схеми» -->
+<div class="kit-block">
+  <h3 class="kit-block__title">Icon / Перевага сервісу</h3>
+  <p class="kit-block__desc">12 типів × 2 розміри (22 — desktop, 18 — mobile). Колір через <code>color</code> (за замовч. Gray Dark). Партіал <code>sol-adv-icon</code>, параметр <code>ico="sol-adv-engineers"</code>.</p>
+  <div class="sol-demo__canvas">
+    <div class="sol-demo__icons">
+      {{> sol-adv-icon ico="sol-adv-engineers" label="Інженери"}}
+      {{> sol-adv-icon ico="sol-adv-consult" label="Консультації"}}
+      {{> sol-adv-icon ico="sol-adv-delivery" label="Виїзд"}}
+      {{> sol-adv-icon ico="sol-adv-warranty" label="Гарантія"}}
+      {{> sol-adv-icon ico="sol-adv-software" label="Програмне забезпечення"}}
+      {{> sol-adv-icon ico="sol-adv-parts" label="Деталі"}}
+      {{> sol-adv-icon ico="sol-adv-install" label="Монтаж"}}
+      {{> sol-adv-icon ico="sol-adv-training" label="Навчання"}}
+      {{> sol-adv-icon ico="sol-adv-standards" label="Нормативи"}}
+      {{> sol-adv-icon ico="sol-adv-lifetime" label="Термін служби"}}
+      {{> sol-adv-icon ico="sol-adv-safety" label="Безпека"}}
+      {{> sol-adv-icon ico="sol-adv-efficiency" label="Ефективність"}}
+    </div>
+    <div class="sol-demo__icons">
+      {{> sol-adv-icon ico="sol-adv-engineers-18" label="Інженери"}}
+      {{> sol-adv-icon ico="sol-adv-consult-18" label="Консультації"}}
+      {{> sol-adv-icon ico="sol-adv-delivery-18" label="Виїзд"}}
+      {{> sol-adv-icon ico="sol-adv-warranty-18" label="Гарантія"}}
+      {{> sol-adv-icon ico="sol-adv-software-18" label="Програмне забезпечення"}}
+      {{> sol-adv-icon ico="sol-adv-parts-18" label="Деталі"}}
+      {{> sol-adv-icon ico="sol-adv-install-18" label="Монтаж"}}
+      {{> sol-adv-icon ico="sol-adv-training-18" label="Навчання"}}
+      {{> sol-adv-icon ico="sol-adv-standards-18" label="Нормативи"}}
+      {{> sol-adv-icon ico="sol-adv-lifetime-18" label="Термін служби"}}
+      {{> sol-adv-icon ico="sol-adv-safety-18" label="Безпека"}}
+      {{> sol-adv-icon ico="sol-adv-efficiency-18" label="Ефективність"}}
+    </div>
+  </div>
+</div>
+<div class="kit-block">
+  <h3 class="kit-block__title">Перевага / Пункт</h3>
+  <p class="kit-block__desc">Іконка в колі + текст. Варіанти: без опису / з описом; Desktop / Mobile (мобільний вигляд вмикається автоматично ≤767px або модифікатором <code>.sol-adv--mobile</code>). Hover — іконка Red, Active — Red Darken, Disabled — opacity 50%.</p>
+  <div class="kit-states sol-demo__states"><span class="kit-states__label">Default</span><span class="kit-states__label">Hover</span><span class="kit-states__label">Active</span><span class="kit-states__label">Disabled</span></div>
+  <div class="kit-states sol-demo__states">
+    {{> sol-adv ico="sol-adv-engineers" icoM="sol-adv-engineers-18" title="Сертифіковані" text="сервісні інженери"}}
+    {{> sol-adv ico="sol-adv-engineers" icoM="sol-adv-engineers-18" title="Сертифіковані" text="сервісні інженери" state="is-hover"}}
+    {{> sol-adv ico="sol-adv-engineers" icoM="sol-adv-engineers-18" title="Сертифіковані" text="сервісні інженери" state="is-active"}}
+    {{> sol-adv ico="sol-adv-engineers" icoM="sol-adv-engineers-18" title="Сертифіковані" text="сервісні інженери" state="is-disabled"}}
+  </div>
+  <div class="kit-states sol-demo__states">
+    {{> sol-adv ico="sol-adv-standards" icoM="sol-adv-standards-18" head="Відповідність нормативам" desc="Обов’язкова умова для сертифікації за <b>стандартами FDA, CE, ISO, GMP</b>"}}
+    {{> sol-adv ico="sol-adv-standards" icoM="sol-adv-standards-18" head="Відповідність нормативам" desc="Обов’язкова умова для сертифікації за <b>стандартами FDA, CE, ISO, GMP</b>" state="is-hover"}}
+    {{> sol-adv ico="sol-adv-standards" icoM="sol-adv-standards-18" head="Відповідність нормативам" desc="Обов’язкова умова для сертифікації за <b>стандартами FDA, CE, ISO, GMP</b>" state="is-active"}}
+    {{> sol-adv ico="sol-adv-standards" icoM="sol-adv-standards-18" head="Відповідність нормативам" desc="Обов’язкова умова для сертифікації за <b>стандартами FDA, CE, ISO, GMP</b>" state="is-disabled"}}
+  </div>
+  <div class="kit-states sol-demo__states">
+    {{> sol-adv ico="sol-adv-engineers" icoM="sol-adv-engineers-18" title="Сертифіковані" text="сервісні інженери" mobile=true}}
+    <span class="kit-states__label">— (на мобільному немає ховеру)</span>
+    {{> sol-adv ico="sol-adv-engineers" icoM="sol-adv-engineers-18" title="Сертифіковані" text="сервісні інженери" mobile=true state="is-active"}}
+    {{> sol-adv ico="sol-adv-engineers" icoM="sol-adv-engineers-18" title="Сертифіковані" text="сервісні інженери" mobile=true state="is-disabled"}}
+  </div>
+  <div class="kit-states sol-demo__states">
+    {{> sol-adv ico="sol-adv-standards" icoM="sol-adv-standards-18" head="Відповідність нормативам" desc="Обов’язкова умова для сертифікації за <b>стандартами FDA, CE, ISO, GMP</b>" mobile=true}}
+    <span class="kit-states__label">— (на мобільному немає ховеру)</span>
+    {{> sol-adv ico="sol-adv-standards" icoM="sol-adv-standards-18" head="Відповідність нормативам" desc="Обов’язкова умова для сертифікації за <b>стандартами FDA, CE, ISO, GMP</b>" mobile=true state="is-active"}}
+    {{> sol-adv ico="sol-adv-standards" icoM="sol-adv-standards-18" head="Відповідність нормативам" desc="Обов’язкова умова для сертифікації за <b>стандартами FDA, CE, ISO, GMP</b>" mobile=true state="is-disabled"}}
+  </div>
+</div>
+<div class="kit-block">
+  <h3 class="kit-block__title">Схема / Точка, Пункт легенди, Підказка</h3>
+  <p class="kit-block__desc">Точка на інтерактивній схемі: Default / Hover / Active. Клік по точці або пункту легенди робить їх активними і показує підказку (<code>data-sol-point</code>, <code>data-sol-legend</code>).</p>
+  <div class="kit-states"><span class="kit-states__label">Default</span><span class="kit-states__label">Hover</span><span class="kit-states__label">Active</span><span class="kit-states__label"></span></div>
+  <div class="kit-states sol-demo__canvas">
+    <div>{{> sol-point num="1"}}</div>
+    <div>{{> sol-point num="1" state="is-hover"}}</div>
+    <div>{{> sol-point num="1" state="is-active"}}</div>
+    <div></div>
+  </div>
+  <p class="sol-demo__label">Пункт легенди — Default / Active</p>
+  <div class="kit-row sol-demo__canvas">
+    {{> sol-legend num="1" label="Донорські крісла"}}
+    {{> sol-legend num="1" label="Донорські крісла" state="is-active"}}
+  </div>
+  <p class="sol-demo__label">Підказка — хвостик праворуч / ліворуч / зверху / знизу</p>
+  <div class="kit-row sol-demo__canvas">
+    {{> sol-tooltip tail="right" title="Міксери для взяття крові" brands="VASINI STRUMENTI, LMB, Applied Science" link="4 моделі в каталозі"}}
+    {{> sol-tooltip tail="left" title="Міксери для взяття крові" brands="VASINI STRUMENTI, LMB, Applied Science" link="4 моделі в каталозі"}}
+    {{> sol-tooltip tail="top" title="Міксери для взяття крові" brands="VASINI STRUMENTI, LMB, Applied Science" link="4 моделі в каталозі"}}
+    {{> sol-tooltip tail="bottom" title="Міксери для взяття крові" brands="VASINI STRUMENTI, LMB, Applied Science" link="4 моделі в каталозі"}}
+  </div>
+  <p class="sol-demo__label">Інтерактивна схема (демо)</p>
+  <div class="sol-scheme" data-sol-scheme>
+    {{> sol-point cls="sol-scheme__point" num="1" target="sol-tip-1" style="left: 18%; top: 35%"}}
+    {{> sol-tooltip cls="sol-scheme__tip" id="sol-tip-1" hidden=true tail="left" title="Крісла донорські" brands="Medicus, Nigale" link="3 моделі в каталозі"}}
+    {{> sol-point cls="sol-scheme__point" num="2" target="sol-tip-2" style="left: 48%; top: 60%"}}
+    {{> sol-tooltip cls="sol-scheme__tip" id="sol-tip-2" hidden=true tail="left" title="Міксери для взяття крові" brands="VASINI STRUMENTI, LMB, Applied Science" link="4 моделі в каталозі"}}
+    {{> sol-point cls="sol-scheme__point" num="3" target="sol-tip-3" style="left: 78%; top: 40%"}}
+    {{> sol-tooltip cls="sol-scheme__tip" id="sol-tip-3" hidden=true tail="left" title="Центрифуги для компонентів крові" brands="Andreas Hettich, Thermo Fisher" link="6 моделей в каталозі"}}
+  </div>
+  <div class="sol-scheme__legend">
+    {{> sol-legend num="1" label="Донорські крісла" target="sol-tip-1"}}
+    {{> sol-legend num="2" label="Міксери" target="sol-tip-2"}}
+    {{> sol-legend num="3" label="Центрифуги" target="sol-tip-3"}}
+  </div>
+</div>
+<div class="kit-block">
+  <h3 class="kit-block__title">Тег / Розділ і Список / Пункт з галочкою</h3>
+  <p class="kit-block__desc">Тег: Акцент — голуба плашка (перший екран), Нейтральний — сірий текст без фону (підзаголовки секцій).</p>
+  <div class="kit-row sol-demo__canvas">
+    {{> sol-tag label="Рішення під ключ"}}
+    {{> sol-tag label="Рішення під ключ" variant="neutral"}}
+  </div>
+  <p class="sol-demo__label">Список з галочками</p>
+  <ul class="sol-checks sol-demo__canvas">
+    {{> sol-check label="Розрахунок під кількість донацій"}}
+    {{> sol-check label="Монтаж і пусконалагодження"}}
+    {{> sol-check label="Навчання персоналу"}}
+  </ul>
+</div>
+<div class="kit-block">
+  <h3 class="kit-block__title">Рішення / Пункт списку + Icon / Рішення</h3>
+  <p class="kit-block__desc">Іконки рішень (Red, 20px):</p>
+  <div class="sol-demo__icons sol-demo__canvas">
+    <span class="sol-solution-icon" title="Служба крові">{{{icon "sol-solution-blood"}}}</span>
+    <span class="sol-solution-icon" title="Холодильне">{{{icon "sol-solution-cold"}}}</span>
+    <span class="sol-solution-icon" title="Лабораторне">{{{icon "sol-solution-lab"}}}</span>
+    <span class="sol-solution-icon" title="Стерилізація">{{{icon "sol-solution-steril"}}}</span>
+    <span class="sol-solution-icon" title="Трансплантація">{{{icon "sol-solution-transplant"}}}</span>
+  </div>
+  <p class="sol-demo__label">Пункт списку — Default / Hover / Active / Disabled</p>
+  <div class="sol-demo__stack sol-demo__canvas">
+    {{> sol-item ico="sol-solution-blood-25" title="Лабораторне обладнання" desc="Обладнання для клінічних і дослідницьких лабораторій"}}
+    {{> sol-item ico="sol-solution-blood-25" title="Лабораторне обладнання" desc="Обладнання для клінічних і дослідницьких лабораторій" state="is-hover"}}
+    {{> sol-item ico="sol-solution-blood-25" title="Лабораторне обладнання" desc="Обладнання для клінічних і дослідницьких лабораторій" state="is-active"}}
+    {{> sol-item ico="sol-solution-blood-25" title="Лабораторне обладнання" desc="Обладнання для клінічних і дослідницьких лабораторій" state="is-disabled"}}
+  </div>
+</div>
+<div class="kit-block">
+  <h3 class="kit-block__title">Проєкт / Пункт з іконкою</h3>
+  <p class="kit-block__desc">Default — іконка Red, Hover — Black, Disabled — opacity 50%.</p>
+  <div class="kit-states"><span class="kit-states__label">Default</span><span class="kit-states__label">Hover</span><span class="kit-states__label">Disabled</span><span class="kit-states__label"></span></div>
+  <div class="kit-states sol-demo__canvas">
+    {{> sol-project-item label="Розрахунок під кількість донацій"}}
+    {{> sol-project-item label="Розрахунок під кількість донацій" state="is-hover"}}
+    {{> sol-project-item label="Розрахунок під кількість донацій" state="is-disabled"}}
+    <div></div>
+  </div>
+</div>
+<div class="kit-block">
+  <h3 class="kit-block__title">Icon / Етап + Зона / Сегмент</h3>
+  <p class="kit-block__desc">11 іконок етапів (20px). Сегмент: Desktop — коло з іконкою + текст; Mobile (≤767px або <code>.sol-zone--mobile</code>) — лише текст по центру.</p>
+  <div class="sol-demo__icons sol-demo__canvas">
+    <span class="sol-stage-icon" title="Заготівля">{{{icon "sol-stage-collection"}}}</span>
+    <span class="sol-stage-icon" title="Переробка">{{{icon "sol-stage-processing"}}}</span>
+    <span class="sol-stage-icon" title="Зберігання">{{{icon "sol-stage-storage"}}}</span>
+    <span class="sol-stage-icon" title="Холодильне зберігання">{{{icon "sol-stage-cold-storage"}}}</span>
+    <span class="sol-stage-icon" title="Кріозберігання">{{{icon "sol-stage-cryo"}}}</span>
+    <span class="sol-stage-icon" title="Транспортування">{{{icon "sol-stage-transport"}}}</span>
+    <span class="sol-stage-icon" title="Брудна зона">{{{icon "sol-stage-dirty-zone"}}}</span>
+    <span class="sol-stage-icon" title="Чиста зона">{{{icon "sol-stage-clean-zone"}}}</span>
+    <span class="sol-stage-icon" title="Стерильна зона">{{{icon "sol-stage-sterile-zone"}}}</span>
+    <span class="sol-stage-icon" title="Вилучення і консервація">{{{icon "sol-stage-retrieval"}}}</span>
+    <span class="sol-stage-icon" title="Нормотермічна перфузія">{{{icon "sol-stage-perfusion"}}}</span>
+  </div>
+  <p class="sol-demo__label">Desktop — Default / Hover / Active / Disabled</p>
+  <div class="sol-zones">
+    {{> sol-zone ico="sol-stage-processing" title="Переробка" count="8 видів"}}
+    {{> sol-zone ico="sol-stage-processing" title="Переробка" count="8 видів" state="is-hover"}}
+    {{> sol-zone ico="sol-stage-processing" title="Переробка" count="8 видів" state="is-active"}}
+    {{> sol-zone ico="sol-stage-processing" title="Переробка" count="8 видів" state="is-disabled"}}
+  </div>
+  <p class="sol-demo__label">Mobile — Default / Active / Disabled</p>
+  <div class="sol-zones">
+    {{> sol-zone ico="sol-stage-processing" title="Переробка" count="8 видів" mobile=true}}
+    {{> sol-zone ico="sol-stage-processing" title="Переробка" count="8 видів" mobile=true state="is-active"}}
+    {{> sol-zone ico="sol-stage-processing" title="Переробка" count="8 видів" mobile=true state="is-disabled"}}
+  </div>
+  <p class="sol-demo__label">Перемикач зон (інтерактивно)</p>
+  <div class="sol-zones" data-sol-zones>
+    {{> sol-zone ico="sol-stage-collection" title="Заготівля" count="3 видів" state="is-active"}}
+    {{> sol-zone ico="sol-stage-processing" title="Переробка" count="4 видів"}}
+    {{> sol-zone ico="sol-stage-storage" title="Зберігання" count="5 видів"}}
+    {{> sol-zone ico="sol-stage-cold-storage" title="Холодильне" count="6 видів"}}
+  </div>
+</div>

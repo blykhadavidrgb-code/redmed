@@ -1,0 +1,289 @@
+// =====================================================
+// Footer — футер сайту (Figma: Footer — варіанти 1925:56239)
+// Пункт: Footer / Пункт (1922:60751), посилання: Footer / Посилання (1924:44785)
+// =====================================================
+.footer {
+  padding: 0 var(--sp-12) var(--sp-12);
+
+  &__inner {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-64);
+    max-width: 1416px;
+    margin-inline: auto;
+    padding-top: var(--sp-60);
+    border-radius: var(--r-24);
+    background-color: var(--color-black);
+    color: var(--color-white);
+  }
+
+  // Фон: розмиті еритроцити + затемнення
+  &__bg {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: var(--color-black-20);
+
+    &::before,
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+    }
+    &::before {
+      opacity: 0.8;
+      background: url('/src/assets/img/footer/blood-cells.jpg') center 42% / 104% auto no-repeat;
+    }
+    &::after { background: var(--gradient-footer); }
+  }
+
+  // ---------- Верх ----------
+  &__top {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--sp-80);
+    padding-inline: var(--sp-60);
+  }
+
+  &__brand {
+    flex: 0 0 206px;
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-64);
+  }
+  &__logo-wrap { display: flex; flex-direction: column; gap: var(--sp-24); }
+  &__logo img { width: 153.586px; height: 32px; }
+  &__caption {
+    font-size: var(--fs-caption-l);
+    line-height: var(--lh-tight);
+    color: var(--color-gray-dark);
+  }
+  &__partner img { width: 100%; height: auto; aspect-ratio: 480 / 228; object-fit: cover; }
+
+  &__nav {
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    align-items: flex-start;
+    gap: 62px;
+  }
+  &__nav-right {
+    flex: 1 1 0;
+    min-width: 0;
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: var(--sp-48);
+  }
+  &__cols {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    gap: var(--sp-24);
+  }
+  &__social { margin-top: auto; }
+
+  &__col { display: flex; flex-direction: column; gap: var(--sp-12); }
+  &__col-title { font: inherit; margin: 0; }
+  &__col-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-8);
+    width: 100%;
+    font-size: var(--fs-text);
+    font-weight: var(--fw-medium);
+    line-height: var(--lh-tight);
+    color: var(--color-white-90);
+    text-align: left;
+    cursor: default;
+  }
+  &__col-chevron {
+    display: none;
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    color: var(--color-gray);
+    transition: transform var(--transition);
+  }
+  &__list { display: flex; flex-direction: column; gap: var(--sp-12); }
+
+  // ---------- Пункт меню (Footer / Пункт) ----------
+  &__item {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: var(--sp-8);
+    font-size: var(--fs-text);
+    line-height: var(--lh-text);
+    color: var(--color-gray-light);
+    transition: color var(--transition), opacity var(--transition);
+
+    > span { opacity: 0.7; transition: opacity var(--transition); }
+
+    &::before {
+      content: '';
+      flex-shrink: 0;
+      width: 4px;
+      height: 4px;
+      margin-top: calc(0.75em - 2px);
+      border-radius: var(--r-round);
+      background: var(--color-gray-darken);
+      transition: background-color var(--transition);
+    }
+
+    &:hover,
+    &.is-hover {
+      color: var(--color-white-80);
+      > span { opacity: 1; }
+      &::before { background: var(--color-white); }
+    }
+    &:active,
+    &.is-active,
+    &[aria-current='page'] {
+      color: var(--color-white);
+      > span { opacity: 1; }
+      &::before { background: var(--color-white); }
+    }
+    &.is-disabled,
+    &[aria-disabled='true'] {
+      opacity: 0.3;
+      pointer-events: none;
+    }
+  }
+
+  // ---------- Низ ----------
+  &__bottom { padding-inline: var(--sp-24); }
+  &__bottom-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-24);
+    padding: var(--sp-16) var(--sp-60) var(--sp-18);
+    border-top: 1px solid var(--color-gray-darken-50);
+    font-size: var(--fs-small);
+    line-height: var(--lh-tight);
+  }
+  &__copy,
+  &__dev { color: var(--color-gray-dark); white-space: nowrap; }
+  &__dev { transition: color var(--transition); &:hover { color: var(--color-gray-light); } }
+  &__legal { display: flex; align-items: center; gap: 42px; }
+
+  // Посилання нижнього рядка (Footer / Посилання)
+  &__link {
+    color: var(--color-gray);
+    opacity: 0.8;
+    transition: color var(--transition), opacity var(--transition);
+    &:hover,
+    &.is-hover { opacity: 1; color: var(--color-gray-light); }
+    &:active,
+    &.is-active { opacity: 1; color: var(--color-white); }
+    &.is-disabled { opacity: 0.3; pointer-events: none; }
+  }
+
+  @media (min-width: 1440px) {
+    &__col-btn { white-space: nowrap; }
+  }
+
+  // ---------- ≤1279 ----------
+  @media (max-width: 1279px) {
+    &__top { gap: var(--sp-40); padding-inline: var(--sp-32); }
+    &__nav { gap: var(--sp-40); }
+    &__bottom-row { padding-inline: var(--sp-32); }
+    &__legal { gap: var(--sp-24); }
+  }
+
+  @media (max-width: 1023px) {
+    &__nav { flex-direction: column; gap: var(--sp-40); }
+    &__nav-right { align-self: auto; width: 100%; align-items: flex-start; }
+    &__social { margin-top: 0; }
+    &__bottom-row { flex-wrap: wrap; justify-content: center; text-align: center; }
+    &__legal { flex-wrap: wrap; justify-content: center; }
+  }
+
+  // ---------- Mobile (≤767) ----------
+  @media (max-width: 767px) {
+    padding: 0 var(--sp-4) var(--sp-4);
+
+    &__inner {
+      align-items: center;
+      gap: var(--sp-32);
+      padding: var(--sp-40) 0 var(--sp-24);
+    }
+    &__bg::before { background-size: cover; background-position: 45% center; }
+    &__bg::after { background: var(--gradient-footer); }
+
+    &__top,
+    &__brand,
+    &__nav,
+    &__nav-right,
+    &__cols { display: contents; }
+
+    &__logo-wrap { order: 1; align-items: center; }
+    &__logo img { width: 150px; height: 31.253px; }
+    &__caption { display: none; }
+
+    &__col {
+      order: 2;
+      align-self: stretch;
+      margin: calc(var(--sp-32) * -1) var(--sp-12) 0; // колонки щільно одна під одною
+      gap: 0;
+      border-bottom: 1px solid var(--color-gray-darken-50);
+      &:last-child { border-bottom: 0; }
+    }
+    &__col--catalog { margin-top: 0; border-top: 1px solid var(--color-gray-darken-50); }
+    &__cols > .footer__col:last-child { border-bottom: 0; }
+
+    &__col-btn {
+      padding: var(--sp-18) var(--sp-8);
+      font-weight: var(--fw-regular);
+      line-height: normal;
+      color: var(--color-white-80);
+      cursor: pointer;
+    }
+    &__col-chevron { display: block; }
+    &__list {
+      display: none;
+      padding: 0 var(--sp-8) var(--sp-20);
+    }
+    &__col.is-open {
+      .footer__list { display: flex; }
+      .footer__col-chevron { transform: rotate(180deg); }
+    }
+    &__item {
+      font-size: 14px;
+      &::before { background: var(--color-gray-dark); margin-top: calc(0.75em - 2px); }
+    }
+
+    &__partner {
+      order: 3;
+      padding: var(--sp-12) var(--sp-20);
+      border-radius: var(--r-16);
+      background: var(--color-white-5);
+      img { width: 120px; height: 57px; }
+    }
+    &__social { order: 4; }
+
+    &__bottom { order: 5; align-self: stretch; padding-inline: var(--sp-12); }
+    &__bottom-row {
+      display: grid;
+      grid-template-columns: auto auto;
+      justify-content: space-between;
+      gap: 13px 0;
+      padding: var(--sp-24) 0 0;
+      font-size: var(--fs-caption);
+      text-align: center;
+    }
+    &__legal { display: contents; }
+    &__bottom-row &__link { grid-column: 1 / -1; opacity: 0.7; }
+    &__bottom-row &__link:nth-child(2) { order: -2; }
+    &__bottom-row &__link:nth-child(1) { order: -1; }
+    &__copy,
+    &__dev { color: var(--color-gray-darken); }
+    &__dev { text-align: right; }
+  }
+}

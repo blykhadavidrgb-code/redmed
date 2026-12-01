@@ -1,0 +1,13 @@
+{{!-- Перевага / Пункт (Figma 2008:59374). Параметри: ico + icoM (sol-adv-*, sol-adv-*-18), title, text — для варіанту «Опис=Ні» (title жирним + text);
+      head + desc (HTML) — для варіанту «Опис=Так»; mobile=true — мобільний варіант; state: is-hover | is-active | is-disabled --}}
+<div class="sol-adv{{#if desc}} sol-adv--desc{{/if}}{{#if mobile}} sol-adv--mobile{{/if}}{{#if state}} {{state}}{{/if}}">
+  <span class="sol-adv__icon">{{{icon ico class="sol-adv__ico sol-adv__ico--d"}}}{{{icon icoM class="sol-adv__ico sol-adv__ico--m"}}}</span>
+  {{#if desc}}
+  <div class="sol-adv__body">
+    <p class="sol-adv__head">{{head}}</p>
+    <p class="sol-adv__desc">{{{desc}}}</p>
+  </div>
+  {{else}}
+  <p class="sol-adv__text"><b>{{title}}</b> {{text}}</p>
+  {{/if}}
+</div>

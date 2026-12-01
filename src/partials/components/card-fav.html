@@ -1,0 +1,11 @@
+{{!-- Вибране / Товар. Params: title, img, href, inRequest (true — вже в запиті) --}}
+<article class="card-fav" data-fav-item>
+  <div class="card-fav__img"><img src="{{img}}" alt="" loading="lazy" /></div>
+  <div class="card-fav__body">
+    <h3 class="card-fav__title"><a href="{{#if href}}{{href}}{{else}}#{{/if}}">{{title}}</a></h3>
+    <div class="card-fav__actions">
+      <button class="card-fav__remove" type="button" aria-label="Видалити з вибраного" data-fav-remove>{{{icon "trash-15"}}}</button>
+      <button class="card-fav__request{{#if inRequest}} is-active{{/if}}" type="button" aria-pressed="{{#if inRequest}}true{{else}}false{{/if}}" data-request-toggle data-label-on="Додано до запиту" data-label-off="Додати до запиту">{{{icon "i-basket"}}}<span data-request-label>{{#if inRequest}}Додано до запиту{{else}}Додати до запиту{{/if}}</span></button>
+    </div>
+  </div>
+</article>

@@ -1,0 +1,24 @@
+// Легкий слайдер на scroll-snap: [data-slider] > [data-slider-track] > слайди
+.slider {
+  --slider-gap: var(--sp-20);
+  --slider-per-view: 3;
+  position: relative;
+  &__track {
+    display: flex; gap: var(--slider-gap);
+    overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-behavior: smooth;
+    scrollbar-width: none; -webkit-overflow-scrolling: touch;
+    &::-webkit-scrollbar { display: none; }
+  }
+  &__slide {
+    flex: 0 0 calc((100% - var(--slider-gap) * (var(--slider-per-view) - 1)) / var(--slider-per-view));
+    scroll-snap-align: start; min-width: 0;
+  }
+  &__footer { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-24); margin-top: var(--sp-24); }
+  &__dots { flex: 0 1 200px; }
+  @media (max-width: 1023px) { --slider-per-view: 2; }
+  @media (max-width: 767px) {
+    --slider-per-view: 1.15; --slider-gap: var(--sp-12);
+    &__footer { justify-content: center; }
+    .slider-arrows { display: none; }
+  }
+}

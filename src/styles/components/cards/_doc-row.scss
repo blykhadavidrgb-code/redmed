@@ -1,0 +1,92 @@
+// Документ / Рядок (1836:45763): Default / Hover / Active / Disabled, Desktop + Mobile
+.card-doc {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-12);
+  width: 100%;
+  padding: var(--sp-8) var(--sp-20) var(--sp-8) var(--sp-8);
+  border-radius: var(--r-12);
+  color: var(--color-black);
+  transition: opacity var(--transition);
+
+  &__main {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-12);
+    min-width: 0;
+  }
+
+  &__icon {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: var(--r-8);
+    background: var(--color-gray-lighter-2);
+    color: var(--color-dark);
+  }
+
+  &__title {
+    font-size: var(--fs-text-m);
+    font-weight: var(--fw-medium);
+    line-height: var(--lh-text);
+    opacity: 0.8;
+  }
+
+  &__btn {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--sp-4);
+    padding: var(--sp-8);
+    border: 1px solid var(--color-gray-light);
+    border-radius: var(--r-round);
+    background: var(--color-white);
+    color: var(--color-gray);
+    font-size: var(--fs-caption);
+    font-weight: var(--fw-medium);
+    line-height: var(--lh-tight);
+    transition: border-color var(--transition), padding var(--transition);
+
+    .icon { width: 14px; height: 14px; }
+  }
+
+  &__btn-label {
+    display: none;
+    color: var(--color-black);
+    white-space: nowrap;
+  }
+
+  // Hover / Active: кнопка розкривається з текстом, стрілка червона
+  &:hover,
+  &.is-hover,
+  &:active,
+  &.is-active {
+    .card-doc__btn { padding: var(--sp-8) var(--sp-12); color: var(--color-red); }
+    .card-doc__btn-label { display: inline; }
+  }
+
+  &:active,
+  &.is-active {
+    .card-doc__btn { border-color: var(--color-gray); background: transparent; }
+  }
+
+  &.is-disabled,
+  &[aria-disabled='true'] {
+    opacity: 0.5;
+    pointer-events: none;
+  }
+
+  @media (max-width: 767px) {
+    padding: var(--sp-8);
+
+    &__main { flex: 1 1 0; }
+    &__title { font-size: var(--fs-small); line-height: normal; }
+    &__btn { padding: var(--sp-8) var(--sp-12); color: var(--color-red); }
+    &__btn-label { display: inline; }
+  }
+}

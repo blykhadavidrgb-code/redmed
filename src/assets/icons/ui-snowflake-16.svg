@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="1627.055908 108 16 16" fill="none"><defs><clipPath id="snowflake-16-0">
+<rect width="16" height="16" fill="white" transform="translate(1627.05 108)" />
+</clipPath>
+</defs><g clip-path="url(#snowflake-16-0)">
+<path d="M1628.39 116H1641.72" stroke-width="1.06667" stroke-linecap="round" stroke-linejoin="round" stroke="#666666" />
+<path d="M1635.05 109.332V122.665" stroke-width="1.06667" stroke-linecap="round" stroke-linejoin="round" stroke="#666666" />
+<path d="M1640.39 118.665L1637.72 115.999L1640.39 113.332" stroke-width="1.06667" stroke-linecap="round" stroke-linejoin="round" stroke="#666666" />
+<path d="M1629.72 113.332L1632.39 115.999L1629.72 118.665" stroke-width="1.06667" stroke-linecap="round" stroke-linejoin="round" stroke="#666666" />
+<path d="M1637.72 110.668L1635.05 113.335L1632.39 110.668" stroke-width="1.06667" stroke-linecap="round" stroke-linejoin="round" stroke="#666666" />
+<path d="M1632.39 121.335L1635.05 118.668L1637.72 121.335" stroke-width="1.06667" stroke-linecap="round" stroke-linejoin="round" stroke="#666666" />
+</g>
+</svg>

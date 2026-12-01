@@ -1,0 +1,9 @@
+{{!-- Обладнання / Картка. Params: title (HTML: <br> дозволено), brands, img, href, class (is-hover | is-active | is-disabled) --}}
+<a class="card-equipment {{class}}" href="{{#if href}}{{href}}{{else}}#{{/if}}"{{#if (eq class "is-disabled")}} aria-disabled="true" tabindex="-1"{{/if}}>
+  <img class="card-equipment__img" src="{{#if img}}{{img}}{{else}}/src/assets/img/cards/equipment-containers.png{{/if}}" alt="" loading="lazy" />
+  <span class="card-equipment__body">
+    <span class="card-equipment__title">{{{title}}}</span>
+    <span class="card-equipment__brands">{{brands}}</span>
+  </span>
+  <span class="card-equipment__arrow">{{{icon "arrow-up-right-18"}}}</span>
+</a>

@@ -1,0 +1,17 @@
+// Допоміжні стилі демо групи solutions на ui-kit.html
+.sol-demo {
+  &__canvas {
+    padding: var(--sp-24); border-radius: var(--r-16); background: var(--color-gray-lighter-2);
+    @media (max-width: 767px) { padding: var(--sp-12); }
+  }
+  &__icons { display: flex; flex-wrap: wrap; gap: var(--sp-24) var(--sp-38); align-items: center; }
+  &__icons + &__icons { margin-top: var(--sp-28); }
+  &__stack { display: flex; flex-direction: column; gap: var(--sp-24); }
+  &__label { font-size: var(--fs-caption); color: var(--color-gray); margin: var(--sp-20) 0 var(--sp-12); }
+}
+.kit-states.sol-demo__states {
+  grid-template-columns: repeat(4, 364px); margin-bottom: var(--sp-24);
+  @media (max-width: 767px) { grid-template-columns: repeat(4, 366px); }
+}
+// Grid-елементи .kit-main за замовч. мають min-width: auto → широкі .kit-states розпирають сторінку на 390px.
+// TODO: перенести в src/styles/kit/_kit-page.scss

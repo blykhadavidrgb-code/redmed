@@ -1,0 +1,8 @@
+{{!-- Меню / Пункт з описом (Figma 2122:61649). title, desc, href, state: is-hover | is-active, mobile=true --}}
+<a class="menu-desc{{#if state}} {{state}}{{/if}}{{#if mobile}} is-mobile{{/if}}" href="{{#if href}}{{href}}{{else}}#{{/if}}">
+  <span class="menu-desc__body">
+    <span class="menu-desc__title">{{title}}</span>
+    <span class="menu-desc__desc">{{desc}}</span>
+  </span>
+  <span class="arrow-round">{{{icon "arrow-up-right"}}}</span>
+</a>

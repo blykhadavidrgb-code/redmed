@@ -1,0 +1,62 @@
+// Зміст / Пункт — пункт змісту статті (з крапкою)
+.toc-item {
+  display: flex; align-items: center; gap: var(--sp-16);
+  font-size: var(--fs-16); line-height: var(--lh-150); color: var(--color-gray-dark);
+  transition: color var(--transition), opacity var(--transition);
+  &::before {
+    content: ''; flex-shrink: 0; width: 6px; height: 6px; border-radius: var(--r-round);
+    background: var(--color-gray); transition: background var(--transition);
+  }
+  &:hover, &.is-hover { color: var(--color-dark); &::before { background: var(--color-dark); } }
+  &.is-active { color: var(--color-red); font-size: var(--fs-15); font-weight: var(--fw-medium); &::before { background: var(--color-red); } }
+  &.is-disabled { opacity: 0.5; pointer-events: none; }
+}
+
+// Зміст / Розділ — розділ змісту документа (умови, політика)
+.toc-section {
+  display: flex; align-items: center; gap: var(--sp-8);
+  font-size: var(--fs-14); font-weight: var(--fw-medium); line-height: var(--lh-150); color: var(--color-gray-darken);
+  transition: color var(--transition), opacity var(--transition);
+  &:hover, &.is-hover { color: var(--color-dark); }
+  &.is-active { color: var(--color-red); }
+  &.is-disabled { opacity: 0.5; pointer-events: none; }
+  @media (max-width: 767px) { &:hover, &.is-hover { color: var(--color-gray-darken); } &.is-active { color: var(--color-red); } }
+}
+.toc-list { display: flex; flex-direction: column; gap: var(--sp-12); }
+.toc-list--items { gap: var(--sp-16); }
+
+// Зміст / Акордеон — мобільний зміст документа
+.toc-acc {
+  display: flex; flex-direction: column; width: 100%;
+  padding: var(--sp-16); background: var(--color-gray-lighter-1);
+  border: 1px solid var(--color-gray-light); border-radius: var(--r-16); overflow: hidden;
+  &__head {
+    display: flex; align-items: center; justify-content: space-between; width: 100%; text-align: left;
+    font-size: var(--fs-14); font-weight: var(--fw-semibold); line-height: var(--lh-auto); letter-spacing: var(--ls-caps);
+    text-transform: uppercase; color: var(--color-dark);
+    .icon { width: 20px; height: 20px; color: var(--color-gray); transition: transform var(--transition); }
+  }
+  &__body > .toc-list { padding-top: var(--sp-14); }
+  &.is-open &__head .icon { transform: rotate(180deg); }
+}
+
+// Зміст / Поточний розділ — закріплена панель (мобайл) + Зміст / Випадаючий
+.toc-current {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--sp-12); width: 100%; text-align: left;
+  padding: var(--sp-12); background: var(--color-white);
+  border-bottom: 1px solid var(--color-gray-light); box-shadow: var(--shadow-toc);
+  &__text { display: flex; flex-direction: column; gap: var(--sp-2); flex: 1 0 0; min-width: 1px; line-height: var(--lh-150); }
+  &__label { font-size: var(--fs-11); color: var(--color-gray); }
+  &__title { font-size: var(--fs-16); font-weight: var(--fw-medium); color: var(--color-red); }
+  .icon { width: 20px; height: 20px; color: var(--color-gray); transition: transform var(--transition); }
+  &.is-open .icon, .is-open > & .icon { transform: rotate(180deg); }
+}
+.toc-dropdown {
+  padding: var(--sp-16) var(--sp-16) var(--sp-20);
+  background: var(--color-white); border-radius: 0 0 var(--r-20) var(--r-20);
+}
+.toc-mobile {
+  position: relative; width: 100%;
+  .toc-dropdown { position: absolute; left: 0; right: 0; top: 100%; z-index: 5; box-shadow: var(--shadow-toc); }
+  &--static .toc-dropdown { position: static; }
+}

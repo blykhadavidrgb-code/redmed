@@ -1,0 +1,16 @@
+// Pagination (слайдер) — смужки 4px. Активна — червона.
+.slider-pag {
+  display: flex; align-items: center; gap: var(--sp-10); width: 200px; max-width: 100%;
+  &__item {
+    flex: 1 0 0; min-width: 1px; height: 4px; padding: 0;
+    border-radius: var(--r-round); background: var(--color-gray-light);
+    opacity: 0.6; cursor: pointer;
+    transition: background var(--transition), opacity var(--transition);
+    // Збільшена зона кліку
+    position: relative;
+    &::before { content: ''; position: absolute; inset: -8px 0; }
+    &:hover, &.is-hover { opacity: 1; }
+    &.is-active { background: var(--color-red); opacity: 1; }
+  }
+  &--wide { width: 100%; }
+}

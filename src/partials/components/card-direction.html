@@ -1,0 +1,10 @@
+{{!-- Напрям / Картка. Params: title (HTML дозволено: <b>, <span> для light), img, href, more (деф. «Детальніше»), class (is-hover) --}}
+<article class="card-direction {{class}}">
+  <span class="card-direction__plate" aria-hidden="true"></span>
+  <img class="card-direction__arcs" src="/src/assets/img/cards/direction-arcs.svg" alt="" aria-hidden="true" />
+  <div class="card-direction__media"><img class="card-direction__img" src="{{img}}" alt="" loading="lazy" /></div>
+  <div class="card-direction__content">
+    <h3 class="card-direction__title"><a href="{{#if href}}{{href}}{{else}}#{{/if}}">{{{title}}}</a></h3>
+    <span class="card-direction__more">{{#if more}}{{more}}{{else}}Детальніше{{/if}} {{{icon "arrow-up-right-18-thick"}}}<span class="card-direction__more-circle">{{{icon "arrow-up-right"}}}</span></span>
+  </div>
+</article>

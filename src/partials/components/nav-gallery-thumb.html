@@ -1,0 +1,2 @@
+{{!-- Галерея / Мініатюра (Figma 1987:55564). img, size: 100 | 64 | 52, state: is-hover | is-active | is-disabled --}}
+<button class="gallery-thumb{{#if size}}{{#unless (eq size "100")}} gallery-thumb--{{size}}{{/unless}}{{/if}}{{#if state}} {{state}}{{/if}}" type="button" aria-label="Фото"{{#if (eq state "is-disabled")}} disabled{{/if}}><img src="{{img}}" alt="" width="80" height="80" loading="lazy" /></button>

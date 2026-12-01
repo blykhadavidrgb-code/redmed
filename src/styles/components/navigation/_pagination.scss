@@ -1,0 +1,50 @@
+// Pagination / Mobile — стрілки, номери сторінок, «…», вибір кількості
+.pagination {
+  display: flex; align-items: center; gap: var(--sp-12);
+  &__pages { display: flex; align-items: center; gap: var(--sp-4); }
+
+  &__arrow, &__page {
+    display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    width: 34px; height: 34px; padding: var(--sp-2) var(--sp-10);
+    border: 1px solid transparent; border-radius: var(--r-36);
+    transition: color var(--transition), border-color var(--transition), opacity var(--transition);
+  }
+  &__arrow {
+    border-color: var(--color-gray-light); color: var(--color-dark);
+    .icon { width: 14px; height: 14px; transform: rotate(-90deg); }
+    &--prev .icon { transform: rotate(90deg); }
+    &:hover, &.is-hover { border-color: var(--color-gray-darken); }
+    &:active, &.is-active { border-color: var(--color-red); color: var(--color-red); }
+    &:disabled, &.is-disabled { opacity: 0.5; color: var(--color-gray); border-color: var(--color-gray-light); pointer-events: none; }
+  }
+  &__page {
+    font-size: var(--fs-14); font-weight: var(--fw-medium); line-height: var(--lh-120); color: var(--color-dark);
+    &:hover, &.is-hover { border-color: var(--color-gray-darken); }
+    &.is-active { border-color: var(--color-red); color: var(--color-red); font-size: var(--fs-12); }
+    &:disabled, &.is-disabled { color: var(--color-gray); pointer-events: none; }
+  }
+  &__dots {
+    display: flex; align-items: center; gap: var(--sp-3);
+    span { width: 2px; height: 2px; border-radius: var(--r-round); background: var(--color-dark); }
+  }
+}
+
+// Select / Small — «Показувати по: 16»
+.pagination-size {
+  display: flex; align-items: center; justify-content: center; gap: var(--sp-8);
+  font-size: var(--fs-14); line-height: var(--lh-120); color: var(--color-gray);
+  &__select {
+    position: relative; display: inline-flex; align-items: center; gap: var(--sp-8);
+    padding: var(--sp-4) var(--sp-12); border: 1px solid var(--color-gray-lighter-3); border-radius: var(--r-42);
+    font-size: var(--fs-12); font-weight: var(--fw-medium); line-height: var(--lh-120); color: var(--color-black);
+    transition: border-color var(--transition), color var(--transition), opacity var(--transition);
+    select { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+    .icon { width: 14px; height: 14px; color: var(--color-gray); transition: transform var(--transition), color var(--transition); }
+    &:hover, &.is-hover { border-color: var(--color-gray-darken); }
+    &:focus-within, &.is-active { border-color: var(--color-red); color: var(--color-red); .icon { color: var(--color-red); } }
+    &.is-disabled { opacity: 0.5; pointer-events: none; }
+  }
+}
+
+// Блок під каталогом: «Показати ще» + пагінація + кількість
+.pagination-block { display: flex; flex-direction: column; align-items: center; gap: var(--sp-16); padding-top: var(--sp-8); }

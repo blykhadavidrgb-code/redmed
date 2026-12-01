@@ -1,0 +1,10 @@
+{{!-- FAQ — питання-акордеон (Figma 548:6735). num, question, answer (HTML), state: is-hover | is-open | is-disabled, mobile=true --}}
+<div class="faq{{#if state}} {{state}}{{/if}}{{#if mobile}} is-mobile{{/if}}" data-accordion-item>
+  <button class="faq__head" type="button" data-accordion-trigger aria-expanded="{{#if (eq state "is-open")}}true{{else}}false{{/if}}"{{#if (eq state "is-disabled")}} disabled{{/if}}>
+    <span class="faq__q"><span class="faq__num">{{num}}.</span><span>{{question}}</span></span>
+    {{{icon "chevron-down-24"}}}
+  </button>
+  <div class="accordion__panel" data-accordion-panel{{#unless (eq state "is-open")}} hidden{{/unless}}>
+    <p class="faq__answer">{{{answer}}}</p>
+  </div>
+</div>

@@ -1,0 +1,23 @@
+// Акордеон: базова механіка (плавна висота керується JS) + «Акордеон / Заголовок»
+.accordion {
+  &__panel {
+    overflow: hidden;
+    transition: height 0.3s ease;
+    &[hidden] { display: block; height: 0; visibility: hidden; }
+  }
+}
+
+.accordion-head {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--sp-12); width: 100%; text-align: left;
+  font-size: var(--fs-16); font-weight: var(--fw-medium); line-height: var(--lh-120); color: var(--color-black);
+  transition: color var(--transition), opacity var(--transition);
+  .icon { flex-shrink: 0; width: 18px; height: 18px; color: var(--color-gray); transform: rotate(180deg); transition: transform var(--transition), color var(--transition); }
+  &:hover, &.is-hover { color: var(--color-red); .icon { color: var(--color-red); } }
+  &.is-open, [data-accordion-item].is-open > & { color: var(--color-black); .icon { color: var(--color-gray); transform: none; } }
+  &.is-disabled, &:disabled { opacity: 0.5; pointer-events: none; }
+}
+.accordion-list {
+  display: flex; flex-direction: column;
+  > [data-accordion-item] { padding: var(--sp-16) 0; border-bottom: 1px solid var(--color-gray-light); }
+  .accordion__inner { padding-top: var(--sp-12); font-size: var(--fs-14); line-height: var(--lh-150); color: var(--color-gray-darken); }
+}

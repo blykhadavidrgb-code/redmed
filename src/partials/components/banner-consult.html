@@ -1,0 +1,12 @@
+{{!-- Банер «Безкоштовна консультація» (темний, еритроцити). Кнопка відкриває модалку: modal="consult" --}}
+<div class="banner-consult">
+  <div class="banner-consult__bg" aria-hidden="true"></div>
+  <div class="banner-consult__icon-wrap" aria-hidden="true">
+    <div class="banner-consult__icon"><img src="/src/assets/img/banners/headset-glow.svg" alt="" width="50" height="53" /></div>
+  </div>
+  <div class="banner-consult__text">
+    <p class="banner-consult__title"><span>Безкоштовна консультація</span> щодо обладнання та матеріалів</p>
+    <p class="banner-consult__desc"><b>Допоможемо підібрати рішення</b> під задачі вашого закладу та <b>розрахуємо</b> вартість постачання</p>
+  </div>
+  <button class="banner-consult__btn banner-btn" type="button"{{#if modal}} data-modal-open="{{modal}}"{{/if}}>Залишити заявку</button>
+</div>

@@ -1,0 +1,2 @@
+{{!-- Tabs / Section — таб-пігулка секції (Figma 536:6409). label, id (для data-tab), state: is-hover | is-active | is-disabled --}}
+<button class="tabs-section__tab{{#if state}} {{state}}{{/if}}" type="button" role="tab"{{#if id}} data-tab="{{id}}"{{/if}} aria-selected="{{#if (eq state "is-active")}}true{{else}}false{{/if}}"{{#if (eq state "is-disabled")}} disabled{{/if}}>{{label}}</button>

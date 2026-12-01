@@ -1,0 +1,8 @@
+{{!-- Зона / Сегмент (Figma 2294:77451). ico (sol-stage-*), title, count; mobile=true; state: is-hover | is-active | is-disabled --}}
+<button class="sol-zone{{#if mobile}} sol-zone--mobile{{/if}}{{#if state}} {{state}}{{/if}}" type="button"{{#if (eq state "is-disabled")}} disabled{{/if}}>
+  <span class="sol-zone__circle">{{{icon ico}}}</span>
+  <span class="sol-zone__text">
+    <span class="sol-zone__title">{{title}}</span>
+    <span class="sol-zone__count">{{count}}</span>
+  </span>
+</button>

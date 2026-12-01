@@ -1,0 +1,187 @@
+// =====================================================
+// Теги і бейджі — Figma «Tag / Badge» 1765:26471, «Статус» 577:13277,
+// «Модель» 577:13299, «Клас ризику» 1825:47434, «Країна» 1825:47737
+// =====================================================
+
+// ---------- Tag (з крапкою) ----------
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-8);
+  padding: var(--sp-8) var(--sp-14);
+  border-radius: var(--r-round);
+  background: var(--color-blue-8);
+  font-size: var(--fs-small);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-tight);
+  color: var(--color-blue);
+  white-space: nowrap;
+
+  &__dot { flex-shrink: 0; display: block; color: inherit; }
+
+  // компактний без крапки (висота 25)
+  &--sm { padding: var(--sp-4) var(--sp-12); }
+
+  // Neutral / Red — великі (54 / 49), на мобайлі 38 / 37
+  &--neutral,
+  &--red {
+    gap: var(--sp-10);
+    padding: var(--sp-14) var(--sp-22) var(--sp-14) var(--sp-20);
+    font-size: var(--fs-text);
+    @media (max-width: 767px) {
+      gap: var(--sp-8);
+      padding: var(--sp-10) var(--sp-12);
+      font-size: var(--fs-caption-l);
+    }
+  }
+  &--neutral {
+    background: var(--color-white);
+    border: 1px solid var(--color-gray-light);
+    color: var(--color-dark);
+    font-weight: var(--fw-regular);
+    line-height: var(--lh-text);
+    @media (max-width: 767px) { line-height: var(--lh-tight); }
+    .tag__dot { color: var(--color-red); }
+  }
+  &--red {
+    background: var(--color-red-lighter-50);
+    border: 1px solid var(--color-red-border);
+    color: var(--color-red);
+  }
+}
+
+// ---------- Badge (рамка, 24px) ----------
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--sp-4) var(--sp-12);
+  border: 1px solid var(--color-blue-50);
+  border-radius: var(--r-round);
+  background: var(--color-blue-8);
+  font-size: var(--fs-caption-l);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-tight);
+  color: var(--color-blue);
+  white-space: nowrap;
+
+  &--regular { font-weight: var(--fw-regular); }
+
+  // Badge з іконкою (сірий, 22px)
+  &--icon {
+    gap: var(--sp-4);
+    padding: var(--sp-4) var(--sp-9) var(--sp-4) var(--sp-6);
+    border: 0;
+    background: var(--color-gray-lighter-2);
+    font-size: var(--fs-caption);
+    font-weight: var(--fw-regular);
+    color: var(--color-dark);
+  }
+
+  // Статус наявності («В наявності»)
+  &--status {
+    gap: var(--sp-6);
+    padding: var(--sp-6) var(--sp-12);
+    border-width: 0.5px;
+    font-size: var(--fs-caption);
+    .badge__dot { width: 4px; height: 4px; border-radius: 50%; background: currentColor; flex-shrink: 0; }
+  }
+}
+
+// ---------- Counter (кружок з числом) ----------
+.counter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--color-blue-50);
+  border-radius: var(--r-round);
+  background: var(--color-blue-8);
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-tight);
+  color: var(--color-blue);
+
+  &--sm {
+    width: 18px;
+    height: 18px;
+    border: 0;
+    font-size: var(--fs-micro-s);
+    line-height: 1;
+    @media (max-width: 767px) { font-size: var(--fs-micro); }
+  }
+
+  // Заливний лічильник поверх іконки (кошик у хедері / bottom nav)
+  &--fill {
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    padding: var(--sp-2);
+    border: 2px solid var(--color-white);
+    background: var(--color-blue);
+    color: var(--color-white);
+    font-size: var(--fs-micro-s);
+    line-height: 1;
+  }
+}
+
+// ---------- Модель (чип артикулу) ----------
+.model-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--sp-6) var(--sp-12);
+  border: 0.5px solid var(--color-gray-medium-2);
+  border-radius: var(--r-6);
+  background: var(--color-gray-lighter-4-20);
+  font-size: var(--fs-small);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-tight);
+  color: var(--color-gray-darkest);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color var(--transition), color var(--transition), background var(--transition), opacity var(--transition);
+
+  &:hover,
+  &.is-hover { color: var(--color-red); }
+
+  &.is-active { color: var(--color-red); background: var(--color-red-lighter-50); border-color: var(--color-red-50); }
+
+  &:disabled,
+  &.is-disabled { opacity: 0.5; pointer-events: none; }
+}
+
+// ---------- Клас ризику ----------
+.risk-class {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-8);
+  font-size: var(--fs-small);
+  line-height: var(--lh-tight);
+  color: var(--color-gray-darken);
+  white-space: nowrap;
+
+  &__value { font-weight: var(--fw-medium); color: var(--color-black); }
+
+  &--sm {
+    gap: var(--sp-6);
+    font-size: var(--fs-caption);
+    .risk-class__value { color: var(--color-gray-darkest); }
+  }
+}
+
+// ---------- Країна (прапор + назва) ----------
+.country {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-6);
+  font-size: var(--fs-small);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-text);
+  color: var(--color-black);
+  white-space: nowrap;
+
+  .icon { flex-shrink: 0; }
+
+  &--sm { font-size: var(--fs-caption); line-height: 1.4; }
+}

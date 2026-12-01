@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="22" height="16" viewBox="244 128 22 16" fill="none"><g>
+<g>
+<path d="M244 132C244 129.791 245.791 128 248 128H262C264.209 128 266 129.791 266 132V140C266 142.209 264.209 144 262 144H248C245.791 144 244 142.209 244 140V132Z" fill="#012169" />
+<rect x="243.324" y="125.529" width="31.2029" height="3.2" transform="rotate(36.0274 243.324 125.529)" fill="white" />
+<rect x="241.441" y="143.883" width="31.2029" height="3.2" transform="rotate(-36.0274 241.441 143.883)" fill="white" />
+<rect x="242.758" y="126.307" width="31.2029" height="1.28" transform="rotate(36.0274 242.758 126.307)" fill="#C8102E" />
+<rect x="242.008" y="144.658" width="31.2029" height="1.28" transform="rotate(-36.0274 242.008 144.658)" fill="#C8102E" />
+<rect x="244" y="133.439" width="22" height="5.12" fill="white" />
+<rect x="252.441" y="128" width="5.12" height="16" fill="white" />
+<rect x="244" y="134.561" width="22" height="2.88" fill="#C8102E" />
+<rect x="253.559" y="128" width="2.88" height="16" fill="#C8102E" />
+<path d="M248 144H262C264.209 144 266 142.209 266 140V132C266 129.791 264.209 128 262 128H248C245.791 128 244 129.791 244 132V140C244 142.209 245.791 144 248 144Z" stroke-width="2" stroke="black" stroke-opacity="0.08" />
+</g>
+</g>
+</svg>

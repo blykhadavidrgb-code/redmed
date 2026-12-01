@@ -1,0 +1,9 @@
+{{!-- Пагінація слайдера — 6 смужок (Figma 1868:45552). active: 1..6. Для реального слайдера смужки генерує JS у [data-slider-dots] --}}
+<div class="slider-pag" role="tablist" aria-label="Слайди">
+  <button class="slider-pag__item{{#if (eq active 1)}} is-active{{/if}}" type="button" aria-label="Слайд 1"></button>
+  <button class="slider-pag__item{{#if (eq active 2)}} is-active{{/if}}" type="button" aria-label="Слайд 2"></button>
+  <button class="slider-pag__item{{#if (eq active 3)}} is-active{{/if}}" type="button" aria-label="Слайд 3"></button>
+  <button class="slider-pag__item{{#if (eq active 4)}} is-active{{/if}}" type="button" aria-label="Слайд 4"></button>
+  <button class="slider-pag__item{{#if (eq active 5)}} is-active{{/if}}" type="button" aria-label="Слайд 5"></button>
+  <button class="slider-pag__item{{#if (eq active 6)}} is-active{{/if}}" type="button" aria-label="Слайд 6"></button>
+</div>

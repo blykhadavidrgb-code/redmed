@@ -1,0 +1,97 @@
+// Демо основ UI-кіту: кольори, типографіка, ефекти, відступи і радіуси (лише для ui-kit.html)
+.fnd {
+  &__subtitle {
+    font-size: var(--fs-20); font-weight: var(--fw-medium); line-height: var(--lh-120);
+    margin: var(--sp-32) 0 var(--sp-16);
+    &:first-of-type { margin-top: 0; }
+    &--l { font-size: var(--fs-28); margin-top: var(--sp-40); }
+  }
+  &__note {
+    font-size: var(--fs-12); line-height: var(--lh-150); color: var(--color-gray-dark);
+    li::before { content: '• '; }
+  }
+  code { font-size: var(--fs-11); color: var(--color-gray-dark); word-break: break-all; }
+}
+
+// ---------- Кольори ----------
+.fnd-swatches {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: var(--sp-24) var(--sp-16);
+  @media (max-width: 767px) { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-16) var(--sp-12); }
+}
+.fnd-swatch {
+  display: flex; flex-direction: column; gap: var(--sp-6); min-width: 0;
+  &__chip {
+    display: flex; align-items: center; justify-content: center; aspect-ratio: 1;
+    border: 1px solid var(--color-gray-light); border-radius: var(--r-8);
+    background: linear-gradient(var(--swatch), var(--swatch)), var(--color-white);
+    font-size: var(--fs-10); color: var(--color-dark); text-align: center; padding: var(--sp-4);
+  }
+  &--on-dark &__chip { color: var(--color-white); border-color: transparent; }
+  &__name { font-size: var(--fs-12); font-weight: var(--fw-medium); line-height: var(--lh-120); }
+}
+
+// ---------- Типографіка ----------
+.fnd-typo {
+  display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-80);
+  @media (max-width: 1023px) { grid-template-columns: 1fr; gap: var(--sp-48); }
+  &__col { min-width: 0; }
+  &__title { font-size: var(--fs-32); font-weight: var(--fw-regular); line-height: var(--lh-120); margin-bottom: var(--sp-28); }
+  &__role { margin-bottom: var(--sp-28); }
+  &__role-name {
+    font-size: var(--fs-13); color: var(--color-gray); padding-bottom: var(--sp-8);
+    border-bottom: 1px solid var(--color-gray-light);
+  }
+  &__row {
+    display: flex; align-items: center; justify-content: space-between; gap: var(--sp-24);
+    padding: var(--sp-11) 0 var(--sp-10); border-bottom: 1px solid var(--color-gray-light);
+    @media (max-width: 767px) { flex-direction: column; align-items: flex-start; gap: var(--sp-4); }
+  }
+  &__sample { min-width: 0; overflow-wrap: anywhere; }
+  &__meta {
+    flex-shrink: 0; display: flex; flex-direction: column; align-items: flex-end; gap: var(--sp-2);
+    font-size: var(--fs-12); color: var(--color-gray-dark); text-align: right;
+    @media (max-width: 767px) { align-items: flex-start; text-align: left; }
+  }
+}
+
+// ---------- Ефекти ----------
+.fnd-effects {
+  display: flex; flex-wrap: wrap; gap: var(--sp-32); padding: var(--sp-48);
+  background: var(--color-gray-lighter-2); border-radius: var(--r-16);
+  @media (max-width: 767px) { padding: var(--sp-20); gap: var(--sp-24); }
+}
+.fnd-effect {
+  display: flex; flex-direction: column; gap: var(--sp-12); width: 260px; max-width: 100%;
+  &__sample {
+    height: 150px; border-radius: var(--r-16); background: var(--color-white);
+    box-shadow: var(--fx-shadow); backdrop-filter: var(--fx-blur, none);
+  }
+  &__name { font-size: var(--fs-16); font-weight: var(--fw-semibold); }
+  &__desc { font-size: var(--fs-12); color: var(--color-gray-dark); }
+  &__blur { position: relative; height: 150px; }
+  &__blur-circle {
+    position: absolute; left: 0; top: 25px; width: 100px; height: 100px;
+    border-radius: var(--r-round); background: var(--color-red);
+  }
+  &__blur-plate {
+    position: absolute; left: 70px; top: 25px; right: 0; height: 100px; border-radius: var(--r-16);
+    background: var(--color-white-50); backdrop-filter: var(--fx-blur);
+  }
+}
+
+// ---------- Відступи і радіуси ----------
+.fnd-spacing {
+  display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--sp-28) var(--sp-24);
+  &__item { display: flex; flex-direction: column; align-items: center; gap: var(--sp-8); }
+  &__bar { display: block; width: var(--sp); height: 40px; background: var(--color-red-50); }
+  &__label { font-size: var(--fs-12); font-weight: var(--fw-medium); white-space: nowrap; }
+}
+.fnd-radius {
+  display: flex; flex-wrap: wrap; gap: var(--sp-28) var(--sp-24);
+  &__item { display: flex; flex-direction: column; align-items: center; gap: var(--sp-8); }
+  &__box {
+    display: block; width: 96px; height: 96px; border-radius: var(--r);
+    background: var(--color-gray-lighter-2); border: 1px solid var(--color-gray-light);
+  }
+  &__label { font-size: var(--fs-12); font-weight: var(--fw-medium); }
+}

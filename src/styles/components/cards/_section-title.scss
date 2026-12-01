@@ -1,0 +1,19 @@
+// Документи / Заголовок розділу (1831:46479)
+.card-section-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--sp-4) var(--sp-8);
+  line-height: var(--lh-tight);
+
+  &__title {
+    font-size: var(--fs-h6);
+    font-weight: var(--fw-medium);
+    color: var(--color-gray-darkest);
+  }
+
+  &__note {
+    font-size: var(--fs-caption);
+    color: var(--color-gray);
+  }
+}

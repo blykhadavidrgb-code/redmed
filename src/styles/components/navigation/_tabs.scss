@@ -1,0 +1,41 @@
+// Tabs / Product — таби картки товару (текст + підкреслення)
+.tabs-product {
+  display: flex; gap: var(--sp-24); overflow-x: auto; scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+  &__tab {
+    display: flex; flex-direction: column; align-items: center; gap: var(--sp-8); flex-shrink: 0;
+    padding-top: var(--sp-6);
+    font-size: var(--fs-16); line-height: var(--lh-120); color: var(--color-gray-darken); white-space: nowrap;
+    transition: color var(--transition), opacity var(--transition);
+    &::after {
+      content: ''; display: block; width: 100%; height: 2px;
+      border-radius: var(--r-24) var(--r-24) 0 0; background: transparent; transition: background var(--transition);
+    }
+  }
+  &__label { padding: 0 var(--sp-16); }
+  &__tab:hover, &__tab.is-hover { color: var(--color-red); &::after { background: var(--color-gray-light); } }
+  &__tab.is-active { color: var(--color-red); font-weight: var(--fw-medium); &::after { background: var(--color-red); } }
+  &__tab:disabled, &__tab.is-disabled { opacity: 0.5; color: var(--color-gray-darken); pointer-events: none; &::after { background: transparent; } }
+}
+
+// Tabs / Section — таби секції (пігулки)
+.tabs-section {
+  display: flex; flex-wrap: wrap; gap: var(--sp-12);
+  &__tab {
+    display: inline-flex; align-items: center; flex-shrink: 0;
+    padding: var(--sp-14) var(--sp-22); border: 1px solid var(--color-gray-light); border-radius: var(--r-100);
+    font-size: var(--fs-16); font-weight: var(--fw-medium); line-height: var(--lh-120); color: var(--color-dark); white-space: nowrap;
+    transition: color var(--transition), background var(--transition), border-color var(--transition), opacity var(--transition);
+    &:hover, &.is-hover { border-color: var(--color-gray); }
+    &.is-active { background: var(--color-red); border-color: var(--color-red); color: var(--color-white); }
+    &:disabled, &.is-disabled { opacity: 0.5; pointer-events: none; }
+  }
+  @media (max-width: 767px) {
+    flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none;
+    margin: 0 calc(var(--gutter) * -1); padding: 0 var(--gutter);
+    &::-webkit-scrollbar { display: none; }
+  }
+}
+
+// Панелі табів
+[data-tab-panel][hidden] { display: none; }

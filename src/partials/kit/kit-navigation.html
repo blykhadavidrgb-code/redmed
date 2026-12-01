@@ -1,1 +1,387 @@
 <!-- kit-navigation: демо компонентів групи navigation -->
+
+<!-- ===== Стрілки слайдера ===== -->
+<div class="kit-block">
+  <h3 class="kit-block__title">Стрілки слайдера · Navigation</h3>
+  <p class="kit-block__desc">.slider-arrow.slider-arrow--prev / --next · партіал nav-slider-arrow (dir, state) · Figma 1873:45454</p>
+  <div class="kit-states">
+    <span class="kit-states__label">Default</span><span class="kit-states__label">Hover</span><span class="kit-states__label">Active</span><span class="kit-states__label">Disabled</span>
+    <div class="kit-row">{{> nav-slider-arrow dir="prev"}}{{> nav-slider-arrow dir="next"}}</div>
+    <div class="kit-row">{{> nav-slider-arrow dir="prev" state="is-hover"}}{{> nav-slider-arrow dir="next" state="is-hover"}}</div>
+    <div class="kit-row">{{> nav-slider-arrow dir="prev" state="is-active"}}{{> nav-slider-arrow dir="next" state="is-active"}}</div>
+    <div class="kit-row">{{> nav-slider-arrow dir="prev" state="is-disabled"}}{{> nav-slider-arrow dir="next" state="is-disabled"}}</div>
+  </div>
+</div>
+
+<!-- ===== Пагінація слайдера ===== -->
+<div class="kit-block">
+  <h3 class="kit-block__title">Пагінація слайдера · Pagination</h3>
+  <p class="kit-block__desc">.slider-pag &gt; .slider-pag__item.is-active · партіал nav-slider-pag (active=1..6) · у [data-slider-dots] смужки генерує JS · Figma 1868:45553</p>
+  <div class="kit-nav-demo__grid kit-nav-demo__grid--3">
+    <div class="kit-nav-demo__cell"><span class="kit-nav-demo__label">Активний слайд 1</span>{{> nav-slider-pag active=1}}</div>
+    <div class="kit-nav-demo__cell"><span class="kit-nav-demo__label">Активний слайд 2</span>{{> nav-slider-pag active=2}}</div>
+    <div class="kit-nav-demo__cell"><span class="kit-nav-demo__label">Активний слайд 3</span>{{> nav-slider-pag active=3}}</div>
+    <div class="kit-nav-demo__cell"><span class="kit-nav-demo__label">Активний слайд 4</span>{{> nav-slider-pag active=4}}</div>
+    <div class="kit-nav-demo__cell"><span class="kit-nav-demo__label">Активний слайд 5</span>{{> nav-slider-pag active=5}}</div>
+    <div class="kit-nav-demo__cell"><span class="kit-nav-demo__label">Активний слайд 6</span>{{> nav-slider-pag active=6}}</div>
+  </div>
+</div>
+
+<!-- ===== Живий слайдер ===== -->
+<div class="kit-block">
+  <h3 class="kit-block__title">Слайдер (data-slider)</h3>
+  <p class="kit-block__desc">scroll-snap + свайп, стрілки [data-slider-prev]/[data-slider-next], смужки [data-slider-dots]. Кількість на екрані — CSS-змінна --slider-per-view (3 / 2 / 1.15)</p>
+  <div class="slider" data-slider>
+    <div class="slider__track" data-slider-track tabindex="0" aria-label="Демо-слайдер">
+      <div class="slider__slide"><div class="kit-nav-demo__slide">Слайд 1</div></div>
+      <div class="slider__slide"><div class="kit-nav-demo__slide">Слайд 2</div></div>
+      <div class="slider__slide"><div class="kit-nav-demo__slide">Слайд 3</div></div>
+      <div class="slider__slide"><div class="kit-nav-demo__slide">Слайд 4</div></div>
+      <div class="slider__slide"><div class="kit-nav-demo__slide">Слайд 5</div></div>
+      <div class="slider__slide"><div class="kit-nav-demo__slide">Слайд 6</div></div>
+      <div class="slider__slide"><div class="kit-nav-demo__slide">Слайд 7</div></div>
+      <div class="slider__slide"><div class="kit-nav-demo__slide">Слайд 8</div></div>
+    </div>
+    <div class="slider__footer">
+      <div class="slider__dots" data-slider-dots></div>
+      <div class="slider-arrows">{{> nav-slider-arrow dir="prev"}}{{> nav-slider-arrow dir="next"}}</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Пагінація сторінок ===== -->
+<div class="kit-block">
+  <h3 class="kit-block__title">Пагінація сторінок · Pagination / Arrow, Page, Mobile</h3>
+  <p class="kit-block__desc">.pagination, __arrow(--prev/--next), __page, __dots · .pagination-size (Select / Small) · партіали nav-pagination, nav-pagination-size · Figma 1902:45149, 1769:39526</p>
+  <div class="kit-states">
+    <span class="kit-states__label">Default</span><span class="kit-states__label">Hover</span><span class="kit-states__label">Active</span><span class="kit-states__label">Disabled</span>
+    <div class="kit-row"><span class="pagination__arrow pagination__arrow--prev">{{{icon "chevron-down-14"}}}</span><span class="pagination__arrow">{{{icon "chevron-down-14"}}}</span></div>
+    <div class="kit-row"><span class="pagination__arrow pagination__arrow--prev is-hover">{{{icon "chevron-down-14"}}}</span><span class="pagination__arrow is-hover">{{{icon "chevron-down-14"}}}</span></div>
+    <div class="kit-row"><span class="pagination__arrow pagination__arrow--prev is-active">{{{icon "chevron-down-14"}}}</span><span class="pagination__arrow is-active">{{{icon "chevron-down-14"}}}</span></div>
+    <div class="kit-row"><span class="pagination__arrow pagination__arrow--prev is-disabled">{{{icon "chevron-down-14"}}}</span><span class="pagination__arrow is-disabled">{{{icon "chevron-down-14"}}}</span></div>
+    <div class="kit-row"><span class="pagination__page">1</span></div>
+    <div class="kit-row"><span class="pagination__page is-hover">1</span></div>
+    <div class="kit-row"><span class="pagination__page is-active">1</span></div>
+    <div class="kit-row"><span class="pagination__page is-disabled">1</span></div>
+    <div class="kit-row">{{> nav-pagination-size}}</div>
+    <div class="kit-row">{{> nav-pagination-size state="is-hover"}}</div>
+    <div class="kit-row">{{> nav-pagination-size state="is-active"}}</div>
+    <div class="kit-row">{{> nav-pagination-size state="is-disabled"}}</div>
+  </div>
+  <p class="kit-nav-demo__sub">Pagination / Dots — блок під списком</p>
+  <div class="kit-nav-demo__mobile pagination-block">
+    {{> nav-pagination}}
+    {{> nav-pagination-size label=true}}
+  </div>
+</div>
+
+<!-- ===== Таби ===== -->
+<div class="kit-block">
+  <h3 class="kit-block__title">Таби картки товару · Tabs / Product</h3>
+  <p class="kit-block__desc">.tabs-product &gt; .tabs-product__tab · партіал tabs-product-tab (label, id, state) · Figma 1873:45476</p>
+  <div class="kit-states">
+    <span class="kit-states__label">Default</span><span class="kit-states__label">Hover</span><span class="kit-states__label">Active</span><span class="kit-states__label">Disabled</span>
+    <div class="tabs-product">{{> tabs-product-tab label="Опис"}}</div>
+    <div class="tabs-product">{{> tabs-product-tab label="Опис" state="is-hover"}}</div>
+    <div class="tabs-product">{{> tabs-product-tab label="Опис" state="is-active"}}</div>
+    <div class="tabs-product">{{> tabs-product-tab label="Опис" state="is-disabled"}}</div>
+  </div>
+  <p class="kit-nav-demo__sub">Живі таби (data-tabs)</p>
+  <div data-tabs>
+    <div class="tabs-product" role="tablist">
+      {{> tabs-product-tab label="Опис" id="p-desc" state="is-active"}}
+      {{> tabs-product-tab label="Характеристики" id="p-spec"}}
+      {{> tabs-product-tab label="Документи" id="p-docs"}}
+      {{> tabs-product-tab label="Відгуки" id="p-rev" state="is-disabled"}}
+    </div>
+    <div class="kit-nav-demo__section" data-tab-panel="p-desc" role="tabpanel">Опис товару — перша вкладка.</div>
+    <div class="kit-nav-demo__section" data-tab-panel="p-spec" role="tabpanel" hidden>Технічні характеристики.</div>
+    <div class="kit-nav-demo__section" data-tab-panel="p-docs" role="tabpanel" hidden>Інструкції та сертифікати.</div>
+  </div>
+</div>
+
+<div class="kit-block">
+  <h3 class="kit-block__title">Таби секції · Tabs / Section</h3>
+  <p class="kit-block__desc">.tabs-section &gt; .tabs-section__tab · партіал tabs-section-tab · на мобайлі — горизонтальний скрол · Figma 1870:45444</p>
+  <div class="kit-states">
+    <span class="kit-states__label">Default</span><span class="kit-states__label">Hover</span><span class="kit-states__label">Active</span><span class="kit-states__label">Disabled</span>
+    <div>{{> tabs-section-tab label="Відеовідгуки"}}</div>
+    <div>{{> tabs-section-tab label="Відеовідгуки" state="is-hover"}}</div>
+    <div>{{> tabs-section-tab label="Відеовідгуки" state="is-active"}}</div>
+    <div>{{> tabs-section-tab label="Відеовідгуки" state="is-disabled"}}</div>
+  </div>
+  <p class="kit-nav-demo__sub">Живі таби (data-tabs)</p>
+  <div data-tabs>
+    <div class="tabs-section" role="tablist">
+      {{> tabs-section-tab label="Відгуки" id="s-rev" state="is-active"}}
+      {{> tabs-section-tab label="Відеовідгуки" id="s-video"}}
+      {{> tabs-section-tab label="Листи подяки" id="s-letters"}}
+    </div>
+    <div class="kit-nav-demo__section" data-tab-panel="s-rev" role="tabpanel">Текстові відгуки.</div>
+    <div class="kit-nav-demo__section" data-tab-panel="s-video" role="tabpanel" hidden>Відеовідгуки.</div>
+    <div class="kit-nav-demo__section" data-tab-panel="s-letters" role="tabpanel" hidden>Листи подяки.</div>
+  </div>
+</div>
+
+<!-- ===== Пункт меню ===== -->
+<div class="kit-block">
+  <h3 class="kit-block__title">Пункт меню · Пункт меню</h3>
+  <p class="kit-block__desc">.menu-item (з шевроном — &lt;button aria-expanded&gt;, .is-open повертає шеврон) · партіал menu-item (label, arrow, state) · Figma 1870:45340</p>
+  <div class="kit-states">
+    <span class="kit-states__label">Default</span><span class="kit-states__label">Hover</span><span class="kit-states__label">Active / Open</span><span class="kit-states__label">Disabled</span>
+    <div>{{> menu-item label="Про компанію"}}</div>
+    <div>{{> menu-item label="Про компанію" state="is-hover"}}</div>
+    <div>{{> menu-item label="Про компанію" state="is-active"}}</div>
+    <div>{{> menu-item label="Про компанію" state="is-disabled"}}</div>
+    <div>{{> menu-item label="Про компанію" arrow=true}}</div>
+    <div>{{> menu-item label="Про компанію" arrow=true state="is-hover"}}</div>
+    <div>{{> menu-item label="Про компанію" arrow=true state="is-open"}}</div>
+    <div>{{> menu-item label="Про компанію" arrow=true state="is-disabled"}}</div>
+  </div>
+</div>
+
+<!-- ===== Категорія ===== -->
+<div class="kit-block">
+  <h3 class="kit-block__title">Категорія (тег статті) · Категорія</h3>
+  <p class="kit-block__desc">.category-tag — біла 80% пігулка поверх фото · партіал menu-category-tag · Figma 1873:45418</p>
+  <div class="kit-nav-demo__bg">{{> menu-category-tag label="Спеціалісту"}}{{> menu-category-tag label="Стаття"}}{{> menu-category-tag label="Донору"}}</div>
+</div>
+
+<!-- ===== Мега-меню: Напрям / Меню ===== -->
+<div class="kit-block">
+  <h3 class="kit-block__title">Напрям у меню каталогу · Напрям / Меню</h3>
+  <p class="kit-block__desc">.dir-card (фото + назва + опис, &lt;b&gt; — виділення) · партіал menu-dir-card (title, desc, img, state, mobile) · .is-mobile — примусово мобільний вигляд · Figma 1978:49582</p>
+  <div class="kit-nav-demo__grid kit-nav-demo__grid--3">
+    <div class="kit-nav-demo__cell"><span class="kit-nav-demo__label">Default</span>{{> menu-dir-card title="Холодильне обладнання" desc="<b>Холодильники</b> й <b>морозильники</b><br>для крові та реагентів" img="/src/assets/img/menu/dir-refrigeration.png"}}</div>
+    <div class="kit-nav-demo__cell"><span class="kit-nav-demo__label">Hover</span>{{> menu-dir-card title="Обладнання для служби крові" desc="Техніка для <b>заготівлі</b>, <b>обробки</b><br>та <b>зберігання</b> компонентів крові" img="/src/assets/img/menu/dir-blood-service.png" state="is-hover"}}</div>
+    <div class="kit-nav-demo__cell"><span class="kit-nav-demo__label">Active</span>{{> menu-dir-card title="Обладнання для служби крові" desc="Техніка для <b>заготівлі</b>, <b>обробки</b><br>та <b>зберігання</b> компонентів крові" img="/src/assets/img/menu/dir-blood-service.png" state="is-active"}}</div>
+    <div class="kit-nav-demo__cell"><span class="kit-nav-demo__label">Disabled</span>{{> menu-dir-card title="Холодильне обладнання" desc="<b>Холодильники</b> й <b>морозильники</b><br>для крові та реагентів" img="/src/assets/img/menu/dir-refrigeration.png" state="is-disabled"}}</div>
+  </div>
+  <p class="kit-nav-demo__sub">Mobile</p>
+  <div class="kit-nav-demo__grid kit-nav-demo__grid--3">
+    <div class="kit-nav-demo__cell kit-nav-demo__mobile"><span class="kit-nav-demo__label">Default</span>{{> menu-dir-card title="Холодильне обладнання" desc="<b>Холодильники</b> й <b>морозильники</b> для крові та реагентів" img="/src/assets/img/menu/dir-refrigeration.png" mobile=true}}</div>
+    <div class="kit-nav-demo__cell kit-nav-demo__mobile"><span class="kit-nav-demo__label">Active</span>{{> menu-dir-card title="Холодильне обладнання" desc="<b>Холодильники</b> й <b>морозильники</b> для крові та реагентів" img="/src/assets/img/menu/dir-refrigeration.png" mobile=true state="is-active"}}</div>
+    <div class="kit-nav-demo__cell kit-nav-demo__mobile"><span class="kit-nav-demo__label">Disabled</span>{{> menu-dir-card title="Холодильне обладнання" desc="<b>Холодильники</b> й <b>морозильники</b> для крові та реагентів" img="/src/assets/img/menu/dir-refrigeration.png" mobile=true state="is-disabled"}}</div>
+  </div>
+</div>
+
+<!-- ===== Напрям / Пункт ===== -->
+<div class="kit-block">
+  <h3 class="kit-block__title">Напрям у меню (лише назва) · Напрям / Пункт</h3>
+  <p class="kit-block__desc">.dir-link · партіал menu-dir-link (title, state, mobile) · Figma 1980:49922</p>
+  <div class="kit-nav-demo__grid kit-nav-demo__grid--3">
+    <div class="kit-nav-demo__cell"><span class="kit-nav-demo__label">Default</span>{{> menu-dir-link title="Обладнання для служби крові"}}</div>
+    <div class="kit-nav-demo__cell"><span class="kit-nav-demo__label">Hover</span>{{> menu-dir-link title="Обладнання для служби крові" state="is-hover"}}</div>
+    <div class="kit-nav-demo__cell"><span class="kit-nav-demo__label">Active</span>{{> menu-dir-link title="Обладнання для служби крові" state="is-active"}}</div>
+    <div class="kit-nav-demo__cell"><span class="kit-nav-demo__label">Disabled</span>{{> menu-dir-link title="Обладнання для служби крові" state="is-disabled"}}</div>
+  </div>
+  <p class="kit-nav-demo__sub">Mobile</p>
+  <div class="kit-nav-demo__grid kit-nav-demo__grid--3">
+    <div class="kit-nav-demo__cell kit-nav-demo__mobile"><span class="kit-nav-demo__label">Default</span>{{> menu-dir-link title="Обладнання для служби крові" mobile=true}}</div>
+    <div class="kit-nav-demo__cell kit-nav-demo__mobile"><span class="kit-nav-demo__label">Active</span>{{> menu-dir-link title="Обладнання для служби крові" mobile=true state="is-active"}}</div>
+    <div class="kit-nav-demo__cell kit-nav-demo__mobile"><span class="kit-nav-demo__label">Disabled</span>{{> menu-dir-link title="Обладнання для служби крові" mobile=true state="is-disabled"}}</div>
+  </div>
+</div>
+
+<!-- ===== Послуга / Меню ===== -->
+<div class="kit-block">
+  <h3 class="kit-block__title">Послуги й сервіс у меню · Послуга / Меню</h3>
+  <p class="kit-block__desc">.service-card · партіал menu-service-card (title, desc, img, state, mobile) · Figma 1980:50630</p>
+  <div class="kit-nav-demo__grid kit-nav-demo__grid--3">
+    <div class="kit-nav-demo__cell"><span class="kit-nav-demo__label">Default</span>{{> menu-service-card title="Сервіс" desc="<b>Консультації з підбору обладнання,</b><br>доставка та супровід постачання" img="/src/assets/img/menu/service-consult.jpg"}}</div>
+    <div class="kit-nav-demo__cell"><span class="kit-nav-demo__label">Hover</span>{{> menu-service-card title="Сервіс" desc="<b>Монтаж</b>, <b>налаштування</b> та <b>технічне</b><br><b>обслуговування</b> медичного обладнання" img="/src/assets/img/menu/service-maintenance.jpg" state="is-hover"}}</div>
+    <div class="kit-nav-demo__cell"><span class="kit-nav-demo__label">Active</span>{{> menu-service-card title="Сервіс" desc="<b>Монтаж</b>, <b>налаштування</b> та <b>технічне</b><br><b>обслуговування</b> медичного обладнання" img="/src/assets/img/menu/service-maintenance.jpg" state="is-active"}}</div>
+    <div class="kit-nav-demo__cell"><span class="kit-nav-demo__label">Disabled</span>{{> menu-service-card title="Сервіс" desc="<b>Консультації з підбору обладнання,</b><br>доставка та супровід постачання" img="/src/assets/img/menu/service-consult.jpg" state="is-disabled"}}</div>
+  </div>
+  <p class="kit-nav-demo__sub">Mobile</p>
+  <div class="kit-nav-demo__grid kit-nav-demo__grid--3">
+    <div class="kit-nav-demo__cell kit-nav-demo__mobile"><span class="kit-nav-demo__label">Default</span>{{> menu-service-card title="Сервіс" desc="<b>Монтаж</b>, <b>налаштування</b> та <b>технічне</b> <b>обслуговування</b> медичного обладнання" img="/src/assets/img/menu/service-maintenance.jpg" mobile=true}}</div>
+    <div class="kit-nav-demo__cell kit-nav-demo__mobile"><span class="kit-nav-demo__label">Active</span>{{> menu-service-card title="Сервіс" desc="<b>Монтаж</b>, <b>налаштування</b> та <b>технічне</b> <b>обслуговування</b> медичного обладнання" img="/src/assets/img/menu/service-maintenance.jpg" mobile=true state="is-active"}}</div>
+    <div class="kit-nav-demo__cell kit-nav-demo__mobile"><span class="kit-nav-demo__label">Disabled</span>{{> menu-service-card title="Сервіс" desc="<b>Монтаж</b>, <b>налаштування</b> та <b>технічне</b> <b>обслуговування</b> медичного обладнання" img="/src/assets/img/menu/service-maintenance.jpg" mobile=true state="is-disabled"}}</div>
+  </div>
+</div>
+
+<!-- ===== Медіа ===== -->
+<div class="kit-block">
+  <h3 class="kit-block__title">Іконки розділів медіа · Icon / Медіа</h3>
+  <p class="kit-block__desc">.media-icon (--24 / --34) · двоколірні іконки — вставка з keep=true · Figma 1981:50328</p>
+  <div class="kit-row">
+    <span class="media-icon">{{{icon "media-news-24" keep=true}}}</span>
+    <span class="media-icon">{{{icon "media-articles-24" keep=true}}}</span>
+    <span class="media-icon">{{{icon "media-donor-24" keep=true}}}</span>
+    <span class="media-icon">{{{icon "media-specialist-24" keep=true}}}</span>
+    <span class="media-icon media-icon--34">{{{icon "media-news-34" keep=true}}}</span>
+    <span class="media-icon media-icon--34">{{{icon "media-articles-34" keep=true}}}</span>
+    <span class="media-icon media-icon--34">{{{icon "media-donor-34" keep=true}}}</span>
+    <span class="media-icon media-icon--34">{{{icon "media-specialist-34" keep=true}}}</span>
+  </div>
+</div>
+
+<div class="kit-block">
+  <h3 class="kit-block__title">Розділи медіа в меню · Медіа / Розділ</h3>
+  <p class="kit-block__desc">.media-section · партіал menu-media-section (type: news | articles | donor | specialist, title, desc, state, mobile) · Figma 1981:50449</p>
+  <div class="kit-nav-demo__grid">
+    <div class="kit-nav-demo__cell"><span class="kit-nav-demo__label">Default</span>{{> menu-media-section type="donor" title="Донору" desc="Інформація <b>для донорів крові:</b><br>процес здачі та часті запитання"}}</div>
+    <div class="kit-nav-demo__cell"><span class="kit-nav-demo__label">Hover</span>{{> menu-media-section type="news" title="Новини" desc="<b>Останні новини компанії,</b><br>галузі та участь у виставках" state="is-hover"}}</div>
+    <div class="kit-nav-demo__cell"><span class="kit-nav-demo__label">Active</span>{{> menu-media-section type="news" title="Новини" desc="<b>Останні новини компанії,</b><br>галузі та участь у виставках" state="is-active"}}</div>
+    <div class="kit-nav-demo__cell"><span class="kit-nav-demo__label">Disabled</span>{{> menu-media-section type="donor" title="Донору" desc="Інформація <b>для донорів крові:</b><br>процес здачі та часті запитання" state="is-disabled"}}</div>
+  </div>
+  <p class="kit-nav-demo__sub">Mobile</p>
+  <div class="kit-nav-demo__grid kit-nav-demo__grid--3">
+    <div class="kit-nav-demo__cell kit-nav-demo__mobile"><span class="kit-nav-demo__label">Default</span>{{> menu-media-section type="news" title="Новини" desc="<b>Останні новини компанії,</b><br>галузі та участь у виставках" mobile=true}}</div>
+    <div class="kit-nav-demo__cell kit-nav-demo__mobile"><span class="kit-nav-demo__label">Active</span>{{> menu-media-section type="news" title="Новини" desc="<b>Останні новини компанії,</b><br>галузі та участь у виставках" mobile=true state="is-active"}}</div>
+    <div class="kit-nav-demo__cell kit-nav-demo__mobile"><span class="kit-nav-demo__label">Disabled</span>{{> menu-media-section type="news" title="Новини" desc="<b>Останні новини компанії,</b><br>галузі та участь у виставках" mobile=true state="is-disabled"}}</div>
+  </div>
+</div>
+
+<!-- ===== Меню / Пункт з описом ===== -->
+<div class="kit-block">
+  <h3 class="kit-block__title">Пункт меню з описом · Меню / Пункт з описом</h3>
+  <p class="kit-block__desc">.menu-desc · партіал menu-desc (title, desc, state, mobile) · Figma 2122:61648</p>
+  <div class="kit-nav-demo__grid">
+    <div class="kit-nav-demo__cell"><span class="kit-nav-demo__label">Default</span>{{> menu-desc title="Про компанію" desc="Історія, команда та сертифікати"}}</div>
+    <div class="kit-nav-demo__cell"><span class="kit-nav-demo__label">Hover / Active</span>{{> menu-desc title="Про компанію" desc="Історія, команда та сертифікати" state="is-hover"}}</div>
+    <div class="kit-nav-demo__cell kit-nav-demo__mobile"><span class="kit-nav-demo__label">Mobile · Default</span>{{> menu-desc title="Про компанію" desc="Історія, команда та сертифікати" mobile=true}}</div>
+    <div class="kit-nav-demo__cell kit-nav-demo__mobile"><span class="kit-nav-demo__label">Mobile · Active</span>{{> menu-desc title="Про компанію" desc="Історія, команда та сертифікати" mobile=true state="is-active"}}</div>
+  </div>
+</div>
+
+<!-- ===== Мега-меню: зібрані панелі ===== -->
+<div class="kit-block">
+  <h3 class="kit-block__title">Мега-меню · складання з блоків</h3>
+  <p class="kit-block__desc">.menu-panel &gt; .menu-panel__grid (3 колонки; --2 — дві) — контейнер випадаючого меню хедера</p>
+  <div class="kit-nav-demo__stage">
+    <div class="menu-panel">
+      <div class="menu-panel__grid">
+        {{> menu-dir-card title="Обладнання для служби крові" desc="Техніка для <b>заготівлі</b>, <b>обробки</b><br>та <b>зберігання</b> компонентів крові" img="/src/assets/img/menu/dir-blood-service.png"}}
+        {{> menu-dir-card title="Холодильне обладнання" desc="<b>Холодильники</b> й <b>морозильники</b><br>для крові та реагентів" img="/src/assets/img/menu/dir-refrigeration.png"}}
+        {{> menu-dir-card title="Обладнання для служби крові" desc="Техніка для <b>заготівлі</b>, <b>обробки</b><br>та <b>зберігання</b> компонентів крові" img="/src/assets/img/menu/dir-blood-service.png"}}
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Зміст ===== -->
+<div class="kit-block">
+  <h3 class="kit-block__title">Пункт змісту статті · Зміст / Пункт</h3>
+  <p class="kit-block__desc">.toc-item · партіал toc-item (label, href, state) · Figma 1992:56873</p>
+  <div class="kit-states">
+    <span class="kit-states__label">Default</span><span class="kit-states__label">Hover</span><span class="kit-states__label">Active</span><span class="kit-states__label">Disabled</span>
+    <div>{{> toc-item label="Інтегровані компоненти"}}</div>
+    <div>{{> toc-item label="Інтегровані компоненти" state="is-hover"}}</div>
+    <div>{{> toc-item label="Інтегровані компоненти" state="is-active"}}</div>
+    <div>{{> toc-item label="Інтегровані компоненти" state="is-disabled"}}</div>
+  </div>
+</div>
+
+<div class="kit-block">
+  <h3 class="kit-block__title">Розділ змісту (умови, політика) · Зміст / Розділ</h3>
+  <p class="kit-block__desc">.toc-section · партіал toc-section (label, href, state) · Figma 1992:57415</p>
+  <div class="kit-states">
+    <span class="kit-states__label">Default</span><span class="kit-states__label">Hover</span><span class="kit-states__label">Active</span><span class="kit-states__label">Disabled</span>
+    <div>{{> toc-section label="2. Умови продажу та оплати"}}</div>
+    <div>{{> toc-section label="2. Умови продажу та оплати" state="is-hover"}}</div>
+    <div>{{> toc-section label="2. Умови продажу та оплати" state="is-active"}}</div>
+    <div>{{> toc-section label="2. Умови продажу та оплати" state="is-disabled"}}</div>
+  </div>
+</div>
+
+<div class="kit-block">
+  <h3 class="kit-block__title">Зміст документа, мобайл · Зміст / Акордеон, Поточний розділ, Випадаючий</h3>
+  <p class="kit-block__desc">.toc-acc (партіал toc-accordion) · .toc-mobile &gt; .toc-current + .toc-dropdown (партіал toc-current) · відкриваються через data-accordion-item · Figma 1993:56850, 1993:56982, 1993:57000</p>
+  <div class="kit-nav-demo__grid kit-nav-demo__grid--3">
+    <div class="kit-nav-demo__cell kit-nav-demo__mobile"><span class="kit-nav-demo__label">Акордеон · закритий (клікабельний)</span>
+      {{#> toc-accordion}}<div class="toc-list">{{> toc-section label="1. Вступна інформація" state="is-active"}}{{> toc-section label="2. Умови продажу та оплати"}}{{> toc-section label="3. Мінімальне замовлення"}}{{> toc-section label="4. Умови постачання та оплата"}}</div>{{/toc-accordion}}
+    </div>
+    <div class="kit-nav-demo__cell kit-nav-demo__mobile"><span class="kit-nav-demo__label">Акордеон · відкритий</span>
+      {{#> toc-accordion open=true}}<div class="toc-list">{{> toc-section label="1. Вступна інформація" state="is-active"}}{{> toc-section label="2. Умови продажу та оплати"}}{{> toc-section label="3. Мінімальне замовлення"}}{{> toc-section label="4. Умови постачання та оплата"}}{{> toc-section label="5. Підключення обладнання та Сервісне обслуговування"}}{{> toc-section label="6. Терміни постачання"}}{{> toc-section label="7. Пакування товару"}}{{> toc-section label="8. Страхування товару"}}</div>{{/toc-accordion}}
+    </div>
+    <div class="kit-nav-demo__cell kit-nav-demo__mobile"><span class="kit-nav-demo__label">Поточний розділ · відкритий + випадаючий</span>
+      <div class="kit-nav-demo__stage">
+      {{#> toc-current title="4. Умови постачання та оплата" open=true static=true}}<div class="toc-list">{{> toc-section label="1. Вступна інформація"}}{{> toc-section label="2. Умови продажу та оплати"}}{{> toc-section label="3. Мінімальне замовлення"}}{{> toc-section label="4. Умови постачання та оплата" state="is-active"}}{{> toc-section label="5. Підключення обладнання та Сервісне обслуговування"}}</div>{{/toc-current}}
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="kit-block">
+  <h3 class="kit-block__title">Зміст з підсвіткою розділу (data-toc)</h3>
+  <p class="kit-block__desc">Активний пункт оновлюється під час скролу сторінки (IntersectionObserver-free, rAF); data-toc-offset — відступ від верху</p>
+  <div class="kit-nav-demo__toc-layout">
+    <nav class="toc-list toc-list--items" data-toc data-toc-offset="160" aria-label="Зміст статті">
+      {{> toc-item label="Вступ" href="#toc-demo-1"}}
+      {{> toc-item label="Інтегровані компоненти" href="#toc-demo-2"}}
+      {{> toc-item label="Обслуговування" href="#toc-demo-3"}}
+      {{> toc-item label="Висновки" href="#toc-demo-4"}}
+    </nav>
+    <div>
+      <div class="kit-nav-demo__section" id="toc-demo-1">Вступ</div>
+      <div class="kit-nav-demo__section" id="toc-demo-2">Інтегровані компоненти</div>
+      <div class="kit-nav-demo__section" id="toc-demo-3">Обслуговування</div>
+      <div class="kit-nav-demo__section" id="toc-demo-4">Висновки</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Акордеон ===== -->
+<div class="kit-block">
+  <h3 class="kit-block__title">Заголовок розкривного блоку · Акордеон / Заголовок</h3>
+  <p class="kit-block__desc">.accordion-head · партіал accordion-head (label, state, trigger=true) · Figma 1986:55997</p>
+  <div class="kit-states">
+    <span class="kit-states__label">Default (згорнуто)</span><span class="kit-states__label">Hover</span><span class="kit-states__label">Active (відкрито)</span><span class="kit-states__label">Disabled</span>
+    <div>{{> accordion-head label="Електрика"}}</div>
+    <div>{{> accordion-head label="Електрика" state="is-hover"}}</div>
+    <div>{{> accordion-head label="Електрика" state="is-open"}}</div>
+    <div>{{> accordion-head label="Електрика" state="is-disabled"}}</div>
+  </div>
+  <p class="kit-nav-demo__sub">Живий акордеон (data-accordion, плавна висота)</p>
+  <div class="accordion-list kit-nav-demo__mobile" data-accordion>
+    <div data-accordion-item>{{> accordion-head label="Електрика" trigger=true}}<div class="accordion__panel" data-accordion-panel hidden><p class="accordion__inner">Напруга 220 В, 50 Гц. Споживана потужність — 1,2 кВт.</p></div></div>
+    <div data-accordion-item>{{> accordion-head label="Габарити" trigger=true}}<div class="accordion__panel" data-accordion-panel hidden><p class="accordion__inner">600 × 650 × 1850 мм, вага 98 кг.</p></div></div>
+  </div>
+</div>
+
+<!-- ===== FAQ ===== -->
+<div class="kit-block">
+  <h3 class="kit-block__title">Питання FAQ (акордеон) · FAQ</h3>
+  <p class="kit-block__desc">.faq (+ .is-open) · партіал faq-item (num, question, answer, state, mobile) · Figma 1889:45307</p>
+  <div class="kit-nav-demo__grid kit-nav-demo__grid--2">
+    <div class="kit-nav-demo__cell"><span class="kit-nav-demo__label">Default</span>{{> faq-item num="1" question="Як довго готується комерційна пропозиція?" answer="Зазвичай протягом одного робочого дня."}}</div>
+    <div class="kit-nav-demo__cell"><span class="kit-nav-demo__label">Hover</span>{{> faq-item num="1" question="Як довго готується комерційна пропозиція?" answer="Зазвичай протягом одного робочого дня." state="is-hover"}}</div>
+    <div class="kit-nav-demo__cell"><span class="kit-nav-demo__label">Active (відкритий)</span>{{> faq-item num="3" question="Які варіанти оплати доступні?" answer="Безготівковий розрахунок, оплата на картку, оплата після отримання<br>або готівкою — <b>залежно від типу клієнта та суми замовлення</b>." state="is-open"}}</div>
+    <div class="kit-nav-demo__cell"><span class="kit-nav-demo__label">Disabled</span>{{> faq-item num="1" question="Як довго готується комерційна пропозиція?" answer="—" state="is-disabled"}}</div>
+  </div>
+  <p class="kit-nav-demo__sub">Mobile</p>
+  <div class="kit-nav-demo__grid kit-nav-demo__grid--3">
+    <div class="kit-nav-demo__cell kit-nav-demo__mobile"><span class="kit-nav-demo__label">Default</span>{{> faq-item num="1" question="Як довго готується комерційна пропозиція?" answer="Зазвичай протягом одного робочого дня." mobile=true}}</div>
+    <div class="kit-nav-demo__cell kit-nav-demo__mobile"><span class="kit-nav-demo__label">Active</span>{{> faq-item num="3" question="Які варіанти оплати доступні?" answer="Безготівковий розрахунок, оплата на картку, оплата після отримання або готівкою — <b>залежно від типу клієнта та суми замовлення</b>." state="is-open" mobile=true}}</div>
+    <div class="kit-nav-demo__cell kit-nav-demo__mobile"><span class="kit-nav-demo__label">Disabled</span>{{> faq-item num="1" question="Як довго готується комерційна пропозиція?" answer="—" state="is-disabled" mobile=true}}</div>
+  </div>
+  <p class="kit-nav-demo__sub">Живий FAQ (data-accordion data-accordion-single — відкритий лише один)</p>
+  <div class="faq-list" data-accordion data-accordion-single>
+    {{> faq-item num="1" question="Як довго готується комерційна пропозиція?" answer="Зазвичай протягом <b>одного робочого дня</b> після отримання запиту."}}
+    {{> faq-item num="2" question="Чи можна замовити монтаж обладнання?" answer="Так, наші інженери виконують <b>монтаж, налаштування та навчання</b> персоналу."}}
+    {{> faq-item num="3" question="Які варіанти оплати доступні?" answer="Безготівковий розрахунок, оплата на картку, оплата після отримання або готівкою — <b>залежно від типу клієнта та суми замовлення</b>."}}
+  </div>
+</div>
+
+<!-- ===== Галерея ===== -->
+<div class="kit-block">
+  <h3 class="kit-block__title">Мініатюра галереї · Галерея / Мініатюра</h3>
+  <p class="kit-block__desc">.gallery-thumb (--64, --52) · партіал nav-gallery-thumb (img, size, state) · Figma 1987:55563</p>
+  <div class="kit-states">
+    <span class="kit-states__label">Default</span><span class="kit-states__label">Hover</span><span class="kit-states__label">Active</span><span class="kit-states__label">Disabled</span>
+    <div>{{> nav-gallery-thumb img="/src/assets/img/menu/gallery-centrifuge-1.png"}}</div>
+    <div>{{> nav-gallery-thumb img="/src/assets/img/menu/gallery-centrifuge-1.png" state="is-hover"}}</div>
+    <div>{{> nav-gallery-thumb img="/src/assets/img/menu/gallery-centrifuge-2.png" state="is-active"}}</div>
+    <div>{{> nav-gallery-thumb img="/src/assets/img/menu/gallery-centrifuge-1.png" state="is-disabled"}}</div>
+    <div>{{> nav-gallery-thumb img="/src/assets/img/menu/gallery-centrifuge-1.png" size="64"}}</div>
+    <div></div>
+    <div>{{> nav-gallery-thumb img="/src/assets/img/menu/gallery-centrifuge-2.png" size="64" state="is-active"}}</div>
+    <div>{{> nav-gallery-thumb img="/src/assets/img/menu/gallery-centrifuge-1.png" size="64" state="is-disabled"}}</div>
+    <div>{{> nav-gallery-thumb img="/src/assets/img/menu/gallery-centrifuge-1.png" size="52"}}</div>
+    <div></div>
+    <div>{{> nav-gallery-thumb img="/src/assets/img/menu/gallery-centrifuge-2.png" size="52" state="is-active"}}</div>
+    <div>{{> nav-gallery-thumb img="/src/assets/img/menu/gallery-centrifuge-1.png" size="52" state="is-disabled"}}</div>
+  </div>
+</div>

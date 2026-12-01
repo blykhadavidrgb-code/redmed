@@ -1,0 +1,17 @@
+// Navigation — стрілки слайдера 46×46 (назад / вперед)
+.slider-arrow {
+  position: relative; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+  width: 46px; height: 46px; border-radius: var(--r-round);
+  border: 1px solid var(--color-gray-light); background: var(--color-white);
+  color: var(--color-gray);
+  transition: color var(--transition), background var(--transition), border-color var(--transition), opacity var(--transition);
+  .icon { width: 16.913px; height: 16.913px; transform: rotate(45deg); }
+  &--prev .icon { transform: rotate(-135deg); }
+
+  &:hover, &.is-hover { color: var(--color-gray-darken); }
+  &:active, &.is-active {
+    color: var(--color-red); background: var(--color-red-lighter-2-24); border-color: var(--color-red-12);
+  }
+  &:disabled, &.is-disabled { opacity: 0.5; color: var(--color-gray); background: var(--color-white); border-color: var(--color-gray-light); pointer-events: none; }
+}
+.slider-arrows { display: inline-flex; gap: var(--sp-12); }

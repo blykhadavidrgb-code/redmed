@@ -1,0 +1,9 @@
+{{!-- Шапка модалки. Параметри: title, badge ("3 товари"), titleId, fav=true (кнопка «Видалити все»), closeState (демо) --}}
+<div class="modal__header{{#if fav}} modal__header--fav{{/if}}">
+  <div class="modal__heading">
+    <h2 class="modal__title"{{#if titleId}} id="{{titleId}}"{{/if}}>{{title}}</h2>
+    {{#if badge}}<span class="modal__badge">{{badge}}</span>{{/if}}
+    {{#if fav}}<button class="modal__clear" type="button">{{{icon "trash"}}}<span>Видалити все</span></button>{{/if}}
+  </div>
+  <button class="modal__close {{closeState}}" type="button" data-modal-close aria-label="Закрити">{{{icon "close"}}}</button>
+</div>

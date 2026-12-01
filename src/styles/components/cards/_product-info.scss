@@ -1,0 +1,242 @@
+// Інформація про товар / Desktop (1767:35458) — інформаційна картка товару на сторінці товару
+.card-product-info {
+  width: 100%;
+  padding: var(--sp-6);
+  border: 1px solid var(--color-gray-light);
+  border-radius: var(--r-24);
+  background: var(--color-white);
+
+  &__inner {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-28);
+    padding: var(--sp-26);
+  }
+
+  &__head { display: flex; flex-direction: column; gap: var(--sp-14); }
+
+  &__top,
+  &__marks-row,
+  &__price-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-12);
+  }
+
+  &__badges { display: flex; flex-wrap: wrap; gap: var(--sp-12); }
+
+  &__meta {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-24);
+    font-size: var(--fs-small);
+    line-height: var(--lh-text);
+    color: var(--color-gray);
+  }
+
+  &__share {
+    display: inline-flex;
+    color: var(--color-gray);
+    transition: color var(--transition);
+    &:hover { color: var(--color-red); }
+  }
+
+  &__title {
+    font-size: var(--fs-h4-s);
+    font-weight: var(--fw-medium);
+    line-height: var(--lh-tight);
+    color: var(--color-black);
+  }
+
+  &__marks { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-18); }
+
+  &__mark-img { display: block; width: auto; height: 32px; object-fit: contain; }
+  &__mark-img--ce { height: 30px; }
+
+  &__mark-md {
+    padding: var(--sp-4) var(--sp-8);
+    border: 1px solid var(--color-dark);
+    border-radius: var(--r-6);
+    font-size: var(--fs-small);
+    font-weight: var(--fw-medium);
+    line-height: var(--lh-tight);
+    color: var(--color-dark);
+  }
+
+  &__prop {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-4);
+    font-size: var(--fs-small);
+    line-height: var(--lh-tight);
+    color: var(--color-gray-darken);
+    b { font-weight: var(--fw-medium); color: var(--color-black); }
+  }
+  &__prop--risk { gap: var(--sp-8); }
+
+  &__country {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-6);
+    font-size: var(--fs-small);
+    font-weight: var(--fw-medium);
+    line-height: var(--lh-text);
+    color: var(--color-black);
+    .icon { width: 18px; height: 18px; }
+  }
+
+  &__options { display: flex; flex-direction: column; gap: var(--sp-18); }
+  &__option { display: flex; flex-direction: column; gap: var(--sp-8); }
+
+  &__price {
+    font-size: var(--fs-h3);
+    font-weight: var(--fw-medium);
+    line-height: var(--lh-tight);
+    color: var(--color-black);
+    white-space: nowrap;
+  }
+
+  &__cart { display: flex; align-items: center; }
+
+  &__cart-icon,
+  &__cart-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--r-round);
+    background: var(--color-red);
+    color: var(--color-white);
+    transition: background var(--transition);
+    &:hover { background: var(--color-red-dark); }
+  }
+  &__cart-icon { padding: var(--sp-16); .icon { width: 22px; height: 22px; } }
+  &__cart-btn {
+    padding: var(--sp-18) var(--sp-48);
+    font-size: var(--fs-text);
+    font-weight: var(--fw-medium);
+    line-height: var(--lh-tight);
+    white-space: nowrap;
+  }
+
+  &__actions { display: flex; align-items: center; gap: var(--sp-14); }
+
+  &__action {
+    flex: 1 1 0;
+    min-width: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--sp-8);
+    padding: var(--sp-17) var(--sp-18);
+    border: 1px solid var(--color-gray-darken-50);
+    border-radius: var(--r-round);
+    background: var(--color-white);
+    font-size: var(--fs-text);
+    font-weight: var(--fw-medium);
+    line-height: var(--lh-tight);
+    color: var(--color-black);
+    white-space: nowrap;
+    transition: border-color var(--transition), color var(--transition);
+    .icon { width: 19px; height: 19px; color: var(--color-red); }
+    &:hover { border-color: var(--color-red); }
+  }
+
+  &__action-accent { color: var(--color-blue); }
+
+  &__icon-btn {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 55px;
+    height: 55px;
+    border: 1.5px solid var(--color-gray-light);
+    border-radius: var(--r-round);
+    background: var(--color-white);
+    color: var(--color-gray-dark);
+    transition: border-color var(--transition), color var(--transition);
+    .icon { width: 23px; height: 23px; }
+    &:hover { border-color: var(--color-red); color: var(--color-red); }
+    &.is-active { color: var(--color-red); .icon path { fill: currentColor; } }
+  }
+
+  @media (max-width: 767px) {
+    border-radius: var(--r-20);
+    &__inner { padding: var(--sp-14); gap: var(--sp-24); }
+    &__top { flex-wrap: wrap; }
+    &__marks-row, &__price-row { flex-wrap: wrap; }
+    &__price-row > * { flex: 1 1 100%; }
+    &__cart-btn { flex: 1 1 auto; padding: var(--sp-16) var(--sp-24); }
+    &__actions { flex-wrap: wrap; }
+    &__action { flex: 1 1 calc(50% - var(--sp-14)); padding: var(--sp-14); }
+    &__icon-btn { width: 48px; height: 48px; }
+  }
+}
+
+// Статус товару («В наявності») і чип «Мінімальне замовлення» — використовується в картках
+.card-status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-6);
+  padding: var(--sp-6) var(--sp-12);
+  border: 0.5px solid var(--color-blue-50);
+  border-radius: var(--r-round);
+  background: var(--color-blue-8);
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-tight);
+  color: var(--color-blue);
+  white-space: nowrap;
+
+  &::before {
+    content: '';
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+}
+
+.card-chip-min {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-8);
+  padding: var(--sp-6) var(--sp-12);
+  border: 0.5px solid var(--color-gray-light);
+  border-radius: var(--r-round);
+  background: var(--color-gray-lighter-1);
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-tight);
+  color: var(--color-gray-dark);
+  white-space: nowrap;
+  b { font-weight: var(--fw-medium); color: var(--color-black); }
+}
+
+// Опція моделі (6-16KS / 8KBS)
+.card-option {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--sp-6) var(--sp-12);
+  border: 0.5px solid var(--color-gray-medium-2);
+  border-radius: var(--r-6);
+  background: var(--color-gray-lighter-4-20);
+  font-size: var(--fs-small);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-tight);
+  color: var(--color-gray-darkest);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color var(--transition), color var(--transition), background var(--transition);
+
+  &:hover { border-color: var(--color-red-50); }
+  &.is-active {
+    border-color: var(--color-red-50);
+    background: var(--color-red-lighter-50);
+    color: var(--color-red);
+  }
+
+  &-list { display: flex; flex-wrap: wrap; gap: var(--sp-6); }
+}

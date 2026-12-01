@@ -1,0 +1,10 @@
+{{!-- Крок / Картка. Params: num (напр. «2» → 02), title, text (HTML з <b>), class (is-hover) --}}
+<article class="card-step {{class}}">
+  <img class="card-step__arcs" src="/src/assets/img/cards/step-arcs.svg" alt="" aria-hidden="true" />
+  <img class="card-step__glow" src="/src/assets/img/cards/step-glow.svg" alt="" aria-hidden="true" />
+  <p class="card-step__num">0<span>{{num}}</span></p>
+  <div class="card-step__body">
+    <h3 class="card-step__title">{{title}}</h3>
+    <p class="card-step__text">{{{text}}}</p>
+  </div>
+</article>

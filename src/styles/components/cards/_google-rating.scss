@@ -1,0 +1,79 @@
+// Рейтинг Google (1944:45624): Size L (десктоп) / M (мобайл «Про компанію») / S (мобайл)
+.card-rating {
+  --rating-av: 42px;
+  --rating-overlap: -13px;
+  --rating-divider: 44px;
+  --rating-star: 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-18);
+  color: var(--color-dark);
+
+  &__avatars { display: flex; align-items: center; }
+
+  &__avatar {
+    width: var(--rating-av);
+    height: var(--rating-av);
+    border-radius: var(--r-round);
+    object-fit: cover;
+    &:not(:last-child) { margin-right: var(--rating-overlap); }
+    &:not(:first-child) { width: calc(var(--rating-av) * 1.0952); height: calc(var(--rating-av) * 1.0952); margin-left: calc(var(--rating-av) * -0.0476); margin-right: calc(var(--rating-overlap) - var(--rating-av) * 0.0476); }
+    &:last-child { margin-right: 0; }
+  }
+
+  &__divider { width: 1px; height: var(--rating-divider); background: var(--color-gray-light); }
+
+  &__source { display: flex; flex-direction: column; gap: var(--sp-2); }
+
+  &__score {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-6);
+    line-height: var(--lh-tight);
+  }
+
+  &__value {
+    font-size: var(--fs-rating);
+    font-weight: var(--fw-medium);
+    color: var(--color-black);
+    small { font-size: var(--fs-text); font-weight: var(--fw-regular); color: var(--color-gray); }
+  }
+
+  &__stars {
+    display: flex;
+    color: var(--color-yellow);
+    .icon { width: var(--rating-star); height: var(--rating-star); }
+  }
+
+  &__label {
+    font-size: var(--fs-caption-l);
+    line-height: var(--lh-tight);
+    color: var(--color-gray);
+    white-space: nowrap;
+    b { font-weight: var(--fw-medium); color: var(--color-dark); }
+  }
+
+  &:is(a):hover &__label b { color: var(--color-red); }
+
+  &--m {
+    --rating-av: 33px;
+    --rating-overlap: -10px;
+    --rating-divider: 38px;
+    --rating-star: 16px;
+    gap: var(--sp-17);
+    .card-rating__source { gap: 0; }
+    .card-rating__value { font-size: var(--fs-rating-m); font-weight: var(--fw-semibold); small { font-size: var(--fs-caption); } }
+    .card-rating__label { font-size: var(--fs-caption); }
+  }
+
+  &--s {
+    --rating-av: 28px;
+    --rating-overlap: -8.7px;
+    --rating-divider: 28px;
+    --rating-star: 14px;
+    gap: var(--sp-14);
+    .card-rating__score { gap: var(--sp-4); }
+    .card-rating__value { font-size: var(--fs-rating-s); font-weight: var(--fw-semibold); small { font-size: var(--fs-micro-s); } }
+    .card-rating__label { font-size: var(--fs-micro); }
+  }
+}

@@ -1,0 +1,5 @@
+{{!-- Проєкт / Пункт з іконкою (Figma 2282:77158). label, ico (за замовч. clipboard-list-16), state: is-hover | is-disabled --}}
+<div class="sol-project-item{{#if state}} {{state}}{{/if}}">
+  <span class="sol-project-item__icon">{{#if ico}}{{{icon ico}}}{{else}}{{{icon "clipboard-list-16"}}}{{/if}}</span>
+  <span class="sol-project-item__text">{{label}}</span>
+</div>

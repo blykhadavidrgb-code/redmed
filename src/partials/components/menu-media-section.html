@@ -1,0 +1,13 @@
+{{!-- Медіа / Розділ (Figma 1981:50450). type: news | articles | donor | specialist, title, desc (HTML), href, state: is-hover | is-active | is-disabled, mobile=true --}}
+<a class="media-section{{#if state}} {{state}}{{/if}}{{#if mobile}} is-mobile{{/if}}" href="{{#if href}}{{href}}{{else}}#{{/if}}">
+  <span class="media-icon media-icon--24">{{#if (eq type "articles")}}{{{icon "media-articles-24" keep=true}}}{{else if (eq type "donor")}}{{{icon "media-donor-24" keep=true}}}{{else if (eq type "specialist")}}{{{icon "media-specialist-24" keep=true}}}{{else}}{{{icon "media-news-24" keep=true}}}{{/if}}</span>
+  <span class="media-icon media-icon--34">{{#if (eq type "articles")}}{{{icon "media-articles-34" keep=true}}}{{else if (eq type "donor")}}{{{icon "media-donor-34" keep=true}}}{{else if (eq type "specialist")}}{{{icon "media-specialist-34" keep=true}}}{{else}}{{{icon "media-news-34" keep=true}}}{{/if}}</span>
+  <span class="media-section__body">
+    <span class="media-section__title-row">
+      <span class="media-section__title">{{title}}</span>
+      <span class="arrow-round">{{{icon "arrow-up-right"}}}</span>
+    </span>
+    <span class="media-section__desc">{{{desc}}}</span>
+  </span>
+  <span class="media-section__chevron">{{{icon "chevron-right-20"}}}</span>
+</a>

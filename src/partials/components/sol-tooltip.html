@@ -1,0 +1,12 @@
+{{!-- Схема / Підказка (Figma 2258:76367). tail: right | left | top | bottom; title, brands, link, href, img --}}
+<div class="sol-tooltip{{#if cls}} {{cls}}{{/if}} sol-tooltip--{{#if tail}}{{tail}}{{else}}right{{/if}}"{{#if id}} id="{{id}}"{{/if}}{{#if hidden}} hidden{{/if}}>
+  <div class="sol-tooltip__card">
+    <span class="sol-tooltip__photo"><img src="{{#if img}}{{img}}{{else}}/src/assets/img/solutions/tooltip-mixer.png{{/if}}" alt="" width="56" height="56" loading="lazy" /></span>
+    <span class="sol-tooltip__text">
+      <span class="sol-tooltip__title">{{title}}</span>
+      <span class="sol-tooltip__brands">{{brands}}</span>
+      <a class="sol-tooltip__link" href="{{#if href}}{{href}}{{else}}#{{/if}}">{{link}}{{{icon "arrow-up-right-12"}}}</a>
+    </span>
+  </div>
+  <span class="sol-tooltip__tail">{{{icon "sol-tooltip-tail"}}}</span>
+</div>

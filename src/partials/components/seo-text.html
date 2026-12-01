@@ -1,0 +1,9 @@
+{{!-- SEO-текст з прокруткою. Параметри: title. Вміст — через {{#> seo-text title="…"}}<p>…</p>{{/seo-text}} --}}
+<section class="seo-text" data-seo-text>
+  <div class="seo-text__scroll" tabindex="0">
+    {{#if title}}<h2 class="seo-text__title">{{title}}</h2>{{/if}}
+    <div class="seo-text__body">
+      {{> @partial-block }}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,12 @@
+{{!-- Contact Card (на темному фоні). Params: type (phone | mail | address), label, value, href, value2, href2, note, noteLabel --}}
+<div class="card-contact{{#if (eq type "address")}} card-contact--address{{/if}}">
+  <span class="card-contact__icon">
+    {{#if (eq type "mail")}}{{{icon "mail-20"}}}{{else if (eq type "address")}}{{{icon "map-pin-20"}}}{{else}}{{{icon "phone-20"}}}{{/if}}
+  </span>
+  <div class="card-contact__body">
+    <p class="card-contact__label">{{label}}</p>
+    {{#if href}}<a class="card-contact__value" href="{{href}}">{{value}}</a>{{else}}<p class="card-contact__value">{{value}}</p>{{/if}}
+    {{#if value2}}<a class="card-contact__value" href="{{href2}}">{{value2}}</a>{{/if}}
+    {{#if note}}<p class="card-contact__note"><span>{{noteLabel}}</span> {{note}}</p>{{/if}}
+  </div>
+</div>

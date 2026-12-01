@@ -1,0 +1,6 @@
+{{!-- Лічильник кількості. Params: qty --}}
+<div class="card-qty" data-qty>
+  <button class="card-qty__btn" type="button" aria-label="Менше" data-qty-minus>-</button>
+  <span class="card-qty__value" data-qty-value>{{#if qty}}{{qty}}{{else}}1{{/if}}</span>
+  <button class="card-qty__btn" type="button" aria-label="Більше" data-qty-plus>+</button>
+</div>

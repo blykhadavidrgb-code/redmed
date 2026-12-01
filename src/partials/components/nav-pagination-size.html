@@ -1,0 +1,10 @@
+{{!-- Select / Small — «Показувати по: 16» (Figma 1903:44798). state: is-hover | is-active | is-disabled; label — показати підпис --}}
+<div class="pagination-size">
+  {{#if label}}<span>Показувати по:</span>{{/if}}
+  <label class="pagination-size__select{{#if state}} {{state}}{{/if}}">
+    <span data-select-value>{{#if value}}{{value}}{{else}}16{{/if}}</span>{{{icon "chevron-down-14"}}}
+    <select aria-label="Кількість товарів на сторінці">
+      <option>16</option><option>32</option><option>48</option>
+    </select>
+  </label>
+</div>

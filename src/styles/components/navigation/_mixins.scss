@@ -1,0 +1,5 @@
+// Мобільний варіант: діє на ≤767px, а також примусово через клас .is-mobile (демо в UI-кіті)
+@mixin mobile {
+  @media (max-width: 767px) { @content; }
+  &.is-mobile { @content; }
+}

@@ -1,0 +1,7 @@
+{{!-- Зміст / Акордеон — мобільний зміст документа (Figma 1993:56851). open=true — відкритий. Вміст списку — через @partial-block --}}
+<div class="toc-acc{{#if open}} is-open{{/if}}" data-accordion-item>
+  <button class="toc-acc__head" type="button" data-accordion-trigger aria-expanded="{{#if open}}true{{else}}false{{/if}}">Зміст документа{{{icon "chevron-down-20"}}}</button>
+  <div class="toc-acc__body accordion__panel" data-accordion-panel{{#unless open}} hidden{{/unless}}>
+    {{> @partial-block }}
+  </div>
+</div>

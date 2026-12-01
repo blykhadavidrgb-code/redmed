@@ -1,0 +1,19 @@
+// ---------- Характеристика / Рядок (1986:55298) ----------
+.row-spec {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-16);
+  padding-inline: var(--sp-16);
+  font-size: var(--fs-14);
+  line-height: var(--lh-tight);
+
+  &__label { color: var(--color-gray); }
+  &__value { color: var(--color-dark); font-weight: var(--fw-medium); text-align: right; white-space: nowrap; }
+
+  @media (max-width: 767px) {
+    align-items: flex-start;
+    &__label { flex: 1 1 0; min-width: 0; }
+    &__value { line-height: var(--lh-text); }
+  }
+}

@@ -1,0 +1,17 @@
+{{!-- Card / Stat (етап таймлайну). Params: year, title, dot (left | right | none), logo1..logo3 (шляхи до лого), logoW1..logoW3 (ширина px).
+     Текст — блоком: {{#> card-stat year="2008" title="…"}}Текст з <b>акцентами</b>{{/card-stat}} --}}
+<article class="card-stat{{#if (eq dot "right")}} card-stat--dot-right{{/if}}{{#if (eq dot "none")}} card-stat--no-dot{{/if}}">
+  {{#if logo1}}
+  <div class="card-stat__logos" aria-hidden="true">
+    <img class="card-stat__logo" src="{{logo1}}" alt="" style="width: {{logoW1}}px" />
+    {{#if logo2}}<img class="card-stat__logo" src="{{logo2}}" alt="" style="width: {{logoW2}}px" />{{/if}}
+    {{#if logo3}}<img class="card-stat__logo" src="{{logo3}}" alt="" style="width: {{logoW3}}px" />{{/if}}
+  </div>
+  {{/if}}
+  <p class="card-stat__year">{{year}}</p>
+  <div class="card-stat__content">
+    <h3 class="card-stat__title">{{title}}</h3>
+    <p class="card-stat__text">{{> @partial-block}}</p>
+  </div>
+  <span class="card-stat__dot">{{{icon "timeline-dot" keep=true}}}</span>
+</article>

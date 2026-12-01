@@ -1,0 +1,83 @@
+// Схема: Точка (2234:73815), Пункт легенди (2258:76302), Підказка (2258:76367)
+.sol-point {
+  display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+  width: 56px; height: 56px; padding: 0; border: 0 solid var(--color-red-12); border-radius: var(--r-100);
+  background: var(--color-white-55); cursor: pointer; transition: background-color var(--transition);
+  &__dot {
+    display: flex; align-items: center; justify-content: center; width: 32px; height: 32px;
+    border-radius: var(--r-100); background: var(--color-white); box-shadow: var(--shadow-point);
+    font-size: var(--fs-14); font-weight: var(--fw-medium); line-height: var(--lh-120); color: var(--color-black);
+    transition: width var(--transition), height var(--transition), background-color var(--transition), color var(--transition);
+  }
+  &:hover, &.is-hover {
+    background: var(--color-red-14);
+    .sol-point__dot { width: 36px; height: 36px; color: var(--color-red); }
+  }
+  &.is-active {
+    background: var(--color-red-16); border-width: 8px;
+    .sol-point__dot {
+      width: 36px; height: 36px; background: var(--color-red); color: var(--color-white); box-shadow: var(--shadow-point-active);
+    }
+  }
+}
+
+.sol-legend {
+  display: inline-flex; align-items: center; gap: var(--sp-8); padding: 0; border: 0; background: none; cursor: pointer;
+  &__num {
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0; width: 20px; height: 20px;
+    border-radius: var(--r-100); background: var(--color-red-lighter);
+    font-size: var(--fs-12); font-weight: var(--fw-medium); line-height: var(--lh-120); color: var(--color-red);
+    transition: background-color var(--transition), color var(--transition);
+  }
+  &__label {
+    font-size: var(--fs-14); line-height: var(--lh-120); color: var(--color-gray-darken); white-space: nowrap;
+    transition: color var(--transition);
+  }
+  &:hover &__label { color: var(--color-black); }
+  &.is-active {
+    .sol-legend__num { background: var(--color-red); color: var(--color-white); }
+    .sol-legend__label { font-weight: var(--fw-medium); color: var(--color-black); }
+  }
+}
+
+.sol-tooltip {
+  display: inline-flex; align-items: center;
+  &[hidden] { display: none; }
+  &__card {
+    display: flex; align-items: center; gap: var(--sp-12); flex-shrink: 0;
+    padding: var(--sp-8) var(--sp-16) var(--sp-8) var(--sp-8);
+    background: var(--color-white); border-radius: var(--r-16); box-shadow: var(--shadow-tooltip);
+  }
+  &__photo {
+    position: relative; flex-shrink: 0; width: 56px; height: 56px; border-radius: var(--r-10); overflow: hidden;
+    // Фото — спрайт 4×3 з Figma: показуємо крайній правий верхній кадр
+    img { position: absolute; top: 0; left: -300%; width: 400%; height: 300%; max-width: none; }
+  }
+  &__text { display: flex; flex-direction: column; gap: var(--sp-4); white-space: nowrap; }
+  &__title { font-size: var(--fs-14); font-weight: var(--fw-medium); line-height: var(--lh-120); color: var(--color-black); }
+  &__brands { font-size: var(--fs-12); line-height: var(--lh-120); color: var(--color-gray-dark); }
+  &__link {
+    display: inline-flex; align-items: center; gap: var(--sp-4);
+    font-size: var(--fs-12); font-weight: var(--fw-medium); line-height: var(--lh-120); color: var(--color-red);
+    &:hover { color: var(--color-red-dark); }
+  }
+  // Хвостик 16×8 (трикутник 13.86×6 + відступ знизу 2px)
+  &__tail {
+    position: relative; z-index: 1; display: flex; justify-content: center; align-items: flex-start;
+    flex-shrink: 0; width: 16px; height: 8px; color: var(--color-white);
+    .icon { display: block; }
+  }
+  &--right &__tail { order: 1; transform: rotate(90deg); margin: 0 -4px 0 -6px; }
+  &--left &__tail { order: -1; transform: rotate(-90deg); margin: 0 -6px 0 -4px; }
+  &--top, &--bottom { flex-direction: column; }
+  &--top &__tail { order: -1; margin-bottom: -2px; }
+  &--bottom &__tail { order: 1; transform: rotate(180deg); margin-top: -2px; }
+}
+
+// Демо-схема з точками та підказками (JS: src/js/kit/solutions.js)
+.sol-scheme {
+  position: relative; min-height: 320px; border-radius: var(--r-20); background: var(--color-gray-lighter-3);
+  &__point { position: absolute; transform: translate(-50%, -50%); }
+  &__tip { position: absolute; z-index: 2; }
+  &__legend { display: flex; flex-wrap: wrap; gap: var(--sp-12) var(--sp-24); margin-top: var(--sp-16); }
+}

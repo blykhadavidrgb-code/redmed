@@ -1,0 +1,28 @@
+// Пункт меню (хедер) — без стрілочки / зі стрілочкою
+.menu-item {
+  display: inline-flex; align-items: center; gap: var(--sp-2);
+  font-size: var(--fs-14); line-height: var(--lh-120); color: var(--color-black); white-space: nowrap;
+  transition: color var(--transition), opacity var(--transition);
+  .icon { width: 14px; height: 14px; color: var(--color-gray); transition: color var(--transition), transform var(--transition); }
+  &:hover, &.is-hover { color: var(--color-red-dark); .icon { color: var(--color-red-dark); } }
+  &.is-active, &.is-open, &[aria-expanded='true'] {
+    color: var(--color-red); font-weight: var(--fw-medium);
+    .icon { color: var(--color-red); }
+  }
+  &.is-open .icon, &[aria-expanded='true'] .icon { transform: rotate(180deg); }
+  &.is-disabled, &:disabled { opacity: 0.5; color: var(--color-black); pointer-events: none; .icon { color: var(--color-gray); } }
+}
+.menu-items { display: flex; align-items: center; gap: var(--sp-24); flex-wrap: wrap; }
+
+// Випадаюча панель мега-меню (контейнер для блоків нижче)
+.menu-panel {
+  background: var(--color-white); border-radius: var(--r-24); box-shadow: var(--shadow-menu);
+  padding: var(--sp-24);
+  &__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-12) var(--sp-24); }
+  &__grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (max-width: 1023px) { &__grid, &__grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 767px) {
+    padding: var(--sp-12); border-radius: var(--r-20); box-shadow: none;
+    &__grid, &__grid--2 { grid-template-columns: 1fr; gap: 0; }
+  }
+}

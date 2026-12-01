@@ -1,0 +1,201 @@
+// =====================================================
+// Хедер сайту — Figma «Хедер — десктоп і мобайл» 1823:65558
+// Desktop: 509:738 (топ-бар + основний рядок), Mobile: 1977:49467 (.mhead)
+// Партіал: src/partials/layout/header.html
+// =====================================================
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--color-white);
+  border-bottom: 1px solid var(--color-gray-light);
+  transition: box-shadow var(--transition);
+
+  &.is-scrolled { box-shadow: var(--shadow-nav); }
+  &--static { position: relative; z-index: 1; }
+
+  &__inner {
+    width: 100%;
+    max-width: calc(var(--container) + var(--gutter) * 2);
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+
+  // ---------- Топ-бар ----------
+  &__top {
+    background: var(--color-gray-lighter-1);
+    .header__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-block: var(--sp-7);
+    }
+  }
+  &__info { display: flex; align-items: center; gap: var(--sp-34); }
+  &__info-item {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-5);
+    font-size: var(--fs-caption);
+    line-height: var(--lh-tight);
+    color: var(--color-black);
+    span { opacity: 0.7; }
+  }
+
+  // ---------- Основний рядок ----------
+  &__main {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-20);
+    padding-block: var(--sp-12);
+  }
+  &__logo {
+    flex-shrink: 0;
+    display: block;
+    img { width: 153.586px; height: 32px; }
+  }
+  &__right { display: flex; align-items: center; gap: var(--sp-28); min-width: 0; }
+  &__nav { display: flex; align-items: center; gap: var(--sp-16); }
+
+  // Червона кнопка «Каталог»
+  &__catalog {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-6);
+    height: 38px;
+    padding: var(--sp-10) var(--sp-14);
+    border-radius: var(--r-round);
+    background: var(--color-red);
+    color: var(--color-white);
+    font-size: var(--fs-small);
+    font-weight: var(--fw-medium);
+    line-height: var(--lh-tight);
+    white-space: nowrap;
+    transition: background var(--transition);
+    &:hover, &.is-hover { background: var(--color-red-dark); }
+  }
+
+  // Пункт меню з шевроном
+  &__link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-2);
+    font-size: var(--fs-small);
+    line-height: var(--lh-tight);
+    color: var(--color-black);
+    white-space: nowrap;
+    transition: color var(--transition);
+    .icon { color: var(--color-gray); transition: transform var(--transition), color var(--transition); }
+    &:hover, &.is-hover { color: var(--color-red); .icon { color: var(--color-red); } }
+    &.is-open { color: var(--color-red); .icon { color: var(--color-red); transform: rotate(180deg); } }
+  }
+
+  &__actions { display: flex; align-items: center; gap: var(--sp-8); }
+  &__search { width: 249px; }
+  &__search-btn { display: none !important; }
+
+  // Кругла кнопка-іконка 38×38
+  &__icon-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 38px;
+    height: 38px;
+    padding: var(--sp-10);
+    border: 1px solid var(--color-gray-light);
+    border-radius: var(--r-round);
+    background: var(--color-white);
+    color: var(--color-gray-dark);
+    transition: border-color var(--transition), color var(--transition);
+    &:hover, &.is-hover { border-color: var(--color-gray); color: var(--color-red); }
+    .counter--fill { top: -4px; right: -2px; }
+  }
+
+  // Обвідна кнопка «Зв'язок»
+  &__contact {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-6);
+    flex-shrink: 0;
+    padding: var(--sp-10);
+    border: 1px solid var(--color-red);
+    border-radius: var(--r-round);
+    background: var(--color-white);
+    color: var(--color-red);
+    font-size: var(--fs-caption);
+    font-weight: var(--fw-medium);
+    line-height: var(--lh-tight);
+    white-space: nowrap;
+    transition: background var(--transition);
+    &:hover, &.is-hover { background: var(--color-red-6); }
+    &.is-open .icon:last-child { transform: rotate(180deg); }
+    .icon:last-child { transition: transform var(--transition); }
+  }
+
+  // Мобільна версія хедера
+  &__mobile { display: none; }
+
+  // ---------- Адаптив ----------
+  @media (max-width: 1365px) {
+    &__right { gap: var(--sp-16); }
+    &__nav { gap: var(--sp-12); }
+    &__search { width: 180px; }
+  }
+  @media (max-width: 1279px) {
+    &__search { display: none !important; }
+    &__search-btn { display: inline-flex !important; }
+  }
+  @media (max-width: 1023px) {
+    border-bottom: 0;
+    &__top, &__desktop { display: none; }
+    &__mobile { display: block; }
+  }
+}
+
+// =====================================================
+// Мобільний рядок хедера (Header / Mobile 1977:49467)
+// .mhead — Default; .mhead--menu — відкрите меню; .mhead--sub — підменю
+// =====================================================
+.mhead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-12);
+  height: var(--header-h-mobile);
+  padding: var(--sp-12);
+  background: var(--color-white);
+  border-bottom: 1px solid var(--color-gray-light);
+
+  &__logo img { width: 122.869px; height: 25.6px; }
+  &__right { display: flex; align-items: center; gap: var(--sp-12); }
+
+  // Кругла кнопка (пошук 34×34 / закрити, назад 38×38)
+  &__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    padding: var(--sp-10);
+    border: 1px solid var(--color-gray-light);
+    border-radius: var(--r-round);
+    background: var(--color-white);
+    color: var(--color-gray-dark);
+    &--search { padding: var(--sp-9); }
+    &--back .icon { transform: rotate(180deg); }
+  }
+
+  &__title {
+    flex: 1;
+    text-align: center;
+    font-size: var(--fs-h4-mobile);
+    font-weight: var(--fw-medium);
+    line-height: var(--lh-tight);
+    color: var(--color-dark);
+  }
+
+  .header__contact { font-weight: var(--fw-medium); }
+  &--menu .header__contact { font-weight: var(--fw-regular); }
+}

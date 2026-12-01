@@ -1,0 +1,11 @@
+// Btn arrow / Round — червоне коло зі стрілкою ↗ (використовується в пунктах меню)
+.arrow-round {
+  display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+  width: 16px; height: 16px; border-radius: var(--r-round);
+  background: var(--color-red); color: var(--color-white);
+  transition: background var(--transition);
+  .icon { width: 12px; height: 12px; }
+  &--19 { width: 19px; height: 19px; .icon { width: 14.25px; height: 14.25px; } }
+  &--24 { width: 24px; height: 24px; .icon { width: 18px; height: 18px; } }
+  &.is-active { background: var(--color-red-darken); }
+}

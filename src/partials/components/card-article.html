@@ -1,0 +1,24 @@
+{{!-- Стаття / Новина.
+  Params: title, href, img, tag (Спеціалісту / Стаття / Новини), excerpt, date,
+          variant (horizontal | news | news-row | mini; без variant — велика V1), more (деф. «Читати»), class (is-hover) --}}
+<article class="card-article{{#if variant}} card-article--{{variant}}{{/if}} {{class}}">
+  <div class="card-article__media">
+    <img class="card-article__img" src="{{img}}" alt="" loading="lazy" />
+    {{#if tag}}<span class="card-article__tag">{{tag}}</span>{{/if}}
+  </div>
+  {{#if (eq variant "mini")}}
+  <h3 class="card-article__title"><a href="{{#if href}}{{href}}{{else}}#{{/if}}">{{title}}</a></h3>
+  <span class="card-article__circle">{{{icon "arrow-up-right-bold-18"}}}</span>
+  {{else}}
+  <div class="card-article__body">
+    <div class="card-article__text-wrap">
+      <h3 class="card-article__title"><a href="{{#if href}}{{href}}{{else}}#{{/if}}">{{title}}</a></h3>
+      {{#if excerpt}}<p class="card-article__excerpt">{{excerpt}}</p>{{/if}}
+    </div>
+    <div class="card-article__footer">
+      {{#if date}}<time class="card-article__date">{{date}}</time>{{/if}}
+      <span class="card-article__more">{{#if more}}{{more}}{{else}}Читати{{/if}} {{{icon "arrow-up-right-18-thick"}}}{{{icon "arrow-up-right-14"}}}</span>
+    </div>
+  </div>
+  {{/if}}
+</article>

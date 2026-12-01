@@ -1,0 +1,42 @@
+@use 'mixins' as m;
+
+// FAQ — питання-акордеон (закрито / ховер / відкрито / неактивне)
+.faq {
+  display: flex; flex-direction: column; width: 100%;
+  padding: var(--sp-26) var(--sp-32);
+  background: var(--color-gray-lighter-1); border: 1px solid var(--color-gray-light-40); border-radius: var(--r-16);
+  transition: background var(--transition), border-color var(--transition), opacity var(--transition);
+
+  &__head {
+    display: flex; align-items: center; gap: var(--sp-22); width: 100%; text-align: left;
+    font-size: var(--fs-20); font-weight: var(--fw-medium); line-height: var(--lh-120); color: var(--color-dark);
+    transition: color var(--transition);
+  }
+  &__q { display: flex; gap: var(--sp-6); flex: 1 0 0; min-width: 1px; }
+  &__num { flex-shrink: 0; }
+  &__head .icon { flex-shrink: 0; width: 24px; height: 24px; color: var(--color-gray); transition: transform var(--transition), color var(--transition); }
+  &__answer {
+    padding-top: var(--sp-16);
+    font-size: var(--fs-16); line-height: var(--lh-150); color: var(--color-gray-darken);
+    b, strong { font-weight: var(--fw-medium); color: var(--color-dark); }
+  }
+
+  &:hover, &.is-hover { border-color: var(--color-gray-light); .faq__head { color: var(--color-red); } }
+  &.is-open {
+    background: var(--color-red-lighter-50); border-color: var(--color-red-6);
+    .faq__head { color: var(--color-red); .icon { color: var(--color-red); transform: rotate(180deg); } }
+  }
+  &.is-disabled { opacity: 0.5; pointer-events: none; }
+
+  @include m.mobile {
+    padding: var(--sp-20) var(--sp-18); border-radius: var(--r-14);
+    &.is-open { padding: var(--sp-26) var(--sp-18); border-radius: var(--r-16); }
+    .faq__head { font-size: var(--fs-16); }
+    .faq__q { gap: var(--sp-8); }
+    .faq__answer { font-size: var(--fs-13); }
+    &:hover, &.is-hover { border-color: var(--color-gray-light-40); .faq__head { color: var(--color-dark); } }
+    &.is-open .faq__head { color: var(--color-red); }
+    &.is-open.is-hover, &.is-open:hover { border-color: var(--color-red-6); }
+  }
+}
+.faq-list { display: flex; flex-direction: column; gap: var(--sp-12); }

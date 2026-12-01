@@ -1,0 +1,2 @@
+{{!-- Пункт меню хедера (Figma 509:795). label, arrow=true — зі стрілочкою, href, state: is-hover | is-open | is-active | is-disabled --}}
+{{#if arrow}}<button class="menu-item{{#if state}} {{state}}{{/if}}" type="button" aria-expanded="{{#if (eq state "is-open")}}true{{else}}false{{/if}}">{{label}}{{{icon "i-chevron-menu"}}}</button>{{else}}<a class="menu-item{{#if state}} {{state}}{{/if}}" href="{{#if href}}{{href}}{{else}}#{{/if}}">{{label}}</a>{{/if}}

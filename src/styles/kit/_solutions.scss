@@ -1,1 +1,10 @@
 // Група компонентів: solutions — @use окремих файлів src/styles/components/solutions/*
+@use '../components/solutions/foundations-demo';
+@use '../components/solutions/adv';
+@use '../components/solutions/scheme';
+@use '../components/solutions/tag';
+@use '../components/solutions/check';
+@use '../components/solutions/item';
+@use '../components/solutions/project-item';
+@use '../components/solutions/zone';
+@use '../components/solutions/solutions-demo';

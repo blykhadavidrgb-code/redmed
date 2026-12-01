@@ -1,1 +1,14 @@
 // Група компонентів: modals — @use окремих файлів src/styles/components/modals/*
+@use '../components/modals/modal';
+@use '../components/modals/footer';
+@use '../components/modals/social';
+@use '../components/modals/seo-text';
+@use '../components/modals/banner-btn';
+@use '../components/modals/banner-news';
+@use '../components/modals/banner-subscribe';
+@use '../components/modals/banner-consult';
+@use '../components/modals/row-spec';
+@use '../components/modals/row-contact';
+@use '../components/modals/row-phone';
+@use '../components/modals/row-request';
+@use '../components/modals/kit-demo';

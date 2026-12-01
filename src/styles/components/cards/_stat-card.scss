@@ -1,0 +1,70 @@
+// Card / Stat (1859:44475) — картка етапу історії (таймлайн «Про компанію»)
+.card-stat {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-8);
+  width: 100%;
+  padding: var(--sp-16);
+  border: 1px solid var(--color-red);
+  border-radius: var(--r-20);
+  background: var(--color-white-90);
+  filter: drop-shadow(var(--shadow-navy-24));
+
+  &__year {
+    font-size: var(--fs-stat-year);
+    font-weight: var(--fw-semibold);
+    line-height: var(--lh-tight);
+    color: var(--color-black);
+  }
+
+  &__content { display: flex; flex-direction: column; gap: var(--sp-12); }
+
+  &__title {
+    font-size: var(--fs-text);
+    font-weight: var(--fw-medium);
+    line-height: var(--lh-tight);
+    color: var(--color-black);
+  }
+
+  &__text {
+    font-size: var(--fs-small-d);
+    line-height: var(--lh-text);
+    color: var(--color-gray-darken);
+    b, strong { font-weight: var(--fw-medium); color: var(--color-dark); }
+  }
+
+  // Логотипи партнерів у правому верхньому куті
+  &__logos {
+    position: absolute;
+    top: var(--sp-16);
+    right: var(--sp-16);
+    display: flex;
+    align-items: center;
+    gap: var(--sp-10);
+    max-width: 55%;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  &__logo {
+    display: block;
+    height: 22px;
+    width: auto;
+    object-fit: cover;
+    opacity: 0.2;
+  }
+
+  // Точка таймлайну на лівому / правому краї
+  &__dot {
+    position: absolute;
+    top: 50%;
+    left: -9px;
+    width: 16px;
+    height: 16px;
+    transform: translateY(-50%);
+    .icon { display: block; width: 16px; height: 16px; }
+  }
+  &--dot-right &__dot { left: auto; right: -8px; }
+  &--no-dot &__dot { display: none; }
+}

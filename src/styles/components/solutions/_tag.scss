@@ -1,0 +1,7 @@
+// Тег / Розділ (Figma 2364:109780)
+.sol-tag {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--sp-8);
+  padding: var(--sp-5) var(--sp-12); border-radius: var(--r-100); background: var(--color-blue-8);
+  font-size: var(--fs-12); font-weight: var(--fw-medium); line-height: var(--lh-120); color: var(--color-blue); white-space: nowrap;
+  &--neutral { padding-left: 0; padding-right: 0; background: none; color: var(--color-gray-dark); }
+}

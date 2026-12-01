@@ -1,0 +1,75 @@
+@use 'mixins' as m;
+
+// Напрям / Меню — картка напряму в мега-меню каталогу (фото + назва + опис)
+.dir-card {
+  display: flex; align-items: center; gap: var(--sp-14); width: 100%;
+  padding: var(--sp-8) var(--sp-14) var(--sp-8) var(--sp-8); border-radius: var(--r-14);
+  overflow: hidden; color: var(--color-dark);
+  transition: background var(--transition), opacity var(--transition);
+
+  &__photo {
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    width: 96px; height: 80px; padding: var(--sp-8) var(--sp-4);
+    background: var(--color-white); border-radius: var(--r-14); overflow: hidden;
+    img { width: 100%; height: 100%; object-fit: cover; }
+  }
+  &__body { display: flex; flex-direction: column; gap: var(--sp-8); flex: 1 0 0; min-width: 1px; }
+  &__title { font-size: var(--fs-16); font-weight: var(--fw-medium); line-height: var(--lh-120); color: var(--color-dark); }
+  &__desc {
+    font-size: var(--fs-13); line-height: var(--lh-120); color: var(--color-gray-dark);
+    b, strong { font-weight: var(--fw-medium); color: var(--color-dark); }
+  }
+  &__icon { display: inline-flex; flex-shrink: 0; color: var(--color-gray); .icon { width: 18px; height: 18px; } }
+  .arrow-round { display: none; }
+
+  &:hover, &.is-hover, &.is-active {
+    background: var(--color-gray-lighter-2);
+    .dir-card__icon { display: none; }
+    .arrow-round { display: inline-flex; }
+  }
+  &.is-active .arrow-round { background: var(--color-red-darken); }
+  &.is-disabled { opacity: 0.5; pointer-events: none; }
+
+  @include m.mobile {
+    padding: var(--sp-12) var(--sp-14) var(--sp-12) var(--sp-8);
+    border-bottom: 1px solid var(--color-gray-lighter-3); border-radius: 0;
+    .dir-card__photo { padding: var(--sp-12) var(--sp-4); }
+    .dir-card__desc { font-size: var(--fs-12); line-height: var(--lh-130); }
+    .arrow-round { width: 16px; height: 16px; .icon { width: 12px; height: 12px; } }
+    &:hover, &.is-hover { background: transparent; .dir-card__icon { display: inline-flex; } .arrow-round { display: none; } }
+    &.is-active { background: var(--color-gray-lighter-2); border-radius: var(--r-14); .dir-card__icon { display: none; } .arrow-round { display: inline-flex; } }
+  }
+}
+
+// Напрям / Пункт — напрям у меню (лише назва)
+.dir-link {
+  display: flex; align-items: center; gap: var(--sp-14); width: 100%;
+  padding: var(--sp-18) var(--sp-14) var(--sp-18) var(--sp-8);
+  border-bottom: 1px solid var(--color-gray-light);
+  transition: opacity var(--transition);
+  &__title {
+    flex: 1 0 0; min-width: 1px;
+    font-size: var(--fs-16); font-weight: var(--fw-medium); line-height: var(--lh-120); color: var(--color-dark);
+    transition: color var(--transition);
+  }
+  &__icon { display: inline-flex; flex-shrink: 0; color: var(--color-gray); .icon { width: 18px; height: 18px; } }
+  .arrow-round { display: none; }
+  &:hover, &.is-hover {
+    .dir-link__title { color: var(--color-red); }
+    .dir-link__icon { display: none; }
+    .arrow-round { display: inline-flex; }
+  }
+  &.is-active {
+    .dir-link__title { color: var(--color-red-darken); }
+    .dir-link__icon { display: none; }
+    .arrow-round { display: inline-flex; background: var(--color-red-darken); }
+  }
+  &.is-disabled { opacity: 0.5; pointer-events: none; }
+
+  @include m.mobile {
+    border-bottom-color: var(--color-gray-lighter-3);
+    .arrow-round { width: 16px; height: 16px; .icon { width: 12px; height: 12px; } }
+    &:hover, &.is-hover { .dir-link__title { color: var(--color-dark); } .dir-link__icon { display: inline-flex; } .arrow-round { display: none; } }
+    &.is-active .dir-link__title { color: var(--color-red-darken); }
+  }
+}

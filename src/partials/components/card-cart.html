@@ -1,0 +1,33 @@
+{{!-- Cart Item. Params: title, img, price (необов'язково), qty (деф. 1), class (is-disabled). Моделі — блоком {{#> card-cart}}…{{/card-cart}} --}}
+<div class="card-cart {{class}}" data-cart-item>
+  <div class="card-cart__img"><img src="{{img}}" alt="" loading="lazy" /></div>
+  <div class="card-cart__body">
+    {{#if price}}
+    <div class="card-cart__row">
+      <p class="card-cart__title">{{title}}</p>
+      <div class="card-cart__actions">
+        {{> card-qty qty=qty}}
+        <button class="card-cart__remove" type="button" aria-label="Видалити" data-cart-remove>{{{icon "trash"}}}</button>
+      </div>
+    </div>
+    <div class="card-cart__row">
+      {{#if @partial-block}}<div class="card-option-list">{{> @partial-block}}</div>{{/if}}
+      <p class="card-cart__price">{{price}}</p>
+    </div>
+    {{else}}
+    <p class="card-cart__title">{{title}}</p>
+    {{#if @partial-block}}<div class="card-option-list">{{> @partial-block}}</div>{{/if}}
+    {{/if}}
+    <div class="card-cart__mobile-bar">
+      {{> card-qty qty=qty}}
+      {{#if price}}<p class="card-cart__price">{{price}}</p>{{/if}}
+      <button class="card-cart__remove" type="button" aria-label="Видалити" data-cart-remove>{{{icon "trash"}}}</button>
+    </div>
+  </div>
+  {{#unless price}}
+  <div class="card-cart__actions">
+    {{> card-qty qty=qty}}
+    <button class="card-cart__remove" type="button" aria-label="Видалити" data-cart-remove>{{{icon "trash"}}}</button>
+  </div>
+  {{/unless}}
+</div>

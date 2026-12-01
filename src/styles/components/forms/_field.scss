@@ -1,0 +1,195 @@
+// =====================================================
+// Поле форми: Input / Input (phone) / Input drop down / Textarea
+// Figma: «Поля форм» 646:14412, 646:14419, 1807:3892, 1762:26386
+// Розмітка: .field > .field__label + .field__control (+ .field__error)
+// Стани: :hover / :focus-within; демо — .is-hover / .is-focus / .is-error / .is-disabled
+// =====================================================
+.field {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-6);
+  width: 100%;
+  min-width: 0;
+  padding: var(--sp-14) var(--sp-22);
+  background: var(--color-white);
+  border: 1px solid var(--color-gray-light);
+  border-radius: var(--r-round);
+  font-size: var(--fs-small);
+  line-height: var(--lh-tight);
+  color: var(--color-dark);
+  transition: border-color var(--transition), opacity var(--transition);
+
+  &:hover,
+  &.is-hover,
+  &:focus-within,
+  &.is-focus,
+  &.is-open {
+    border-color: var(--color-gray);
+  }
+
+  &.is-error,
+  &.is-error:hover,
+  &.is-error:focus-within {
+    border-color: var(--color-red);
+  }
+
+  &.is-disabled,
+  &:has(:disabled) {
+    opacity: 0.5;
+    border-color: var(--color-gray-light);
+    pointer-events: none;
+  }
+
+  // Лейбл на рамці
+  &__label {
+    position: absolute;
+    top: -10.5px;
+    left: var(--sp-18);
+    padding: 0 var(--sp-4);
+    background: var(--color-white);
+    font-size: var(--fs-small);
+    font-weight: var(--fw-medium);
+    line-height: var(--lh-tight);
+    color: var(--color-dark);
+    white-space: nowrap;
+    pointer-events: none;
+  }
+
+  &__req { color: var(--color-red); }
+
+  // Власне поле вводу
+  &__control {
+    flex: 1 1 auto;
+    min-width: 0;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    font-size: var(--fs-small);
+    font-weight: var(--fw-medium);
+    line-height: var(--lh-tight);
+    color: var(--color-dark);
+
+    &::placeholder {
+      font-weight: var(--fw-regular);
+      color: var(--color-gray);
+      opacity: 1;
+    }
+  }
+
+  // Повідомлення про помилку під полем
+  &__error {
+    position: absolute;
+    left: 15px;
+    bottom: calc(-1 * var(--sp-6) - 1px);
+    transform: translateY(100%);
+    font-size: var(--fs-caption);
+    line-height: var(--lh-tight);
+    color: var(--color-red);
+    white-space: nowrap;
+    display: none;
+  }
+  &.is-error &__error { display: block; }
+
+  // ---------- Телефон ----------
+  &__country {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-4);
+    flex-shrink: 0;
+    color: var(--color-gray);
+    .icon--chevron-down-14 { transition: transform var(--transition); }
+  }
+  &__code {
+    flex-shrink: 0;
+    font-weight: var(--fw-medium);
+    color: var(--color-dark);
+  }
+
+  // ---------- Випадаючий список ----------
+  &--dropdown {
+    justify-content: space-between;
+    cursor: pointer;
+    padding: 0;
+  }
+  &__toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-6);
+    width: 100%;
+    padding: var(--sp-14) var(--sp-22);
+    text-align: left;
+    font-size: var(--fs-small);
+    line-height: var(--lh-tight);
+    color: var(--color-gray);
+    &:disabled { cursor: default; }
+    .icon { flex-shrink: 0; color: var(--color-gray); transition: transform var(--transition); }
+  }
+  &__value {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  &.is-filled &__value { font-weight: var(--fw-medium); color: var(--color-dark); }
+  &.is-open &__toggle .icon { transform: rotate(180deg); }
+
+  &__menu {
+    position: absolute;
+    z-index: 20;
+    top: calc(100% + var(--sp-6));
+    left: 0;
+    right: 0;
+    display: none;
+    padding: var(--sp-6);
+    background: var(--color-white);
+    border: 1px solid var(--color-gray-light);
+    border-radius: var(--r-20);
+    box-shadow: var(--shadow-32);
+  }
+  &.is-open &__menu { display: block; }
+  &__option {
+    display: block;
+    width: 100%;
+    padding: var(--sp-10) var(--sp-16);
+    border-radius: var(--r-14);
+    text-align: left;
+    font-size: var(--fs-small);
+    line-height: var(--lh-tight);
+    color: var(--color-dark);
+    transition: background var(--transition), color var(--transition);
+    &:hover { background: var(--color-gray-lighter-2); }
+    &.is-selected { color: var(--color-red); }
+  }
+
+  // ---------- Textarea ----------
+  &--textarea {
+    align-items: stretch;
+    min-height: 120px;
+    padding: var(--sp-14) var(--sp-22);
+    border-radius: var(--r-12);
+    @media (max-width: 767px) { min-height: 194px; }
+
+    .field__control {
+      resize: none;
+      min-height: 90px;
+      color: var(--color-black);
+      &::placeholder { color: var(--color-black); opacity: 0.5; }
+      @media (max-width: 767px) { min-height: 164px; }
+    }
+  }
+
+  // ---------- Email у банері підписки ----------
+  &--subscribe {
+    height: 50px;
+    padding: var(--sp-14) var(--sp-24);
+    backdrop-filter: blur(2px);
+    .field__control {
+      font-size: var(--fs-text-s);
+      font-weight: var(--fw-regular);
+      &::placeholder { color: var(--color-gray-dark); }
+    }
+  }
+}

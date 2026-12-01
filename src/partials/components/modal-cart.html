@@ -1,0 +1,40 @@
+{{!--
+  Модалка «Кошик запиту». Параметри:
+    id      — id модалки без префікса (відкриття: data-modal-open="{{id}}")
+    empty   — true: порожній стан
+    static  — true: статичне превʼю (UI-кіт), без overlay/fixed
+    badge   — текст бейджа ("3 товари")
+--}}
+<div class="modal{{#if static}} modal--static{{/if}}"{{#unless static}} id="modal-{{id}}" aria-hidden="true"{{/unless}}>
+  {{#unless static}}<div class="modal__overlay" data-modal-close></div>{{/unless}}
+  <div class="modal__window" role="dialog" aria-modal="{{#if static}}false{{else}}true{{/if}}" aria-label="Кошик запиту">
+    {{> modal-header title="Кошик запиту" badge=badge}}
+    <div class="modal__body">
+      {{#if empty}}
+        <div class="modal__split modal__split--empty">
+          <div class="modal__col modal__col--left">{{> modal-empty}}</div>
+        </div>
+      {{else}}
+        <div class="modal__split">
+          <div class="modal__col modal__col--left">
+            <div class="modal-request__slot">Список товарів кошика (картки — група cards)</div>
+            <div class="modal__summary">
+              <span>Всього вибрано обладнання:</span>
+              <b>4 од. ~ 3 100 000 ₴</b>
+            </div>
+          </div>
+          <div class="modal__col modal__col--right">
+            <div class="modal-request">
+              <div class="modal-request__head">
+                <p class="modal-request__title">Ваш запит на товар</p>
+                <p class="modal-request__subtitle">Залиште заявку, а ми підберемо рішення та <b>безкоштовно</b> проконсультуємо вас</p>
+              </div>
+              <div class="modal-request__slot">Форма запиту (поля — група forms)</div>
+              <p class="modal-request__consent">Надсилаючи запит, ви погоджуєтеся з обробкою персональних даних згідно з <a href="#">політикою конфіденційності</a> компанії РЕДМЕД</p>
+            </div>
+          </div>
+        </div>
+      {{/if}}
+    </div>
+  </div>
+</div>

@@ -1,0 +1,8 @@
+{{!-- Заявка / Рядок (документ для завантаження). Параметри: title, href, state, small=true (іконка 16 на мобайлі) --}}
+<a class="row-request{{#if small}} row-request--icon-16{{/if}} {{state}}" href="{{#if href}}{{href}}{{else}}#{{/if}}" download>
+  <span class="row-request__main">
+    <span class="row-request__icon">{{{icon "file-text-18"}}}</span>
+    <span class="row-request__title">{{title}}</span>
+  </span>
+  <span class="row-request__btn" aria-hidden="true">{{{icon "download-16-thin"}}}</span>
+</a>

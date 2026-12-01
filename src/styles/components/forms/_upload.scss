@@ -1,0 +1,76 @@
+// =====================================================
+// Завантаження файлу — Figma 1994:57835
+// .upload (порожній, пунктир) / .upload--file (завантажений файл)
+// Стани: :hover / .is-hover; .is-active (dragover / фокус); .is-disabled
+// =====================================================
+.upload {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-14);
+  width: 572px;
+  max-width: 100%;
+  padding: var(--sp-18);
+  overflow: hidden;
+  background: var(--color-gray-lighter-1);
+  border: 1px dashed var(--color-gray-light);
+  border-radius: var(--r-12);
+  cursor: pointer;
+  transition: border-color var(--transition), opacity var(--transition);
+
+  &:hover, &.is-hover { border-color: var(--color-gray); }
+  &.is-active, &:focus-within { border-color: var(--color-dark); }
+  &.is-disabled, &:has(:disabled) { opacity: 0.5; border-color: var(--color-gray-light); pointer-events: none; }
+
+  &__input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  &__icon {
+    display: flex;
+    flex-shrink: 0;
+    padding: var(--sp-6);
+    border-radius: var(--r-8);
+    background: var(--color-gray-light-50);
+    color: var(--color-gray);
+  }
+
+  &__text { display: flex; flex-direction: column; gap: var(--sp-4); min-width: 0; }
+  &__title {
+    font-size: var(--fs-small);
+    line-height: var(--lh-tight);
+    color: var(--color-dark);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  &__hint {
+    font-size: var(--fs-micro-s);
+    line-height: 1;
+    color: var(--color-gray);
+    white-space: nowrap;
+  }
+
+  // Завантажений файл
+  &--file {
+    width: auto;
+    display: inline-flex;
+    border-style: solid;
+    cursor: default;
+    &:hover { border-color: var(--color-gray-light); }
+  }
+
+  // Mobile
+  @media (max-width: 767px) {
+    &:not(.upload--file) {
+      width: 100%;
+      .upload__text { flex: 1; }
+      .upload__title { white-space: normal; }
+      .upload__hint { font-size: var(--fs-caption); line-height: var(--lh-tight); white-space: normal; }
+    }
+    &--file .upload__hint { line-height: var(--lh-tight); }
+  }
+}

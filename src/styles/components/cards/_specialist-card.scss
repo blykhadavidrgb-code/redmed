@@ -1,0 +1,86 @@
+// Звʼязатися з фахівцем (594:13829): кругла кнопка дзвінка + розгорнута картка
+.card-specialist {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--sp-12);
+  width: 100%;
+  max-width: 511px;
+  padding: var(--sp-18) var(--sp-22);
+  border-radius: var(--r-24);
+  background: var(--color-white);
+  box-shadow: var(--shadow-nav);
+  overflow: hidden;
+
+  &__head { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-12); }
+
+  &__title {
+    font-size: var(--fs-text);
+    font-weight: var(--fw-medium);
+    line-height: var(--lh-tight);
+    color: var(--color-black);
+  }
+
+  &__close {
+    display: inline-flex;
+    color: var(--color-gray);
+    transition: color var(--transition);
+    .icon { width: 19px; height: 19px; }
+    &:hover { color: var(--color-red); }
+  }
+
+  &__person { display: flex; align-items: center; gap: var(--sp-10); }
+  &__avatar { width: 42px; height: 42px; border-radius: var(--r-round); object-fit: cover; }
+  &__name { font-size: var(--fs-text); font-weight: var(--fw-medium); line-height: var(--lh-tight); color: var(--color-black); }
+  &__role { font-size: var(--fs-caption-l); line-height: var(--lh-text); color: var(--color-gray-dark); }
+
+  &__contacts { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-12) var(--sp-24); }
+  &__links { display: flex; flex-wrap: wrap; gap: var(--sp-6) var(--sp-14); }
+
+  &__link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-6);
+    font-size: var(--fs-small-d);
+    font-weight: var(--fw-medium);
+    line-height: var(--lh-text);
+    color: var(--color-black);
+    white-space: nowrap;
+    transition: color var(--transition);
+    .icon { width: 14px; height: 14px; color: var(--color-red); }
+    &:hover { color: var(--color-red); }
+  }
+
+  &__socials { display: flex; gap: var(--sp-8); }
+
+  &__social {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border: 0.7px solid var(--color-gray-light);
+    border-radius: var(--r-round);
+    color: var(--color-gray-darken);
+    transition: color var(--transition), border-color var(--transition);
+    .icon { width: 19px; height: 19px; }
+    &:hover { color: var(--color-red); border-color: var(--color-red); }
+  }
+}
+
+// Кругла кнопка «Подзвонити» (згорнутий стан віджета)
+.card-specialist-call {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--sp-16);
+  border: 5px solid var(--color-red-20);
+  border-radius: var(--r-round);
+  background: var(--color-red);
+  background-clip: padding-box;
+  box-shadow: var(--shadow-nav);
+  color: var(--color-white);
+  transition: background var(--transition);
+  .icon { width: 21px; height: 21px; }
+  &:hover, &.is-hover { background-color: var(--color-red-dark); }
+}

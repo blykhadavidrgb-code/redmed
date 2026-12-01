@@ -1,0 +1,14 @@
+{{!-- Сервіс / Картка. Params: accent (жирне слово заголовка), title (решта, light), text (HTML з <b>), img, href,
+     more (деф. «Записатися на консультацію»), narrow (true — вузька 342×480), class (is-hover | is-active) --}}
+<article class="card-service{{#if narrow}} card-service--narrow{{/if}} {{class}}">
+  <span class="card-service__plate" aria-hidden="true"></span>
+  <img class="card-service__arcs" src="/src/assets/img/cards/direction-arcs.svg" alt="" aria-hidden="true" />
+  <div class="card-service__media"><img class="card-service__img" src="{{img}}" alt="" loading="lazy" /></div>
+  <div class="card-service__content">
+    <div class="card-service__text">
+      <h3 class="card-service__title"><b>{{accent}}</b> {{title}}</h3>
+      {{#if text}}<p class="card-service__desc">{{{text}}}</p>{{/if}}
+    </div>
+    <a class="card-service__more" href="{{#if href}}{{href}}{{else}}#{{/if}}">{{#if more}}{{more}}{{else}}Записатися на консультацію{{/if}} {{{icon "arrow-up-right-18-thick"}}}<span class="card-service__more-circle">{{{icon "arrow-up-right-16"}}}</span></a>
+  </div>
+</article>

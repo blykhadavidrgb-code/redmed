@@ -1,0 +1,63 @@
+// Відділ / Картка (1993:57650) — контакти відділу. Desktop: картка з рамкою; Mobile: рядок з нижньою лінією
+.card-dept {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-16);
+  width: 100%;
+  height: 100%;
+  padding: var(--sp-24);
+  border: 1px solid var(--color-gray-light);
+  border-radius: var(--r-16);
+  background: var(--color-white);
+
+  &__title {
+    padding-bottom: var(--sp-16);
+    border-bottom: 1px solid var(--color-gray-light);
+    font-size: var(--fs-subtitle);
+    font-weight: var(--fw-medium);
+    line-height: var(--lh-tight);
+    color: var(--color-black);
+  }
+
+  &__list { display: flex; flex-direction: column; gap: var(--sp-10); }
+
+  &__item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--sp-4) var(--sp-10);
+  }
+
+  &__link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-10);
+    font-size: var(--fs-small-d);
+    font-weight: var(--fw-medium);
+    line-height: var(--lh-text);
+    color: var(--color-dark);
+    white-space: nowrap;
+    transition: color var(--transition);
+    .icon { flex-shrink: 0; width: 16px; height: 16px; color: var(--color-red); }
+    &:hover { color: var(--color-red); }
+  }
+
+  &__messengers {
+    font-size: var(--fs-caption);
+    line-height: var(--lh-tight);
+    color: var(--color-gray);
+    a { color: inherit; transition: color var(--transition); &:hover { color: var(--color-red); } }
+  }
+
+  @media (max-width: 767px) {
+    gap: var(--sp-14);
+    height: auto;
+    padding: var(--sp-24) var(--sp-16);
+    border: 0;
+    border-bottom: 1px solid var(--color-gray-light);
+    border-radius: 0;
+
+    &__title { padding-bottom: 0; border-bottom: 0; font-size: var(--fs-text); }
+    &__list { gap: var(--sp-8); }
+  }
+}

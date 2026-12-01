@@ -1,0 +1,120 @@
+// =====================================================
+// Соцмережі
+//  .social-footer — у футері, темний фон (Icons / Social Footer 1870:45417), 38px
+//  .social        — світлий фон (Icons / Social 1870:45526), 44px
+// =====================================================
+.social-footer {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-12);
+
+  &__link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border: 1px solid var(--color-gray-darken);
+    border-radius: var(--r-round);
+    color: var(--color-gray);
+    transition: background-color var(--transition), border-color var(--transition), color var(--transition), opacity var(--transition);
+
+    .icon { width: 22.4545px; height: 22.4545px; }
+    &--sm .icon { width: 15.5455px; height: 15.5455px; }
+
+    &:hover,
+    &.is-hover {
+      background: var(--color-white-12);
+      color: var(--color-gray-medium-2);
+    }
+    &:active,
+    &.is-active {
+      background: var(--color-white-22);
+      border-color: var(--color-gray-50);
+      color: var(--color-gray-medium-2);
+    }
+    &.is-disabled,
+    &[aria-disabled='true'] {
+      opacity: 0.5;
+      pointer-events: none;
+    }
+  }
+}
+
+// ---------- Світлий фон (Icons / Social) ----------
+.social {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-12);
+
+  &__link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--color-gray-light);
+    border-radius: var(--r-round);
+    color: var(--color-gray-darken);
+    transition: background-color var(--transition), border-color var(--transition), color var(--transition), opacity var(--transition);
+
+    .icon { width: 26px; height: 26px; }
+    &--sm .icon { width: 18px; height: 18px; }
+
+    &:hover,
+    &.is-hover { background: var(--color-white); color: var(--color-red); }
+    &:active,
+    &.is-active { background: var(--color-white); border-color: var(--color-red-50); color: var(--color-red); }
+    &.is-disabled,
+    &[aria-disabled='true'] { opacity: 0.5; pointer-events: none; }
+  }
+}
+
+// ---------- Месенджер (Icons / Social / Месенджер 1913:44858) ----------
+.messenger {
+  --m-brand: var(--color-telegram);
+  --m-brand-10: var(--color-telegram-10);
+  --m-brand-18: var(--color-telegram-18);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--color-gray-light);
+  border-radius: var(--r-round);
+  color: var(--color-gray-darken);
+  transition: background-color var(--transition), border-color var(--transition), color var(--transition), opacity var(--transition);
+
+  .icon { width: 18.909px; height: 18.909px; }
+
+  &--whatsapp { --m-brand: var(--color-green); --m-brand-10: var(--color-green-light-10); --m-brand-18: var(--color-green-light-18); }
+  &--viber { --m-brand: var(--color-viber); --m-brand-10: var(--color-viber-10); --m-brand-18: var(--color-viber-18); }
+
+  &:hover,
+  &.is-hover { background: var(--m-brand-10); border-color: var(--m-brand-18); color: var(--m-brand); }
+  &:active,
+  &.is-active { background: var(--m-brand); border-color: var(--m-brand); color: var(--color-white); }
+  &.is-disabled,
+  &[aria-disabled='true'] { opacity: 0.5; pointer-events: none; }
+}
+
+// ---------- Месенджер / Посилання (1995:57665) ----------
+.messenger-link {
+  font-size: var(--fs-caption);
+  line-height: var(--lh-tight);
+  color: var(--color-gray);
+  transition: color var(--transition), opacity var(--transition);
+
+  &:hover,
+  &.is-hover { color: var(--color-gray-darken); }
+  &:active,
+  &.is-active { color: var(--color-dark); }
+  &.is-disabled,
+  &[aria-disabled='true'] { opacity: 0.5; pointer-events: none; }
+
+  @media (max-width: 767px) {
+    &:hover { color: var(--color-gray); }
+  }
+}

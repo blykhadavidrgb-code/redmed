@@ -1,0 +1,138 @@
+// Напрям / Картка (1946:60656): Desktop Default / Hover, Mobile
+// Пропорції десктопу 461 × 480; фото в білій плашці внизу, на ховері — червона рамка, кола й збільшене фото.
+.card-direction {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  aspect-ratio: 461 / 480;
+  padding: var(--sp-38);
+  border: 1px solid var(--color-gray-light-60);
+  border-radius: var(--r-28);
+  background: var(--color-gray-lighter-5-80);
+  color: var(--color-black);
+  overflow: hidden;
+  isolation: isolate;
+  transition: background var(--transition), border-color var(--transition), box-shadow var(--transition);
+
+  &__content { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: flex-start; gap: var(--sp-32); }
+
+  &__title {
+    font-size: var(--fs-direction);
+    font-weight: var(--fw-medium);
+    line-height: var(--lh-tight);
+    b { font-weight: var(--fw-medium); }
+    span { font-weight: var(--fw-light); }
+    a { color: inherit; }
+    a::after { content: ''; position: absolute; inset: 0; z-index: 3; }
+  }
+
+  &__more {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-6);
+    font-size: var(--fs-text);
+    font-weight: var(--fw-medium);
+    line-height: var(--lh-tight);
+    white-space: nowrap;
+    transition: gap var(--transition);
+    .icon { width: 18px; height: 18px; color: var(--color-red); }
+  }
+
+  &__more-circle {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border-radius: var(--r-round);
+    background: var(--color-red);
+    color: var(--color-white);
+    .icon { width: 11px; height: 11px; color: currentColor; }
+  }
+
+  // Біла плашка під фото (4% відступи від країв, 44% висоти)
+  &__plate {
+    position: absolute;
+    left: 4%;
+    right: 4%;
+    bottom: 4%;
+    height: 43.75%;
+    border: 1px solid var(--color-gray-light-50);
+    border-radius: var(--r-24);
+    background: var(--color-white);
+    z-index: 0;
+    transition: opacity var(--transition);
+  }
+
+  // Декоративні кола (з'являються на ховері)
+  &__arcs {
+    position: absolute;
+    left: 50%;
+    top: 47.7%;
+    width: 117.4%;
+    max-width: none;
+    transform: translateX(-50%);
+    opacity: 0;
+    z-index: 0;
+    pointer-events: none;
+    transition: opacity var(--transition);
+  }
+
+  &__media {
+    position: absolute;
+    left: 9.5%;
+    right: 9.5%;
+    top: 50%;
+    bottom: 0;
+    z-index: 1;
+    transition: left 0.4s ease, right 0.4s ease, top 0.4s ease;
+  }
+
+  &__img { width: 100%; height: 100%; object-fit: contain; object-position: center bottom; }
+
+  // ---- Hover ----
+  &:hover,
+  &.is-hover {
+    border-color: var(--color-red);
+    background: var(--color-white);
+    box-shadow: var(--shadow-12);
+
+    .card-direction__plate { opacity: 0; }
+    .card-direction__arcs { opacity: 1; }
+    .card-direction__media { left: 5.2%; right: 5.2%; top: 37%; }
+    .card-direction__more { gap: var(--sp-8); .icon--arrow-up-right-18-thick { display: none; } }
+    .card-direction__more-circle { display: inline-flex; }
+  }
+
+  @media (max-width: 767px) {
+    aspect-ratio: auto;
+    gap: var(--sp-16);
+    padding: var(--sp-8);
+    border-radius: var(--r-20);
+
+    &__plate, &__arcs { display: none; }
+
+    &__media {
+      position: relative;
+      inset: auto;
+      order: -1;
+      display: flex;
+      justify-content: center;
+      height: 180px;
+      padding: 9px 16% 0;
+      border: 1px solid var(--color-gray-light-50);
+      border-radius: var(--r-16);
+      background: var(--color-white);
+      overflow: hidden;
+    }
+
+    &__content { gap: var(--sp-24); padding: 0 var(--sp-12) var(--sp-16); }
+    &__title { font-size: var(--fs-subtitle); }
+    &__more { font-size: var(--fs-small-d); .icon { width: 14px; height: 14px; } }
+
+    &:hover, &.is-hover {
+      .card-direction__media { left: auto; right: auto; top: auto; }
+    }
+  }
+}

@@ -1,0 +1,15 @@
+// Галерея / Мініатюра — 100 / 64 / 52
+.gallery-thumb {
+  position: relative; display: block; flex-shrink: 0; overflow: hidden;
+  width: 100px; height: 100px; padding: 0;
+  border: 1.389px solid var(--color-gray-light-60); border-radius: var(--r-16);
+  background: var(--color-white-50);
+  transition: border-color var(--transition), opacity var(--transition);
+  img { position: absolute; inset: 10%; width: 80%; height: 80%; object-fit: contain; }
+  &:hover, &.is-hover { border-color: var(--color-gray-light); }
+  &.is-active { border-color: var(--color-gray-50); }
+  &.is-disabled, &:disabled { opacity: 0.5; pointer-events: none; }
+  &--64 { width: 64px; height: 64px; border-width: 0.889px; border-radius: var(--r-10); }
+  &--52 { width: 52px; height: 52px; border-width: 0.722px; border-radius: var(--r-8); }
+}
+.gallery-thumbs { display: flex; gap: var(--sp-12); overflow-x: auto; scrollbar-width: none; &::-webkit-scrollbar { display: none; } }

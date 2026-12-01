@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="20" height="14" viewBox="104 88 20 14" fill="none"><g>
+<g>
+<path d="M104 92C104 89.7909 105.791 88 108 88H120C122.209 88 124 89.7909 124 92V98C124 100.209 122.209 102 120 102H108C105.791 102 104 100.209 104 98V92Z" fill="white" />
+<rect x="104" y="88" width="20" height="7" fill="#005BBB" />
+<rect x="104" y="95" width="20" height="7" fill="#FFD500" />
+<path d="M108 102H120C122.209 102 124 100.209 124 98V92C124 89.7909 122.209 88 120 88H108C105.791 88 104 89.7909 104 92V98C104 100.209 105.791 102 108 102Z" stroke-width="2" stroke="black" stroke-opacity="0.08" />
+</g>
+</g>
+</svg>
