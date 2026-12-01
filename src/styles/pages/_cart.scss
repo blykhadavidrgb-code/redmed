@@ -1,1 +1,659 @@
-// Сторінкові стилі: cart
+// =====================================================
+// Кошик запиту (#modal-cart) і Вибране (#modal-favorites) — глобальні модалки
+// Figma: «Кошик» 1055:68976 (1055:68977, 1055:69167, 1055:69450; mobile 1194:64819, 1196:64834, 1196:64735)
+//        «Вибране» 676:19900 (676:17960, 676:19472; mobile 1386:79446, 1386:79565)
+// Базові стилі — кіт: .modal (modals/_modal.scss), .card-cart / .card-qty (cards/_cart-item.scss),
+// .card-fav (cards/_fav-item.scss), .card-option (cards/_product-info.scss), .tabs-product, .field
+// =====================================================
+
+// ---------------- Кошик ----------------
+.cart-modal {
+  &__window {
+    max-width: 1200px;
+    height: min(768px, calc(100dvh - var(--sp-48)));
+  }
+
+  &__body {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .modal__split {
+    flex: 1 0 auto;
+    min-height: 0;
+    &[hidden] { display: none; }
+  }
+
+  // Ліва колонка: список + підсумок
+  &__list-col.modal__col--left {
+    justify-content: space-between;
+    gap: var(--sp-24);
+    padding: var(--sp-12) var(--sp-12) var(--sp-24);
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-16);
+    padding: var(--sp-24) var(--sp-12) 0;
+    border-top: 1px solid var(--color-gray-light);
+  }
+  &__summary-label {
+    font-size: var(--fs-14);
+    font-weight: var(--fw-medium);
+    line-height: var(--lh-120);
+    color: var(--color-gray);
+  }
+  &__summary-value {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-6);
+    font-size: var(--fs-18);
+    font-weight: var(--fw-medium);
+    line-height: var(--lh-120);
+    color: var(--color-black);
+    white-space: nowrap;
+  }
+
+  // Права колонка: форма
+  &__form-col.modal__col--right {
+    justify-content: center;
+    padding: var(--sp-32);
+    background: var(--color-gray-lighter-1);
+  }
+
+  // Порожній стан — на всю ширину
+  &__empty.modal__split--empty {
+    grid-template-columns: 1fr;
+    &::before { display: none; }
+  }
+}
+
+// Рядок кошика (обгортка над кіт .card-cart)
+.cart-item {
+  position: relative;
+  transition: opacity var(--transition);
+
+  & + & { border-top: 1px solid var(--color-gray-light-50); }
+
+  .card-cart__title {
+    display: -webkit-box;
+    width: 100%;
+    padding: 0;
+    text-align: left;
+    cursor: pointer;
+    transition: color var(--transition);
+    &:hover { color: var(--color-red); }
+  }
+  .card-cart__row > .card-cart__title { width: auto; }
+
+  .card-cart__img {
+    padding: 0;
+    cursor: pointer;
+  }
+
+  .card-cart__body > .card-option-list { margin-top: 0; }
+  .card-option-list { display: flex; flex-wrap: wrap; gap: var(--sp-6); }
+
+  .card-qty__btn[aria-disabled='true'] { cursor: default; &:hover { background: var(--color-gray-lighter-6); color: var(--color-gray-dark); } }
+  .card-qty__btn--minus { color: var(--color-gray-dark); }
+
+  .card-cart__remove:focus-visible,
+  .card-qty__btn:focus-visible,
+  .card-option:focus-visible,
+  .card-cart__title:focus-visible { outline: 2px solid var(--color-red-50); outline-offset: 2px; }
+
+  // Поки відкрита картка «Про товар» — решта рядків приглушені
+  .has-detail &:not(.is-open) { opacity: 0.5; }
+}
+
+// Шапка кошика / вибраного: Figma — Black
+.cart-modal .modal__title,
+.fav-modal .modal__title { color: var(--color-black); }
+
+// Права колонка — «Ваш запит на товар»
+.cart-request {
+  gap: var(--sp-32);
+  width: 100%;
+  max-width: 572px;
+  margin-inline: auto;
+
+  &__title.modal-request__title { color: var(--color-black); }
+  &__subtitle.modal-request__subtitle {
+    max-width: 420px;
+    margin-inline: auto;
+    color: var(--color-gray-darken);
+    b { line-height: var(--lh-120); color: var(--color-dark); }
+  }
+}
+
+.cart-form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-22);
+
+  &__fields {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-26);
+    width: 100%;
+
+    > .field--textarea { margin-top: var(--sp-6); }
+  }
+
+  &__row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--sp-10);
+    &--end { align-items: end; gap: var(--sp-12); }
+  }
+
+  &__group {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--sp-8);
+    min-width: 0;
+  }
+  &__label {
+    font-size: var(--fs-14);
+    font-weight: var(--fw-medium);
+    line-height: var(--lh-120);
+    color: var(--color-black);
+  }
+  &__messengers { display: flex; align-items: center; gap: var(--sp-8); }
+
+  // Лейбл на рамці — на сірому фоні колонки
+  .field__label { background: linear-gradient(to bottom, var(--color-gray-lighter-1), var(--color-white)); }
+  .field--textarea { min-height: 120px; .field__control { min-height: 90px; } }
+
+  &__submit {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--sp-22);
+    width: 100%;
+  }
+  &__btn { width: 324px; max-width: 100%; }
+  &__consent.modal-request__consent { max-width: 507px; color: var(--color-gray-darken); }
+}
+
+// ---------- «Відкритий товар» ----------
+.cart-detail-backdrop { display: none; }
+
+.cart-detail {
+  --arrow-top: 54px;
+  position: absolute;
+  z-index: 5;
+  top: var(--sp-12);
+  left: calc(563px + var(--sp-14));
+  display: flex;
+  flex-direction: column;
+  width: 460px;
+  max-height: min(627px, calc(100% - var(--sp-24)));
+  padding: var(--sp-6) 0;
+  border: 1px solid var(--color-gray-lighter-3);
+  border-radius: var(--r-14);
+  background: var(--color-white);
+  box-shadow: var(--shadow-cart-detail);
+  outline: none;
+  opacity: 0;
+  transform: translateX(-8px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+
+  &.is-visible { opacity: 1; transform: none; }
+  &[hidden] { display: none; }
+
+  // Хвостик до товару
+  &__arrow {
+    position: absolute;
+    top: var(--arrow-top);
+    left: -9px;
+    width: 16px;
+    height: 16px;
+    margin-top: -8px;
+    border-top: 1px solid var(--color-gray-lighter-3);
+    border-left: 1px solid var(--color-gray-lighter-3);
+    background: var(--color-white);
+    transform: rotate(-45deg);
+  }
+
+  // Нижній градієнт над прокруткою
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 56px;
+    border-radius: 0 0 var(--r-14) var(--r-14);
+    background: linear-gradient(to bottom, transparent, var(--color-white));
+    pointer-events: none;
+  }
+
+  &__head { display: none; }
+
+  &__scroll {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-16);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-bottom: var(--sp-32);
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-gray) var(--color-gray-light);
+    &::-webkit-scrollbar { width: 5px; }
+    &::-webkit-scrollbar-track { margin: var(--sp-20) 0; border-radius: var(--r-round); background: var(--color-gray-light); }
+    &::-webkit-scrollbar-thumb { border-radius: var(--r-round); background: var(--color-gray); }
+  }
+
+  &__top {
+    display: flex;
+    gap: var(--sp-12);
+    padding: 0 var(--sp-24) 0 var(--sp-6);
+  }
+  &__media {
+    flex-shrink: 0;
+    width: 200px;
+    height: 200px;
+    overflow: hidden;
+    border-radius: var(--r-16);
+    background: var(--color-gray-lighter-2);
+    box-shadow: var(--shadow-navy-10);
+    img { width: 100%; height: 100%; object-fit: cover; }
+  }
+  &__info {
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--sp-16);
+    padding-top: var(--sp-12);
+  }
+  &__info-main { display: flex; flex-direction: column; gap: var(--sp-8); }
+  &__title {
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    font-size: var(--fs-18);
+    font-weight: var(--fw-medium);
+    line-height: var(--lh-120);
+    color: var(--color-black);
+  }
+  &__marks { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-8); }
+  &__marks-main { display: flex; align-items: center; gap: var(--sp-10); min-width: 0; }
+  &__ce { width: 17px; height: 12px; object-fit: contain; }
+  &__md {
+    padding: var(--sp-3) var(--sp-5);
+    border: 0.68px solid var(--color-gray-light);
+    border-radius: var(--r-4);
+    background: var(--color-gray-lighter-4-20);
+    font-size: var(--fs-9);
+    font-weight: var(--fw-semibold);
+    line-height: var(--lh-120);
+    color: var(--color-gray-dark);
+  }
+  &__risk {
+    font-size: var(--fs-12);
+    line-height: var(--lh-120);
+    color: var(--color-gray-darken);
+    white-space: nowrap;
+    b { font-weight: var(--fw-medium); color: var(--color-gray-darkest); }
+  }
+  &__country {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-8);
+    flex-shrink: 0;
+    font-size: var(--fs-12);
+    font-weight: var(--fw-medium);
+    color: var(--color-black);
+    img { width: 16px; height: 16px; }
+  }
+  &__country-name { display: none; }
+
+  &__more-link.btn {
+    width: 100%;
+    color: var(--color-black);
+    font-size: var(--fs-14);
+    font-weight: var(--fw-medium);
+    justify-content: center;
+    .icon { width: 14px; height: 14px; color: var(--color-red); }
+  }
+
+  &__options {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-18);
+    padding: 0 var(--sp-12);
+  }
+  &__option { display: flex; flex-direction: column; gap: var(--sp-8); }
+  &__prop {
+    font-size: var(--fs-12);
+    line-height: var(--lh-120);
+    color: var(--color-gray-darken);
+    b { font-weight: var(--fw-medium); color: var(--color-black); }
+  }
+  .card-option-list { display: flex; flex-wrap: wrap; gap: var(--sp-6); }
+
+  &__tabs { display: flex; flex-direction: column; gap: var(--sp-16); }
+  &__tablist.tabs-product {
+    gap: 0;
+    border-bottom: 1px solid var(--color-gray-light);
+    .tabs-product__tab { flex: 1 0 auto; }
+  }
+  &__panel {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-12);
+    padding: 0 var(--sp-24) 0 var(--sp-12);
+  }
+  &__text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-4);
+    p { font-size: var(--fs-14); line-height: var(--lh-150); color: var(--color-gray-dark); }
+  }
+  &__subtitle {
+    font-size: var(--fs-16);
+    font-weight: var(--fw-medium);
+    line-height: var(--lh-120);
+    color: var(--color-gray-darkest);
+  }
+  &__more {
+    overflow: hidden;
+    &.is-collapsed { max-height: 66px; }
+  }
+  &__specs { display: flex; flex-direction: column; gap: var(--sp-6); margin: 0; }
+  &__spec {
+    display: grid;
+    grid-template-columns: minmax(0, 200px) minmax(0, 1fr);
+    align-items: center;
+    gap: var(--sp-8);
+    font-size: var(--fs-12);
+    line-height: var(--lh-150);
+    dt { margin: 0; color: var(--color-gray-dark); }
+    dd { margin: 0; color: var(--color-black); overflow-wrap: anywhere; }
+  }
+  &__toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-6);
+    align-self: flex-start;
+    font-size: var(--fs-14);
+    font-weight: var(--fw-medium);
+    line-height: var(--lh-120);
+    color: var(--color-gray-darkest);
+    transition: color var(--transition);
+    .icon { width: 14px; height: 14px; opacity: 0.5; transition: transform var(--transition); }
+    &[aria-expanded='false'] .icon { transform: rotate(180deg); }
+    &:hover { color: var(--color-red); }
+  }
+}
+
+// ---------------- Вибране ----------------
+.fav-modal {
+  &__window.modal__window {
+    max-width: 720px;
+    height: min(754px, calc(100dvh - var(--sp-48)));
+  }
+
+  .modal__header {
+    padding: var(--sp-24) var(--sp-32);
+    border-bottom-color: var(--color-gray-lighter-3);
+  }
+  .modal__clear[hidden] { display: none; }
+
+  &__search { flex-shrink: 0; padding: var(--sp-16) var(--sp-24) 0; }
+  &__search-field.search-field {
+    width: 100%;
+    .icon { width: 16px; height: 16px; color: var(--color-black); opacity: 0.6; }
+    .search-field__input { font-size: var(--fs-12); }
+  }
+
+  &__body {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    margin-top: var(--sp-16);
+    padding: 0 var(--sp-12) var(--sp-16) var(--sp-18);
+    scrollbar-gutter: stable;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-gray-light) var(--color-gray-lighter-2);
+    &::-webkit-scrollbar { width: 6px; }
+    &::-webkit-scrollbar-track { border-radius: var(--r-round); background: var(--color-gray-lighter-2); }
+    &::-webkit-scrollbar-thumb { border-radius: var(--r-round); background: var(--color-gray-light); }
+  }
+
+  &__list { display: flex; flex-direction: column; gap: var(--sp-10); }
+  &__item[hidden] { display: none; }
+
+  .card-fav__request { flex-shrink: 0; }
+  .card-fav__request.is-active:hover { border-color: var(--color-red); }
+
+  &__nothing {
+    padding: var(--sp-40) 0;
+    text-align: center;
+    font-size: var(--fs-14);
+    color: var(--color-gray);
+  }
+
+  &__empty {
+    flex: 1 1 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--sp-32) var(--sp-24);
+    &[hidden] { display: none; }
+  }
+
+  &__footer {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-8);
+    padding: var(--sp-24);
+    border-top: 1px solid var(--color-gray-lighter-3);
+  }
+  &__back.btn { color: var(--color-black); }
+  &__checkout.btn {
+    .icon { width: 18px; height: 18px; }
+    &:disabled { opacity: 0.5; }
+  }
+}
+
+// ---------------- Адаптив ----------------
+@media (max-width: 1279px) {
+  .cart-modal {
+    .modal__split { grid-template-columns: minmax(0, 1fr) 1px minmax(0, 1fr); }
+    &__form-col.modal__col--right { padding: var(--sp-32) var(--sp-24); }
+  }
+  .cart-request { gap: var(--sp-24); }
+  .cart-form__row { grid-template-columns: 1fr; gap: var(--sp-26); }
+  .cart-form__row--end { gap: var(--sp-26); }
+  // Поповер не влазить праворуч — відкриваємо поверх правої колонки
+  .cart-detail { left: calc(50% + var(--sp-14)); width: min(460px, calc(50% - var(--sp-28))); }
+  .cart-detail__top { flex-direction: column; padding: 0 var(--sp-12); }
+  .cart-detail__media { width: 100%; height: auto; aspect-ratio: 16 / 10; }
+  .cart-detail__info { padding-top: 0; }
+}
+
+@media (max-width: 1023px) {
+  .cart-modal__window { height: calc(100dvh - var(--sp-48)); }
+  .cart-modal .modal__split { display: flex; flex-direction: column; &::before { display: none; } }
+  .cart-modal__list-col.modal__col--left { padding-bottom: var(--sp-32); }
+  .cart-modal__form-col.modal__col--right { border-top: 1px solid var(--color-gray-light); }
+  .cart-form__row { grid-template-columns: 1fr 1fr; gap: var(--sp-10); }
+  .cart-form__row--end { gap: var(--sp-12); }
+}
+
+@media (max-width: 1023px) and (min-width: 768px) {
+  // Планшет: картка «Про товар» — по центру вікна
+  .cart-detail-backdrop:not([hidden]) {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    background: var(--color-overlay);
+  }
+  .cart-detail {
+    top: 50% !important;
+    left: 50%;
+    width: min(520px, calc(100% - var(--sp-48)));
+    transform: translate(-50%, -48%);
+    &.is-visible { transform: translate(-50%, -50%); }
+  }
+  .cart-detail__arrow { display: none; }
+  .cart-detail__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--sp-10) var(--sp-16) var(--sp-12);
+  }
+  .cart-detail__head-title { font-size: var(--fs-20); font-weight: var(--fw-medium); color: var(--color-black); }
+}
+
+@media (max-width: 767px) {
+  // Обидві модалки — на весь екран
+  .cart-modal,
+  .fav-modal {
+    .modal__window {
+      height: 100dvh;
+      max-height: 100dvh;
+      border-radius: 0;
+      &::before { display: none; }
+    }
+    .modal__header { padding: var(--sp-16) var(--sp-12); }
+    .modal__title { font-size: var(--fs-20); }
+  }
+
+  .cart-modal {
+    &__window { height: 100dvh; }
+    .modal__body { overflow-y: auto; }
+    .modal__split { flex: 1 0 auto; gap: var(--sp-32); }
+    &__list-col.modal__col--left { gap: var(--sp-16); padding: var(--sp-16) var(--sp-12) 0; }
+    &__summary-label { max-width: 110px; }
+    &__form-col.modal__col--right {
+      padding: var(--sp-38) var(--sp-12);
+      border-top: 0;
+      border-radius: var(--r-32) var(--r-32) 0 0;
+      background: var(--color-gray-lighter-2);
+    }
+    &__empty.modal__split--empty .modal__col--left { flex: 1 0 auto; justify-content: center; }
+  }
+
+  .cart-item {
+    .card-cart { padding: var(--sp-16) 0; }
+    .card-cart__title { line-height: var(--lh-120); }
+    .card-option-list { gap: var(--sp-8) var(--sp-6); }
+    .card-qty__value { font-size: var(--fs-16); }
+    .card-cart__mobile-bar .card-cart__price { flex: 1 1 0; text-align: right; }
+  }
+
+  .cart-request {
+    gap: var(--sp-24);
+    &__title.modal-request__title { font-size: var(--fs-24); }
+    &__subtitle.modal-request__subtitle { font-size: var(--fs-15); b { font-size: var(--fs-16); line-height: var(--lh-150); } }
+  }
+  .cart-form {
+    &__fields { gap: var(--sp-32); }
+    &__row,
+    &__row--end { display: flex; flex-direction: column; align-items: stretch; gap: var(--sp-32); }
+    &__row--end { gap: var(--sp-24); }
+    > .cart-form__fields > .field--textarea { margin-top: 0; }
+    .field__label { background: linear-gradient(to bottom, var(--color-gray-lighter-2), var(--color-white)); }
+    .field--textarea { min-height: 120px; .field__control { min-height: 90px; } }
+    &__btn.btn { width: 100%; --btn-h: 55px; --btn-px: var(--sp-32); }
+    &__consent.modal-request__consent { font-size: var(--fs-13); }
+  }
+
+  // «Про товар» — шторка знизу
+  .cart-detail-backdrop:not([hidden]) {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    background: var(--color-overlay);
+  }
+  .cart-detail {
+    top: auto !important;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: auto;
+    max-height: calc(100% - var(--sp-64));
+    padding: 0;
+    border: 0;
+    border-radius: var(--r-24) var(--r-24) 0 0;
+    transform: translateY(100%);
+    opacity: 1;
+    transition: transform 0.3s ease;
+    &.is-visible { transform: none; }
+    &::before {
+      content: '';
+      position: absolute;
+      top: calc(var(--sp-8) * -1 - 4px);
+      left: 50%;
+      width: 40px;
+      height: 4px;
+      margin-left: -20px;
+      border-radius: var(--r-round);
+      background: var(--color-white-60);
+    }
+    &::after { border-radius: 0; height: 40px; }
+  }
+  .cart-detail__arrow { display: none; }
+  .cart-detail__head {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--sp-20) var(--sp-12) var(--sp-16);
+  }
+  .cart-detail__head-title { font-size: var(--fs-20); font-weight: var(--fw-medium); line-height: var(--lh-120); color: var(--color-black); }
+  .cart-detail__scroll { gap: var(--sp-24); padding-top: var(--sp-4); }
+  .cart-detail__top { flex-direction: column; gap: var(--sp-20); padding: 0 var(--sp-12); }
+  .cart-detail__media { width: 100%; height: auto; aspect-ratio: 366 / 222; img { object-fit: contain; } }
+  .cart-detail__info { gap: var(--sp-20); padding-top: var(--sp-4); }
+  .cart-detail__info-main { gap: var(--sp-12); }
+  .cart-detail__title { font-size: var(--fs-20); -webkit-line-clamp: 5; }
+  .cart-detail__country-name { display: inline; }
+  .cart-detail__more-link.btn { --btn-h: 52px; font-size: var(--fs-16); }
+  .cart-detail__options { gap: var(--sp-20); }
+  .cart-detail__panel { padding: 0 var(--sp-12); }
+  .cart-detail__tablist.tabs-product { margin-inline: var(--sp-12); }
+  .cart-detail__spec { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); }
+
+  // Вибране — на весь екран
+  .fav-modal {
+    &__window.modal__window { max-width: none; }
+    .modal__header { border-bottom: 0; }
+    .modal__heading { flex-wrap: nowrap; }
+    .modal__clear { white-space: nowrap; }
+    &__search { padding: 0 var(--sp-12); }
+    &__body { margin-top: var(--sp-16); padding: 0 var(--sp-12) var(--sp-16); scrollbar-gutter: auto; }
+    &__list { gap: var(--sp-12); }
+    .card-fav__title { -webkit-line-clamp: 3; }
+    &__footer {
+      padding: var(--sp-12);
+      border-top: 0;
+      background: var(--color-white);
+      box-shadow: var(--shadow-buy);
+    }
+    &__back.btn { flex: 0 0 auto; }
+    &__checkout.btn { flex: 1 1 auto; --btn-px: var(--sp-16); }
+  }
+}

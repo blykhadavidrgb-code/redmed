@@ -534,3 +534,30 @@ body.is-mmenu-open {
   .menu-overlay { z-index: 111; }
   .phones { z-index: 112; }
 }
+
+// Назва виробника в один рядок з трикрапкою (як у макеті), прапор — у рядку
+.menu-makers .card-maker__name {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  .icon { display: inline-block; margin-left: var(--sp-6); vertical-align: -2px; }
+}
+
+.mega--solutions { gap: var(--sp-20); }
+.mmenu-catalog { text-align: left; }
+.mmenu__body > .menu-desc:last-child { border-bottom: 0; }
+
+// Головне мобільне меню — на весь екран (988:45058), нижня навігація прихована; у підменю — видима
+@media (max-width: 767px) {
+  body.is-mmenu-main .bottom-nav {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(calc(100% + var(--sp-12)));
+  }
+  .bottom-nav { transition: opacity var(--transition), transform var(--transition), visibility var(--transition); }
+  .mmenu__body--main { padding-bottom: calc(var(--sp-16) + env(safe-area-inset-bottom, 0px)); }
+}
+
+// Мобільний перемикач мови: список по центру під прапором (1405:80070)
+.mhead .lang--mobile .lang__menu { right: auto; left: 50%; transform: translateX(-50%); }

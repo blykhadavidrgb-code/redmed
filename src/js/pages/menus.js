@@ -179,12 +179,14 @@ export default function init() {
     const name = trigger.dataset.menu;
     trigger.addEventListener('click', (e) => {
       e.preventDefault();
+      // клік одразу після відкриття наведенням не закриває меню
+      if (current && current.trigger === trigger && current.hoverAt && Date.now() - current.hoverAt < 700) return;
       toggle(name, trigger);
     });
     let timer;
     trigger.addEventListener('mouseenter', () => {
       if (!current || current.name === 'contact' || current.trigger === trigger) return;
-      timer = setTimeout(() => open(name, trigger), 150);
+      timer = setTimeout(() => { open(name, trigger); if (current) current.hoverAt = Date.now(); }, 150);
     });
     trigger.addEventListener('mouseleave', () => clearTimeout(timer));
   });
@@ -221,6 +223,7 @@ export default function init() {
     });
     const body = mmenu.querySelector(`[data-mmenu-panel="${name}"] .mmenu__body`);
     if (body) body.scrollTop = 0;
+    document.body.classList.toggle('is-mmenu-main', name === 'main');
     setBottomActive(name);
   };
 
@@ -249,7 +252,7 @@ export default function init() {
     if (!mmenu || mmenu.hidden) return;
     if (current?.trigger && mmenu.contains(current.trigger)) close();
     mmenu.classList.remove('is-open');
-    document.body.classList.remove('is-mmenu-open');
+    document.body.classList.remove('is-mmenu-open', 'is-mmenu-main');
     mmPanel = null;
     setBottomActive(null);
     mmenu._t = setTimeout(() => { mmenu.hidden = true; position(); }, CLOSE_MS);
