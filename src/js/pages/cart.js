@@ -38,7 +38,7 @@
 // Форма кошика — form[data-request-form] (валідація/відправка — popup.js); після 'request:sent'
 // з цієї форми кошик очищується.
 // =====================================================
-import { openModal, closeModal } from '../kit/modals.js';
+import { openModal } from '../kit/modals.js';
 import { initTabs } from '../kit/navigation.js';
 
 const KEY_CART = 'redmed:cart';
@@ -174,7 +174,7 @@ function plural(n, one, few, many) {
   return many;
 }
 const goodsLabel = (n) => `${n} ${plural(n, 'товар', 'товари', 'товарів')}`;
-const money = (n) => `${Math.round(n).toLocaleString('uk-UA').replace(/\s/g, ' ')} ₴`;
+const money = (n) => `${Math.round(n).toLocaleString('uk-UA').replace(/\s/g, '\u00a0')}\u00a0₴`;
 
 function normalizeOptions(options) {
   if (!options) return [];
@@ -359,6 +359,19 @@ function cartItemHtml(item, idx) {
   </li>`;
 }
 
+// Після перерендеру повертаємо фокус на «ту саму» кнопку
+function focusMemo(list, actAttr, keyOf) {
+  const ae = document.activeElement;
+  if (!ae || !list.contains(ae) || !ae.dataset[actAttr]) return () => {};
+  const key = keyOf(ae);
+  const act = ae.dataset[actAttr];
+  return () => {
+    const host = [...list.children].find((li) => li.dataset.key === key || li.dataset.id === key);
+    const target = host && [...host.querySelectorAll(`[data-${actAttr.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`)}="${act}"]`)].find((b) => b.offsetParent !== null);
+    target?.focus({ preventScroll: true });
+  };
+}
+
 function renderCart() {
   if (!cartModal) return;
   const list = cartModal.querySelector('[data-cart-list]');
@@ -373,7 +386,9 @@ function renderCart() {
   empty.hidden = n !== 0;
   cartModal.classList.toggle('is-empty', n === 0);
 
+  const restore = focusMemo(list, 'cartAct', (el) => el.closest('.cart-item')?.dataset.key);
   list.innerHTML = state.cart.map(cartItemHtml).join('');
+  restore();
   const units = state.cart.reduce((s, i) => s + i.qty, 0);
   const sum = state.cart.reduce((s, i) => s + (i.price != null ? i.price * i.qty : 0), 0);
   total.innerHTML = `<span>${units} од.</span>${sum ? `<span aria-hidden="true">~</span><span>${money(sum)}</span>` : ''}`;
@@ -596,7 +611,10 @@ function renderFav() {
   if (badge) badge.textContent = goodsLabel(n);
   const clear = favModal.querySelector('.modal__clear');
   if (clear) clear.hidden = n === 0;
-  favModal.querySelector('[data-fav-list]').innerHTML = state.fav.map(favItemHtml).join('');
+  const list = favModal.querySelector('[data-fav-list]');
+  const restore = focusMemo(list, 'favAct', (el) => el.dataset.id);
+  list.innerHTML = state.fav.map(favItemHtml).join('');
+  restore();
   favModal.querySelector('[data-fav-empty]').hidden = n !== 0;
   favModal.classList.toggle('is-empty', n === 0);
   const checkout = favModal.querySelector('[data-fav-checkout]');
@@ -762,7 +780,9 @@ function load() {
   const cart = read(KEY_CART);
   const fav = read(KEY_FAV);
   const seeded = read(KEY_SEEDED);
-  state.cart = Array.isArray(cart) ? cart.map(normalizeItem).filter(Boolean).map((it, i) => ({ ...it, details: cart[i].details || null })) : [];
+  state.cart = Array.isArray(cart)
+    ? cart.filter((c) => c && c.id).map((c) => ({ ...normalizeItem(c), details: c.details || null }))
+    : [];
   state.fav = Array.isArray(fav) ? fav.filter((f) => f && f.id) : [];
   if (!seeded && !state.cart.length && !state.fav.length) {
     state.cart = SEED_CART.map((i) => ({ ...normalizeItem(i), details: i.details }));
@@ -840,5 +860,4 @@ export default function init() {
   }).observe(document.querySelector('main') || document.body, { childList: true, subtree: true });
 
   update();
-  void closeModal;
 }
