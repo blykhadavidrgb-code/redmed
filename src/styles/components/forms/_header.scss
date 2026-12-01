@@ -147,6 +147,11 @@
   @media (max-width: 1279px) {
     &__search { display: none !important; }
     &__search-btn { display: inline-flex !important; }
+    &__right { gap: var(--sp-12); }
+    &__nav { gap: var(--sp-8); }
+    &__link { font-size: var(--fs-caption-l); }
+    // «Зв'язок» — лише іконка телефону + шеврон
+    &__contact { font-size: 0; gap: var(--sp-4); }
   }
   @media (max-width: 1023px) {
     border-bottom: 0;
