@@ -1,1 +1,442 @@
-// Сторінкові стилі: popup
+// =====================================================
+// Поп-ап з формою заявки (Figma 1215:64792) і «Запит успішно надіслано» (1055:69549 / 1196:64758)
+// Оболонка — кіт .modal (src/styles/components/modals/_modal.scss); тут — розміри вікна і вміст.
+//   .popup            модифікатор модалки: desktop — вікно по центру; ≤767px — на весь екран
+//   .popup-form       форма заявки (поля — кіт .field, .chip, .btn-messenger)
+//   .popup-success    картка успішної відправки
+// =====================================================
+
+// ---------- Оболонка ----------
+.popup {
+  .popup__window {
+    max-width: 636px;
+    border-radius: var(--r-32);
+    box-shadow: var(--shadow-32);
+  }
+
+  .popup__close {
+    position: absolute;
+    z-index: 2;
+    top: var(--sp-22);
+    right: var(--sp-22);
+  }
+
+  .popup__scroll {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--sp-38);
+    padding: var(--sp-32);
+  }
+
+  &__head {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--sp-12);
+    max-width: 435px;
+    text-align: center;
+  }
+
+  &__title {
+    font-size: var(--fs-28);
+    font-weight: var(--fw-medium);
+    line-height: var(--lh-120);
+    color: var(--color-black);
+  }
+  &__accent { color: var(--color-red); }
+
+  &__subtitle {
+    font-size: var(--fs-16);
+    line-height: var(--lh-140);
+    color: var(--color-gray-darken);
+    b { font-weight: var(--fw-medium); color: var(--color-dark); }
+  }
+
+  @media (max-width: 767px) {
+    // Повноекранний варіант (Figma Mobile 390 × 800)
+    .popup__window {
+      max-width: none;
+      height: 100dvh;
+      max-height: 100dvh;
+      border-radius: 0;
+      box-shadow: none;
+      &::before { display: none; }
+    }
+
+    .popup__close {
+      top: var(--sp-12);
+      right: var(--sp-12);
+    }
+
+    .popup__scroll {
+      gap: var(--sp-28);
+      padding: var(--sp-38) var(--sp-18) var(--sp-28);
+    }
+
+    &__head { gap: var(--sp-10); max-width: 354px; }
+    &__title { font-size: var(--fs-24); }
+    &__subtitle {
+      max-width: 300px;
+      font-size: var(--fs-14);
+      line-height: var(--lh-150);
+    }
+  }
+}
+
+// ---------- Форма ----------
+.popup-form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-36);
+  width: 100%;
+  max-width: 572px;
+
+  &__fields {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-24);
+    width: 100%;
+  }
+
+  &__row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--sp-12);
+    align-items: start;
+    &--end { align-items: end; }
+  }
+
+  // Поля кіту: висота 46/47 як у макеті
+  .field:not(.field--textarea) { min-height: 46px; }
+
+  &__group {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--sp-8);
+    min-width: 0;
+    &--interest {
+      gap: var(--sp-10);
+      padding-inline: var(--sp-23);
+    }
+  }
+
+  &__label {
+    font-size: var(--fs-14);
+    font-weight: var(--fw-medium);
+    line-height: var(--lh-120);
+    color: var(--color-black);
+  }
+
+  &__messengers {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-8);
+  }
+
+  &__chips {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--sp-8);
+    width: 100%;
+  }
+
+  // Група чипів з помилкою (обовʼязковий вибір)
+  [data-chip-group].is-error .chip { border-color: var(--color-red); }
+  &__group-error {
+    font-size: var(--fs-caption);
+    line-height: var(--lh-120);
+    color: var(--color-red);
+  }
+
+  &__submit {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--sp-22);
+  }
+
+  &__btn {
+    min-width: 197px;
+    &.is-loading {
+      pointer-events: none;
+      color: transparent;
+      &::after {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 22px;
+        height: 22px;
+        margin: -11px 0 0 -11px;
+        border: 2px solid var(--color-white-40);
+        border-top-color: var(--color-white);
+        border-radius: 50%;
+        animation: popup-spin 0.7s linear infinite;
+      }
+    }
+  }
+
+  &__consent {
+    font-size: var(--fs-14);
+    line-height: var(--lh-150);
+    color: var(--color-gray-darken);
+    text-align: center;
+  }
+  &__link {
+    font-weight: var(--fw-medium);
+    line-height: var(--lh-140);
+    color: var(--color-dark);
+    text-decoration: underline;
+    text-underline-position: from-font;
+    transition: color var(--transition);
+    &:hover { color: var(--color-red); }
+  }
+
+  @media (max-width: 767px) {
+    gap: var(--sp-28);
+
+    &__fields { gap: var(--sp-28); }
+    &__row {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--sp-32);
+    }
+    // на мобайлі кіт зменшує --fs-small до 13px, а в макеті поля 14px
+    .field,
+    .field__label,
+    .field__control { font-size: var(--fs-14); }
+
+    &__group--messenger { gap: var(--sp-10); }
+    &__group--interest { padding-inline: 0; }
+    &__chips { justify-content: flex-start; }
+
+    // Месенджери 42px (Figma «Месенджер», Size=42)
+    .btn-messenger--32 {
+      --msg-size: 42px;
+      &[aria-pressed='true'] {
+        gap: var(--sp-9);
+        padding: 0 var(--sp-20) 0 var(--sp-14);
+        .btn-messenger__label {
+          font-size: var(--fs-14);
+          font-weight: var(--fw-medium);
+          line-height: var(--lh-150);
+        }
+      }
+    }
+
+    &__submit { width: 100%; gap: var(--sp-16); }
+    &__btn { width: 100%; }
+    &__consent,
+    &__link {
+      font-size: var(--fs-13);
+      line-height: var(--lh-120);
+    }
+  }
+}
+
+@keyframes popup-spin {
+  to { transform: rotate(360deg); }
+}
+
+// ---------- Успішна відправка ----------
+.popup--success {
+  .popup__window.popup-success {
+    max-width: 680px;
+    border: 1px solid var(--color-gray-light);
+    border-radius: var(--r-24);
+    box-shadow: var(--shadow-card);
+  }
+  .popup__close {
+    top: var(--sp-17);
+    right: var(--sp-18);
+  }
+  .popup__scroll {
+    gap: var(--sp-48);
+    padding: var(--sp-48);
+  }
+
+  @media (max-width: 767px) {
+    .popup__window.popup-success {
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+    }
+    .popup__close { top: var(--sp-16); right: var(--sp-12); }
+    .popup__scroll {
+      justify-content: space-between;
+      gap: var(--sp-32);
+      margin-top: 56px; // modal-header 56px (тільки хрестик)
+      padding: var(--sp-24) var(--sp-12);
+    }
+  }
+}
+
+.popup-success {
+  &__head {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--sp-20);
+    width: 100%;
+  }
+  &__ring {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 82px;
+    height: 82px;
+    border-radius: var(--r-round);
+    background: var(--color-green-light-10);
+    .icon { width: 44px; height: 44px; }
+  }
+  &__text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-10);
+    text-align: center;
+  }
+  &__title {
+    font-size: var(--fs-26);
+    font-weight: var(--fw-medium);
+    line-height: var(--lh-120);
+    color: var(--color-black);
+  }
+  &__desc {
+    font-size: var(--fs-16);
+    line-height: var(--lh-150);
+    color: var(--color-gray-dark);
+    b { font-weight: var(--fw-medium); color: var(--color-dark); }
+  }
+
+  &__details {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--sp-16);
+    width: 100%;
+  }
+  &__caption {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--sp-4) var(--sp-8);
+  }
+  &__caption-title {
+    font-size: var(--fs-18);
+    font-weight: var(--fw-medium);
+    line-height: var(--lh-120);
+    color: var(--color-dark);
+  }
+
+  &__summary {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-16);
+    width: 100%;
+    padding: var(--sp-22) var(--sp-20);
+    border: 1px solid var(--color-gray-light-40);
+    border-radius: var(--r-12);
+    background: var(--color-gray-lighter-1);
+    list-style: none;
+    &:empty { display: none; }
+  }
+  &__item {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-24);
+    font-size: var(--fs-14);
+    font-weight: var(--fw-medium);
+    line-height: var(--lh-120);
+    color: var(--color-dark);
+  }
+  &__name {
+    display: flex;
+    gap: var(--sp-4);
+    min-width: 0;
+  }
+  &__num { flex-shrink: 0; color: var(--color-gray); }
+  &__line {
+    flex: 1 1 auto;
+    min-width: var(--sp-24);
+    border-top: 1px dashed var(--color-gray-light);
+  }
+  &__value {
+    flex-shrink: 0;
+    max-width: 55%;
+    text-align: right;
+    overflow-wrap: anywhere;
+  }
+
+  &__actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--sp-24);
+    width: 100%;
+  }
+  &__secondary {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-12);
+    width: 100%;
+  }
+  &__hint {
+    font-size: var(--fs-14);
+    line-height: var(--lh-150);
+    color: var(--color-gray-dark);
+    text-align: center;
+    b { font-weight: var(--fw-medium); color: var(--color-dark); }
+  }
+  &__btns {
+    display: flex;
+    gap: var(--sp-14);
+  }
+  &__btn {
+    flex: 1 1 0;
+    min-width: 0;
+    --btn-gap: var(--sp-8);
+  }
+  &__catalog { width: 324px; max-width: 100%; }
+
+  @media (max-width: 767px) {
+    &__head { gap: var(--sp-20); }
+    &__ring { width: 72px; height: 72px; }
+    &__title { font-size: var(--fs-24); }
+    &__desc { font-size: var(--fs-15); }
+    &__br { display: none; }
+    &__caption-title { line-height: var(--lh-140); }
+    &__summary {
+      gap: var(--sp-14);
+      padding: var(--sp-22) var(--sp-16);
+    }
+    &__item { align-items: flex-start; gap: var(--sp-12); }
+    &__name { flex: 1 1 auto; align-items: center; line-height: var(--lh-150); }
+    &__line { display: none; }
+    &__value { max-width: 50%; }
+    &__actions { gap: var(--sp-16); }
+    &__btns { flex-direction: column; gap: var(--sp-8); }
+    &__btn { flex: none; width: 100%; --btn-gap: var(--sp-6); }
+    &__catalog { width: 100%; --btn-h: 55px; }
+  }
+}
+
+// ---------- Друк запиту: лише картка успіху ----------
+@media print {
+  body.is-printing-request > *:not(#modal-request-success) { display: none !important; }
+  body.is-printing-request #modal-request-success {
+    position: static;
+    padding: 0;
+    .modal__overlay,
+    .popup__close,
+    .popup-success__actions { display: none; }
+    .modal__window { max-height: none; box-shadow: none; transform: none; margin: 0 auto; }
+  }
+}

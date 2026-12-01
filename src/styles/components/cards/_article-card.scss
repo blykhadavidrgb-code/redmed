@@ -52,6 +52,11 @@
     color: var(--color-black);
     white-space: nowrap;
   }
+  a.card-article__tag {
+    z-index: 2; // над посиланням-оверлеєм заголовка
+    transition: background-color var(--transition), color var(--transition);
+    &:hover { background: var(--color-white); color: var(--color-red); }
+  }
 
   &__body {
     flex: 1 1 auto;

@@ -1,1 +1,47 @@
-<!-- home-why -->
+{{!-- Головна / Чому обирають нас (Figma 1226:67548 · mobile 1271:76488). Desktop — 4 колонки, ≤1023 — слайдер карток (data-slider) --}}
+<section class="home-why section" aria-labelledby="home-why-title">
+  <div class="home-why__panel">
+    <div class="home-why__head">
+      <h2 class="home-why__title" id="home-why-title"><span class="home-why__title-light">Чому</span> обирають нас?</h2>
+      <p class="home-why__subtitle">Ми не просто постачаємо обладнання —<br /> ми <b>стаємо надійним партнером</b> <br class="only-mobile" />для медичного закладу на <b>довгі роки</b></p>
+    </div>
+
+    <div class="home-why__slider slider" data-slider>
+      <div class="slider__track home-why__track" data-slider-track tabindex="0" aria-label="Наші переваги">
+        <article class="slider__slide home-why__item">
+          <div class="home-why__body">
+            <h3 class="home-why__item-title">Офіційний дистриб'ютор</h3>
+            <p class="home-why__item-text">Працюємо напряму <br class="home-why__br" />з виробниками — гарантуємо <br class="home-why__br" /><b>оригінальність та сертифікацію</b></p>
+          </div>
+          <div class="home-why__media"><img src="/src/assets/img/home/b-why-1.jpg" alt="Сертифікати ISO та CE на медичне обладнання" width="720" height="480" loading="lazy" /></div>
+        </article>
+        <article class="slider__slide home-why__item">
+          <div class="home-why__body">
+            <h3 class="home-why__item-title">Галузева експертиза</h3>
+            <p class="home-why__item-text"><b>Допомагаємо підібрати</b> <br class="home-why__br" />обладнання під конкретні <br class="home-why__br" />задачі вашого закладу</p>
+          </div>
+          <div class="home-why__media"><img src="/src/assets/img/home/b-why-2.jpg" alt="Консультація фахівця РЕДМЕД з підбору обладнання" width="720" height="540" loading="lazy" /></div>
+        </article>
+        <article class="slider__slide home-why__item">
+          <div class="home-why__body">
+            <h3 class="home-why__item-title">Відповідність стандартам</h3>
+            <p class="home-why__item-text">Продукція відповідає <b>європейським</b> і <b>світовим стандартам</b> та має всі <b>сертифікати</b></p>
+          </div>
+          <div class="home-why__media"><img src="/src/assets/img/home/b-why-3.jpg" alt="Сертифіковане лабораторне обладнання" width="720" height="480" loading="lazy" /></div>
+        </article>
+        <article class="slider__slide home-why__item">
+          <div class="home-why__body">
+            <h3 class="home-why__item-title">Сервісне обслуговування</h3>
+            <p class="home-why__item-text"><b>Технічна підтримка</b> <br class="home-why__br" />та <b>обслуговування</b> протягом <br class="home-why__br" />усього терміну використання</p>
+          </div>
+          <div class="home-why__media"><img src="/src/assets/img/home/b-why-4.jpg" alt="Сервісний інженер обслуговує медичне обладнання" width="720" height="433" loading="lazy" /></div>
+        </article>
+      </div>
+      <div class="home-why__nav">
+        {{> nav-slider-arrow dir="prev"}}
+        <div class="home-why__dots" data-slider-dots></div>
+        {{> nav-slider-arrow dir="next"}}
+      </div>
+    </div>
+  </div>
+</section>

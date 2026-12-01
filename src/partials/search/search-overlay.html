@@ -1,1 +1,64 @@
-<!-- search-overlay: випадаючий мультипошук (desktop) / повноекранний пошук (mobile) -->
+{{!--
+  Мультипошук (Figma 661:23200): випадаючі результати під полем пошуку в хедері (desktop ≥1280)
+  і пошук на всю ширину під хедером (≤1279: кнопка [data-search-open] у хедері).
+  Логіка: src/js/pages/search.js · дані: src/js/data/search-data.js
+--}}
+<div class="search-pop" data-search-pop hidden>
+  <div class="search-pop__backdrop" data-search-close aria-hidden="true"></div>
+
+  {{!-- Поле пошуку для планшета / мобайлу (Figma 1140:61584) --}}
+  <div class="search-pop__bar">
+    <div class="search-pop__bar-inner">
+      {{> search-field mobile=true class="search-pop__field"}}
+    </div>
+  </div>
+
+  <div class="search-pop__wrap">
+    <div class="search-pop__panel" id="search-pop-panel" data-search-panel hidden>
+      {{!-- Результати (Figma 646:16906) --}}
+      <div class="search-pop__scroll scroll-area" data-search-results>
+        <section class="search-group" data-search-group="categories" aria-labelledby="sp-cat-title">
+          <div class="search-group__head">
+            <h2 class="search-group__title" id="sp-cat-title">Категорії <span class="counter counter--sm" data-search-count>0</span></h2>
+          </div>
+          <div class="search-group__cats" data-search-list></div>
+        </section>
+
+        <section class="search-group slider" data-search-group="products" aria-labelledby="sp-prod-title" data-slider>
+          <div class="search-group__head">
+            <h2 class="search-group__title" id="sp-prod-title">Товари <span class="counter counter--sm" data-search-count>0</span></h2>
+            <div class="search-group__arrows">
+              <button class="btn btn--slider-sm btn--prev" type="button" aria-label="Попередні товари" data-slider-prev>{{{icon "chevron-right-14"}}}</button>
+              <button class="btn btn--slider-sm btn--next" type="button" aria-label="Наступні товари" data-slider-next>{{{icon "chevron-right-14"}}}</button>
+            </div>
+          </div>
+          <div class="search-group__products slider__track" data-slider-track data-search-list></div>
+        </section>
+
+        <section class="search-group" data-search-group="articles" aria-labelledby="sp-art-title">
+          <div class="search-group__head">
+            <h2 class="search-group__title" id="sp-art-title">Медіа <span class="counter counter--sm" data-search-count>0</span></h2>
+          </div>
+          <div class="search-group__articles" data-search-list></div>
+        </section>
+      </div>
+      <div class="search-pop__more" data-search-more>
+        <a class="btn btn--glass btn--h35" href="./search.html" data-search-all><span class="btn__label">Побачити більше</span>{{{icon "arrow-up-right-15"}}}</a>
+      </div>
+
+      {{!-- Нічого не знайдено (Figma 661:17882) --}}
+      <div class="search-empty search-empty--pop" data-search-empty hidden>
+        <span class="search-empty__icon">{{{icon "ui-search-32" keep=true}}}</span>
+        <p class="search-empty__title">Нічого не знайдено</p>
+        <p class="search-empty__text">Спробуйте змінити пошуковий запит<br />або перегляньте наш <a href="./catalog.html">каталог</a></p>
+      </div>
+      <p class="visually-hidden" aria-live="polite" data-search-status></p>
+    </div>
+  </div>
+</div>
+
+{{!-- Шаблони елементів результатів (розмітка компонентів UI-кіту) --}}
+<template data-search-tpl="category">{{> search-cat title=" " img="/src/assets/img/search/autoclave.png" href="./category.html"}}</template>
+<template data-search-tpl="product">{{> card-product variant="compact" title=" " img="/src/assets/img/search/autoclave.png" href="./product.html"}}</template>
+<template data-search-tpl="product-page">{{> card-product title=" " img="/src/assets/img/search/autoclave.png" href="./product.html"}}</template>
+<template data-search-tpl="article">{{> search-article title=" " meta=" " href="./article.html"}}</template>

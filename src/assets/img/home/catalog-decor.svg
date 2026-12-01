@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="310" height="323" viewBox="0 0 310 323" fill="none">
+  <defs>
+    <filter id="cd-blur" x="-200" y="-200" width="1000" height="1000" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="113.46"/></filter>
+    <filter id="cd-sh1" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="6.64" stdDeviation="7.97" flood-color="#E30812" flood-opacity="0.08"/></filter>
+    <filter id="cd-sh2" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="7.9" stdDeviation="9.49" flood-color="#E30812" flood-opacity="0.08"/></filter>
+  </defs>
+  <circle cx="316.27" cy="262.44" r="188.08" stroke="#E30812" stroke-opacity="0.22" stroke-width="0.673"/>
+  <circle cx="316.27" cy="262.44" r="140.98" stroke="#E30812" stroke-opacity="0.18" stroke-width="0.673"/>
+  <circle cx="316.27" cy="269.17" r="100.6" stroke="#E30812" stroke-opacity="0.14" stroke-width="0.673"/>
+  <circle cx="274.89" cy="78.39" r="3.03" fill="#E30813"/>
+  <circle cx="296.08" cy="329.73" r="127.85" fill="#FF3340" fill-opacity="0.7" filter="url(#cd-blur)"/>
+  <g transform="translate(238.35 317.93) rotate(-21.24)" opacity="0.5" filter="url(#cd-sh1)">
+    <rect x="-39.18" y="-49.8" width="78.35" height="99.6" rx="10.62" fill="#814144" stroke="#FFD9DB" stroke-opacity="0.6" stroke-width="0.66"/>
+    <rect x="-26.57" y="-27.89" width="46.48" height="5.98" rx="2.99" fill="#FFD1D4" fill-opacity="0.7"/>
+    <rect x="-26.57" y="-13.28" width="39.84" height="5.98" rx="2.99" fill="#FFD1D4" fill-opacity="0.7"/>
+    <rect x="-26.57" y="1.33" width="33.2" height="5.98" rx="2.99" fill="#FFD1D4" fill-opacity="0.7"/>
+  </g>
+  <g transform="translate(289.24 280.63) rotate(-7.44)" filter="url(#cd-sh2)">
+    <rect x="-46.65" y="-59.29" width="93.29" height="118.59" rx="12.65" fill="#814144" stroke="#FFD9DB" stroke-opacity="0.6" stroke-width="0.79"/>
+    <rect x="-31.63" y="-33.2" width="55.34" height="7.12" rx="3.56" fill="#FFD1D4" fill-opacity="0.7"/>
+    <rect x="-31.62" y="-15.81" width="47.44" height="7.12" rx="3.56" fill="#FFD1D4" fill-opacity="0.7"/>
+    <rect x="-31.63" y="1.59" width="39.53" height="7.12" rx="3.56" fill="#FFD1D4" fill-opacity="0.7"/>
+  </g>
+</svg>

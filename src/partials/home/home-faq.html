@@ -1,1 +1,33 @@
-<!-- home-faq -->
+{{!-- Головна: «Часті запитання» (Figma 1226:67625 / mobile 1271:76625). Акордеон — одне відкрите питання, третє відкрито за замовчуванням --}}
+<section class="section home-faq" aria-labelledby="home-faq-title">
+  <div class="container home-faq__inner">
+    <div class="home-faq__aside">
+      <div class="home-faq__heading">
+        <h2 class="home-faq__title" id="home-faq-title">Часті запитання</h2>
+        <p class="home-faq__subtitle"><b>Відповіді на питання</b>, які найчастіше ставлять наші клієнти щодо обладнання та&nbsp;матеріалів</p>
+      </div>
+
+      <div class="home-faq__help">
+        <div class="home-faq__photo">
+          <img src="/src/assets/img/home/c-faq-photo.jpg" alt="Спеціалістка RedMed у лабораторії" width="600" height="750" loading="lazy" />
+          <span class="home-faq__chip">{{{icon "ui-headset-16"}}}<span>Підтримка 24/7</span></span>
+        </div>
+        <div class="home-faq__help-body">
+          <div class="home-faq__help-text">
+            <p class="home-faq__help-title">Не знайшли відповідь?</p>
+            <p class="home-faq__help-desc">Наші спеціалісти <b>допоможуть з вибором обладнання</b> та оформленням замовлення</p>
+          </div>
+          <button class="btn btn--outline btn--h57 btn--bc-gray home-faq__btn" type="button" data-modal-open="request"><span class="btn__label">Задати питання</span></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-list home-faq__list" data-accordion data-accordion-single>
+      {{> faq-item num="1" question="Як довго готується комерційна пропозиція?" answer="Термін залежить від складності запиту та кількості позицій. Після отримання заявки менеджер <b>уточнить деталі</b> і повідомить, коли пропозиція буде готова."}}
+      {{> faq-item num="2" question="Чи можна замовити обладнання через Prozorro?" answer="Так, ми працюємо з державними закладами та <b>беремо участь у публічних закупівлях</b>. Зверніться до менеджера, щоб узгодити деталі тендерної документації."}}
+      {{> faq-item num="3" state="is-open" question="Які варіанти оплати доступні?" answer="Безготівковий розрахунок, оплата на картку, оплата після отримання або готівкою — <b>залежно від типу клієнта та суми замовлення</b>."}}
+      {{> faq-item num="4" question="Як довго триває доставка обладнання?" answer="Ми доставляємо обладнання <b>по всій Україні</b>. Строки залежать від наявності на складі та регіону — точну дату менеджер погодить під час оформлення замовлення."}}
+      {{> faq-item num="5" question="Що робити, якщо обладнання вийшло з ладу після гарантії?" answer="Зверніться до нашого сервісного відділу — інженери проведуть <b>діагностику та ремонт</b>, а також підберуть оригінальні запчастини."}}
+    </div>
+  </div>
+</section>

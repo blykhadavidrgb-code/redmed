@@ -1,5 +1,5 @@
 {{!-- Поле телефону з прапором і кодом країни + маска (000) 000 00 00. Параметри: label, value, name, required, state --}}
-<label class="field field--phone{{#if state}} {{state}}{{/if}}">
+<label class="field field--phone{{#if state}} {{state}}{{/if}}" data-field>
   <span class="field__label">{{#if label}}{{label}}{{else}}Номер телефону{{/if}}{{#if required}}<span class="field__req">*</span>{{/if}}</span>
   <span class="field__country" aria-label="Україна">{{{icon "flag-ua" keep=true}}}{{{icon "chevron-down-14"}}}</span>
   <span class="field__code">+38</span>

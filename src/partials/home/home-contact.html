@@ -1,1 +1,66 @@
-<!-- home-contact -->
+{{!-- Головна: «Підберемо обладнання для вашого закладу?» + форма заявки (Figma 1226:67664 / mobile 1271:76669).
+  Валідація й відправка — src/js/pages/popup.js (будь-яка form[data-request-form]) --}}
+<section class="section home-contact" id="consultation" aria-labelledby="home-contact-title">
+  <div class="home-contact__panel">
+    <div class="home-contact__info">
+      <div class="home-contact__heading">
+        <h2 class="home-contact__title" id="home-contact-title">Підберемо <span class="text-red">обладнання</span> <span class="home-contact__title-light">для вашого закладу?</span></h2>
+        <p class="home-contact__lead">Залиште заявку, і наші <b>фахівці зв'яжуться</b> з вами, <b>проконсультують</b> щодо вибору та <b>підготують комерційну пропозицію</b> під ваші задачі.</p>
+      </div>
+
+      <div class="home-contact__contacts">
+        <div class="home-contact__contact">
+          <p class="home-contact__label">Безкоштовно по Україні</p>
+          <a class="home-contact__phone" href="tel:0800301079">0 (800) 30-10-79</a>
+        </div>
+        <div class="home-contact__contact">
+          <p class="home-contact__label">Пишіть нам</p>
+          <a class="home-contact__mail" href="mailto:tov.redmed@gmail.com">tov.redmed@gmail.com</a>
+        </div>
+        <div class="home-contact__contact home-contact__contact--social">
+          <p class="home-contact__label">Наші месенджери</p>
+          <ul class="social home-contact__social">
+            <li><a class="social__link" href="#" target="_blank" rel="noopener" aria-label="Viber">{{{icon "social-viber"}}}</a></li>
+            <li><a class="social__link" href="#" target="_blank" rel="noopener" aria-label="WhatsApp">{{{icon "social-whatsapp"}}}</a></li>
+            <li><a class="social__link" href="#" target="_blank" rel="noopener" aria-label="Telegram">{{{icon "social-telegram"}}}</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="home-contact__card">
+      <h3 class="home-contact__form-title">Отримайте <b>БЕЗКОШТОВНУ</b><br> консультацію</h3>
+
+      <form class="home-contact__form" data-request-form="home" novalidate>
+        <input type="hidden" name="source" value="Головна — «Підберемо обладнання»">
+        <div class="home-contact__fields">
+          {{> field-input label="Ім'я" name="name" placeholder="Ваше ім'я" required=true}}
+          {{> field-phone name="phone" required=true}}
+          {{> field-input label="Email" name="email" type="email" placeholder="Ваш email" required=true}}
+          <div class="home-contact__group home-contact__group--messenger" role="group" aria-labelledby="home-contact-messenger-label">
+            <p class="home-contact__group-label" id="home-contact-messenger-label">Зручний канал зв’язку</p>
+            <div class="home-contact__messengers" data-messenger-group data-name="messenger">
+              {{> btn-messenger type="telegram" size="32" pressed=true class="home-contact__messenger"}}
+              {{> btn-messenger type="whatsapp" size="32" class="home-contact__messenger"}}
+              {{> btn-messenger type="email" size="32" class="home-contact__messenger"}}
+            </div>
+          </div>
+          <div class="home-contact__group home-contact__group--interest" role="group" aria-labelledby="home-contact-interest-label">
+            <p class="home-contact__group-label" id="home-contact-interest-label">Що вас цікавить?</p>
+            <div class="home-contact__chips" data-chip-group data-name="interest">
+              <button class="chip" type="button" data-chip aria-pressed="false">Підбір обладнання</button>
+              <button class="chip" type="button" data-chip aria-pressed="false">Сервіс та діагностика</button>
+              <button class="chip" type="button" data-chip aria-pressed="false">Консультація</button>
+              <button class="chip" type="button" data-chip aria-pressed="false">Інше</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="home-contact__submit">
+          <button class="btn btn--fill btn--h55 home-contact__btn" type="submit"><span class="btn__label">Надіслати заявку</span></button>
+          <p class="home-contact__consent">Надсилаючи нам свої дані, ви погоджуєтесь<br> з <a href="./privacy.html">політикою конфіденційності</a></p>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>

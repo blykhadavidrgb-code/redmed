@@ -1,1 +1,40 @@
-<!-- home-articles -->
+{{!-- Головна: «Статті та новини» (Figma 1226:67612 / mobile 1271:76573). Desktop — сітка 1 велика + 2 горизонтальні; ≤1023 — слайдер --}}
+<section class="section home-articles" aria-labelledby="home-articles-title">
+  <div class="home-articles__panel">
+    <div class="home-articles__head">
+      <div class="home-articles__heading">
+        <h2 class="home-articles__title" id="home-articles-title">Статті та новини</h2>
+        <p class="home-articles__subtitle"><b>Корисні матеріали</b> про медичне обладнання, <b>стандарти</b> та <b>новини галузі</b></p>
+      </div>
+      {{> link-arrow class="link-arrow--circle link-arrow--c22 home-articles__all only-desktop" circle=true icon="arrow-up-right-14" label="Всі статті" href="./media.html"}}
+    </div>
+
+    <div class="slider home-articles__slider" data-slider>
+      <div class="slider__track home-articles__grid" data-slider-track>
+        <div class="slider__slide home-articles__item home-articles__item--main">
+          {{> card-article tag="Спеціалісту" tagHref="./media.html?tab=specialist" href="./article.html" img="/src/assets/img/home/c-art-1.jpg"
+            title="Як правильно обирати контейнери для взяття донорської крові"
+            excerpt="Вибір контейнерів для донорської крові безпосередньо впливає на безпеку заготівлі, якість збереження компонентів та зручність роботи медичного персоналу. У статті розглядаємо, на що звертати увагу при підборі: тип антикоагулянту, наявність та розташування лейкофільтра, матеріал та герметичність ПВХ-пакетів, сумісність з наявним обладнанням для центрифугування та зберігання."}}
+        </div>
+        <div class="slider__slide home-articles__item">
+          {{> card-article variant="horizontal" tag="Стаття" tagHref="./media.html?tab=articles" href="./article.html" img="/src/assets/img/home/c-art-2.jpg"
+            title="Температурний режим зберігання крові: що потрібно знати лабораторії"
+            excerpt="Пояснюємо, чому точний контроль температури критично важливий для збереження компонентів крові та як обрати відповідне обладнання."}}
+        </div>
+        <div class="slider__slide home-articles__item">
+          {{> card-article variant="horizontal" tag="Донору" tagHref="./media.html?tab=donor" href="./article.html" img="/src/assets/img/home/c-art-3.jpg"
+            title="Що відбувається з кров'ю після здачі: шлях від донора до пацієнта"
+            excerpt="Простими словами пояснюємо етапи обробки, тестування та зберігання донорської крові."}}
+        </div>
+      </div>
+
+      <div class="home-articles__nav">
+        <div class="slider-arrows home-articles__arrows">
+          {{> nav-slider-arrow dir="prev"}}
+          {{> nav-slider-arrow dir="next"}}
+        </div>
+        {{> link-arrow class="link-arrow--circle link-arrow--c22 home-articles__all" circle=true icon="arrow-up-right-14" label="Всі статті" href="./media.html"}}
+      </div>
+    </div>
+  </div>
+</section>

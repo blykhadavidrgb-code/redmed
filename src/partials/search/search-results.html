@@ -1,1 +1,56 @@
-<!-- search-results: сторінка результатів пошуку -->
+{{!--
+  Сторінка результатів пошуку search.html?q=… (Figma 646:15552 / порожній 661:22690,
+  mobile 1143:56807 / 1143:57179). Рендер — src/js/pages/search.js (data-search-page).
+--}}
+<div class="search-page" data-search-page>
+  <nav class="search-crumbs container" aria-label="Хлібні крихти">
+    <ol class="search-crumbs__list">
+      <li class="search-crumbs__item"><a class="search-crumbs__home" href="./index.html" aria-label="Головна">{{{icon "home-14"}}}</a></li>
+      <li class="search-crumbs__item" aria-current="page">{{{icon "chevron-down-10" class="search-crumbs__sep"}}}<span>Результати пошуку</span></li>
+    </ol>
+  </nav>
+
+  <div class="search-page__inner container">
+    <header class="search-page__head">
+      <h1 class="search-page__title">Результати пошуку <span class="search-page__title-q">за запитом “<span data-search-query></span>”</span></h1>
+      <p class="search-page__found" data-search-found aria-live="polite">Знайдено 0 пропозицій</p>
+    </header>
+
+    <div class="search-page__results" data-search-results hidden>
+      <section class="search-group search-group--page" data-search-group="categories" aria-labelledby="sr-cat-title">
+        <div class="search-group__head">
+          <h2 class="search-group__title" id="sr-cat-title">Категорії <span class="counter counter--sm" data-search-count>0</span></h2>
+        </div>
+        <div class="search-group__cats" data-search-list></div>
+      </section>
+
+      <section class="search-group search-group--page slider" data-search-group="products" aria-labelledby="sr-prod-title" data-slider>
+        <div class="search-group__head">
+          <h2 class="search-group__title" id="sr-prod-title">Товари <span class="counter counter--sm" data-search-count>0</span></h2>
+          <div class="search-group__arrows">
+            <button class="btn btn--slider-sm btn--prev" type="button" aria-label="Попередні товари" data-slider-prev>{{{icon "chevron-right-14"}}}</button>
+            <button class="btn btn--slider-sm btn--next" type="button" aria-label="Наступні товари" data-slider-next>{{{icon "chevron-right-14"}}}</button>
+          </div>
+        </div>
+        <div class="search-group__products slider__track" data-slider-track data-search-list tabindex="0" aria-label="Знайдені товари"></div>
+      </section>
+
+      <section class="search-group search-group--page" data-search-group="articles" aria-labelledby="sr-art-title">
+        <div class="search-group__head">
+          <h2 class="search-group__title" id="sr-art-title">Медіа <span class="counter counter--sm" data-search-count>0</span></h2>
+        </div>
+        <div class="search-group__articles" data-search-list></div>
+        <button class="btn btn--outline btn--h55 btn--full search-group__more" type="button" data-search-more-articles hidden><span class="btn__label">Показати ще</span><span class="btn__circle">{{{icon "arrow-up-right-14"}}}</span></button>
+      </section>
+    </div>
+
+    <div class="search-empty search-empty--page" data-search-empty hidden>
+      <span class="search-empty__icon">{{{icon "ui-search-32" keep=true}}}</span>
+      <h2 class="search-empty__title">Нічого не знайдено</h2>
+      <p class="search-empty__text">Спробуйте змінити пошуковий запит<br />або перегляньте наш <a href="./catalog.html">каталог</a></p>
+      <div class="search-empty__cta">
+        <a class="btn btn--fill btn--h55" href="./index.html"><span class="btn__label">На головну</span></a>
+      </div>
+    </div>
+  </div>
+</div>

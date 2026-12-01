@@ -1,10 +1,10 @@
 {{!-- Стаття / Новина.
-  Params: title, href, img, tag (Спеціалісту / Стаття / Новини), excerpt, date,
+  Params: title, href, img, tag (Спеціалісту / Стаття / Новини), tagHref (тег-посилання), excerpt, date,
           variant (horizontal | news | news-row | mini; без variant — велика V1), more (деф. «Читати»), class (is-hover) --}}
 <article class="card-article{{#if variant}} card-article--{{variant}}{{/if}} {{class}}">
   <div class="card-article__media">
     <img class="card-article__img" src="{{img}}" alt="" loading="lazy" />
-    {{#if tag}}<span class="card-article__tag">{{tag}}</span>{{/if}}
+    {{#if tag}}{{#if tagHref}}<a class="card-article__tag" href="{{tagHref}}">{{tag}}</a>{{else}}<span class="card-article__tag">{{tag}}</span>{{/if}}{{/if}}
   </div>
   {{#if (eq variant "mini")}}
   <h3 class="card-article__title"><a href="{{#if href}}{{href}}{{else}}#{{/if}}">{{title}}</a></h3>

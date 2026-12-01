@@ -1,1 +1,55 @@
-<!-- home-about -->
+{{!-- Головна / Про компанію (Figma 1226:67451 · mobile 1271:76421). Анімація карток — src/js/pages/home-b.js --}}
+<section class="home-about section" aria-labelledby="home-about-title">
+  <div class="container home-about__inner">
+    <div class="home-about__content">
+      <div class="home-about__grid" aria-hidden="true"></div>
+      <div class="home-about__text">
+        <h2 class="home-about__title" id="home-about-title"><span class="home-about__accent">ТОВ "РЕДМЕД" -</span> офіційний дистриб'ютор медичного обладнання</h2>
+        <p class="home-about__desc">Співпрацюємо з <b>досвідченими виробниками</b> медичного обладнання, щоб забезпечити медзаклади <b>якісною технікою європейського рівня за доступною ціною</b></p>
+      </div>
+      {{> btn href="./about.html" class="btn--outline btn--h60 btn--bc-gray home-about__btn" label="Детальніше про нас" circle=true}}
+    </div>
+
+    <div class="home-about__visual">
+      <div class="home-about__stage" data-about-stage>
+        <img class="home-about__rings" src="/src/assets/img/home/b-about-rings.svg" alt="" width="482" height="427" aria-hidden="true" />
+
+        <img class="home-about__brand home-about__brand--kaltek" src="/src/assets/img/home/b-brand-kaltek.png" alt="Kaltek" width="206" height="73" loading="lazy" />
+        <img class="home-about__brand home-about__brand--ebers" src="/src/assets/img/home/b-brand-ebers.png" alt="Ebers" width="143" height="49" loading="lazy" />
+        <img class="home-about__brand home-about__brand--sensacore" src="/src/assets/img/home/b-brand-sensacore.png" alt="Sensacore" width="228" height="53" loading="lazy" />
+        <img class="home-about__brand home-about__brand--gilardoni" src="/src/assets/img/home/b-brand-gilardoni.png" alt="Gilardoni" width="156" height="90" loading="lazy" />
+        <img class="home-about__brand home-about__brand--alcor" src="/src/assets/img/home/b-brand-alcor.png" alt="Alcor Scientific" width="164" height="68" loading="lazy" />
+
+        <div class="home-about__hub" aria-hidden="true">
+          <div class="home-about__hub-core">
+            <img src="/src/assets/img/home/b-rm-logo.svg" alt="" width="73" height="26" />
+          </div>
+        </div>
+
+        <ul class="home-about__stats" aria-label="РЕДМЕД у цифрах">
+          <li class="home-about__stat home-about__stat--years">
+            <div class="home-about__stat-top">
+              <p class="home-about__stat-value"><b>19</b> <span>років</span></p>
+              <span class="home-about__stat-icon">{{{icon "about-award-18"}}}</span>
+            </div>
+            <p class="home-about__stat-text">на ринку <b>медичного обладнання</b></p>
+          </li>
+          <li class="home-about__stat home-about__stat--partners">
+            <div class="home-about__stat-top">
+              <p class="home-about__stat-value"><b>43</b> <span>партнерів</span></p>
+              <span class="home-about__stat-icon">{{{icon "about-handshake-18"}}}</span>
+            </div>
+            <p class="home-about__stat-text">та виробників <b>з усього світу</b></p>
+          </li>
+          <li class="home-about__stat home-about__stat--categories">
+            <div class="home-about__stat-top">
+              <p class="home-about__stat-value"><b>62</b> <span>категорії</span></p>
+              <span class="home-about__stat-icon">{{{icon "about-grid-16"}}}</span>
+            </div>
+            <p class="home-about__stat-text">обладнання <b>в асортименті</b></p>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>

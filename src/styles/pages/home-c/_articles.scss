@@ -1,0 +1,108 @@
+// Головна — «Статті та новини» (Figma 1226:67612 / mobile 1271:76573)
+// Desktop: сітка (1 велика + 2 горизонтальні картки). ≤1023 — горизонтальний слайдер [data-slider]
+.home-articles {
+  padding-inline: var(--sp-12);
+
+  &__panel {
+    max-width: 1416px;
+    margin-inline: auto;
+    padding: var(--sp-82) calc(var(--gutter) - var(--sp-12));
+    border-radius: var(--r-64);
+    background: var(--color-gray-lighter-2-70);
+  }
+
+  &__head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--sp-24);
+    margin-bottom: var(--sp-38);
+  }
+  &__heading { display: flex; flex-direction: column; gap: var(--sp-6); }
+  &__title {
+    font-size: var(--fs-h3);
+    font-weight: var(--fw-medium);
+    line-height: var(--lh-120);
+    color: var(--color-black);
+  }
+  &__subtitle {
+    font-size: var(--fs-18);
+    line-height: var(--lh-150);
+    color: var(--color-gray-darken);
+    b { font-weight: var(--fw-medium); color: var(--color-dark); }
+  }
+  &__all { flex-shrink: 0; font-size: var(--fs-14); font-weight: var(--fw-medium); }
+
+  // ---- Desktop: сітка ----
+  &__grid.slider__track {
+    display: grid;
+    grid-template-columns: minmax(0, 650fr) minmax(0, 658fr);
+    grid-template-rows: 1fr 1fr;
+    gap: var(--sp-12);
+    overflow: visible;
+  }
+  &__item--main { grid-row: 1 / span 2; }
+  &__item .card-article { height: 100%; box-shadow: var(--shadow-12-3); }
+  &__item .card-article:hover { box-shadow: var(--shadow-32); }
+  &__item--main .card-article {
+    .card-article__title { max-width: 440px; }
+    .card-article__excerpt { max-width: 478px; }
+  }
+
+  &__nav { display: none; }
+
+  @media (max-width: 1279px) {
+    &__grid.slider__track { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    &__item .card-article--horizontal .card-article__media { width: 42%; }
+  }
+
+  // ---- ≤1023: слайдер ----
+  @media (max-width: 1023px) {
+    &__panel { padding: var(--sp-60) 0; border-radius: var(--r-40); }
+    &__head { padding-inline: var(--gutter); margin-bottom: var(--sp-28); }
+    &__head &__all { display: none; }
+
+    &__grid.slider__track {
+      display: flex;
+      gap: var(--sp-8);
+      overflow-x: auto;
+      padding-inline: var(--gutter);
+      scroll-padding-inline: var(--gutter);
+    }
+    &__item.slider__slide { flex: 0 0 309px; }
+    &__item--main { grid-row: auto; }
+
+    // Усі картки — вертикальні (як Mobile V1)
+    &__item .card-article {
+      flex-direction: column;
+      gap: var(--sp-14);
+      .card-article__media { width: 100%; max-width: none; aspect-ratio: auto; height: 180px; align-self: auto; }
+      .card-article__body { gap: var(--sp-22); padding: 0 var(--sp-12) var(--sp-12); justify-content: flex-start; }
+      .card-article__title { max-width: none; font-size: var(--fs-16); }
+      .card-article__excerpt { max-width: none; font-size: var(--fs-13); }
+      .card-article__more { font-size: var(--fs-14); .icon { display: none; } .icon--arrow-up-right-14 { display: block; } }
+    }
+
+    &__nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--sp-16);
+      margin-top: var(--sp-24);
+      padding-inline: var(--gutter);
+    }
+    // kit ховає .slider-arrows на мобільному — тут вони потрібні
+    .slider-arrows.home-articles__arrows { display: inline-flex; gap: var(--sp-8); }
+    .slider-arrow { width: 35px; height: 35px; .icon { width: 13px; height: 13px; } }
+  }
+
+  @media (max-width: 767px) {
+    padding-inline: 0;
+
+    &__panel { padding: var(--sp-38) 0; border-radius: var(--r-24); }
+    &__head { justify-content: center; margin-bottom: var(--sp-24); }
+    &__heading { align-items: center; text-align: center; }
+    &__title { font-size: var(--fs-h2-s); }
+    &__subtitle { display: none; }
+  }
+}

@@ -2,7 +2,8 @@
   Поп-ап «Отримайте безкоштовну консультацію» (Figma 1215:64792) + «Запит успішно надіслано» (1055:69549 / 1196:64758).
   Відкриття: будь-який елемент з data-modal-open="request".
   Логіка форм — src/js/pages/popup.js: будь-яка form[data-request-form] на сайті
-  (валідація, відправка, після успіху — модалка "request-success").
+  (валідація, відправка, після успіху — модалка "request-success"
+  або та, що задана у form[data-success-modal="<id>"]).
 --}}
 <div class="modal popup" id="modal-request" aria-hidden="true">
   <div class="modal__overlay" data-modal-close></div>
@@ -45,7 +46,7 @@
 
         <div class="popup-form__submit">
           <button class="btn btn--fill btn--h55 popup-form__btn" type="submit"><span class="btn__label">Надіслати заявку</span></button>
-          <p class="popup-form__consent">Надсилаючи нам свої дані, ви погоджуєтесь<br> з <a href="#" class="popup-form__link">політикою конфіденційності</a></p>
+          <p class="popup-form__consent">Надсилаючи нам свої дані, ви погоджуєтесь<br> з <a href="./privacy.html" class="popup-form__link">політикою конфіденційності</a></p>
         </div>
       </form>
     </div>
@@ -81,7 +82,7 @@
             <button class="btn btn--outline btn--h52 btn--bc-darken50 popup-success__btn" type="button" data-success-mail>{{{icon "mail-18" class="btn__icon-accent"}}}<span class="btn__label">Надіслати на пошту</span></button>
           </div>
         </div>
-        <button class="btn btn--fill btn--h51 popup-success__catalog" type="button" data-success-catalog><span class="btn__label">Перейти до каталогу</span></button>
+        <a class="btn btn--fill btn--h51 popup-success__catalog" href="./catalog.html"><span class="btn__label">Перейти до каталогу</span></a>
       </div>
     </div>
   </div>

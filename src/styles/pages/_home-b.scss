@@ -1,1 +1,5 @@
-// Сторінкові стилі: home-b
+// Сторінкові стилі: home-b — головна: «Про компанію», «Чому обирають нас», банер консультації, «Відгуки»
+@use 'home-b/about';
+@use 'home-b/why';
+@use 'home-b/consult';
+@use 'home-b/reviews';

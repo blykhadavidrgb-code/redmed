@@ -1,1 +1,29 @@
-<!-- home-reviews -->
+{{!-- Головна / Відгуки наших клієнтів (Figma 1226:67593 · mobile 1271:76536). Слайдер — data-slider з UI-кіту, картка — card-review --}}
+<section class="home-reviews section" aria-labelledby="home-reviews-title">
+  <div class="container">
+    <div class="home-reviews__head">
+      <h2 class="home-reviews__title" id="home-reviews-title">Відгуки <span class="home-reviews__title-light">наших клієнтів</span></h2>
+      <p class="home-reviews__subtitle"><b>Реальні відгуки про обладнання</b>,<br /> яке щодня працює в медичних закладах</p>
+    </div>
+
+    <div class="home-reviews__slider slider" data-slider>
+      <div class="home-reviews__row">
+        <div class="home-reviews__side">{{> nav-slider-arrow dir="prev"}}</div>
+        <div class="slider__track home-reviews__track" data-slider-track tabindex="0" aria-label="Відгуки клієнтів">
+        <div class="slider__slide home-reviews__slide">{{> card-review name="Тетяна Мороз" role="завідувачка лабораторії" org="[Назва лабораторії]" text="Обладнання працює стабільно вже понад рік, жодних нарікань. Сервісна служба REDMED оперативно проконсультувала при встановленні."}}</div>
+        <div class="slider__slide home-reviews__slide">{{> card-review name="Тетяна Мороз" role="завідувачка лабораторії" org="[Назва лабораторії]" text="Обладнання працює стабільно вже понад рік, жодних нарікань. Сервісна служба REDMED оперативно проконсультувала при встановленні."}}</div>
+        <div class="slider__slide home-reviews__slide">{{> card-review name="Тетяна Мороз" role="завідувачка лабораторії" org="[Назва лабораторії]" text="Обладнання працює стабільно вже понад рік, жодних нарікань. Сервісна служба REDMED оперативно проконсультувала при встановленні."}}</div>
+        <div class="slider__slide home-reviews__slide">{{> card-review name="Тетяна Мороз" role="завідувачка лабораторії" org="[Назва лабораторії]" text="Обладнання працює стабільно вже понад рік, жодних нарікань. Сервісна служба REDMED оперативно проконсультувала при встановленні."}}</div>
+        <div class="slider__slide home-reviews__slide">{{> card-review name="Тетяна Мороз" role="завідувачка лабораторії" org="[Назва лабораторії]" text="Обладнання працює стабільно вже понад рік, жодних нарікань. Сервісна служба REDMED оперативно проконсультувала при встановленні."}}</div>
+        <div class="slider__slide home-reviews__slide">{{> card-review name="Тетяна Мороз" role="завідувачка лабораторії" org="[Назва лабораторії]" text="Обладнання працює стабільно вже понад рік, жодних нарікань. Сервісна служба REDMED оперативно проконсультувала при встановленні."}}</div>
+        </div>
+        <div class="home-reviews__side">{{> nav-slider-arrow dir="next"}}</div>
+      </div>
+      <div class="home-reviews__nav">
+        <span class="home-reviews__nav-arrow">{{> nav-slider-arrow dir="prev"}}</span>
+        <div class="home-reviews__dots" data-slider-dots></div>
+        <span class="home-reviews__nav-arrow">{{> nav-slider-arrow dir="next"}}</span>
+      </div>
+    </div>
+  </div>
+</section>

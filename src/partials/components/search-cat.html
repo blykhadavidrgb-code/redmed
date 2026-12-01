@@ -1,5 +1,5 @@
-{{!-- Категорія в результатах пошуку. Параметри: title, img, state="is-hover|is-active|is-disabled" --}}
-<a class="search-cat{{#if state}} {{state}}{{/if}}" href="#">
+{{!-- Категорія в результатах пошуку. Параметри: title, img, href, state="is-hover|is-active|is-disabled" --}}
+<a class="search-cat{{#if state}} {{state}}{{/if}}" href="{{#if href}}{{href}}{{else}}#{{/if}}">
   <span class="search-cat__img"><img src="{{#if img}}{{img}}{{else}}/src/assets/img/search/autoclave.png{{/if}}" alt="" width="50" height="33" /></span>
   {{#if title}}{{title}}{{else}}Медичні автоклави{{/if}}
 </a>
