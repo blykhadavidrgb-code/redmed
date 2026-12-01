@@ -1,0 +1,9 @@
+{{!-- Хлібні крихти Медіа / Статті. Params: current, parent, parentHref, mediaLink (true — «Медіа» як посилання) --}}
+<nav class="media-crumbs container" aria-label="Хлібні крихти">
+  <ol class="media-crumbs__list">
+    <li class="media-crumbs__item"><a class="media-crumbs__home" href="./index.html" aria-label="Головна">{{{icon "home-14"}}}</a></li>
+    {{#if mediaLink}}<li class="media-crumbs__item">{{{icon "chevron-down-10" class="media-crumbs__sep"}}}<a href="./media.html">Медіа</a></li>{{/if}}
+    {{#if parent}}<li class="media-crumbs__item">{{{icon "chevron-down-10" class="media-crumbs__sep"}}}<a href="{{parentHref}}">{{parent}}</a></li>{{/if}}
+    <li class="media-crumbs__item" aria-current="page">{{{icon "chevron-down-10" class="media-crumbs__sep"}}}<span>{{current}}</span></li>
+  </ol>
+</nav>

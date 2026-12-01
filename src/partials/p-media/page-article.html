@@ -1,1 +1,134 @@
-<!-- page-article -->
+{{!-- Стаття «Контейнери для донорської крові» (Figma 765:42827, mobile 1183:2738).
+  Зміст підсвічує поточний розділ (kit [data-toc]); підписка — валідація email і поп-ап / шторка «Підписка успішна» (1185:75903 / 1191:64488) --}}
+<div class="article-page">
+  {{> media-crumbs mediaLink=true parent="Статті" parentHref="./media.html?tab=articles" current="Як правильно обирати контейнери для взяття донорської крові"}}
+
+  <article class="container article" aria-labelledby="article-title">
+    <header class="article__head">
+      <h1 class="article__title" id="article-title">Як правильно обирати контейнери для взяття донорської крові</h1>
+      <div class="article__meta">
+        <a class="tag tag--sm article__tag" href="./media.html?tab=articles">Стаття</a>
+        <time datetime="2026-04-14">14 квітня 2026</time>
+        <span class="article__dot" aria-hidden="true"></span>
+        <span>5 хв читання</span>
+        <span class="article__dot" aria-hidden="true"></span>
+        <span>342 перегляди</span>
+      </div>
+    </header>
+
+    <img class="article__hero" src="/src/assets/img/home/c-art-1.jpg" alt="Медик у рукавичках тримає контейнери з донорською кров'ю в лабораторії" width="1300" height="732" />
+
+    <div class="article__layout">
+      <aside class="article__aside" aria-label="Зміст і поширення">
+        <div class="article__aside-inner">
+          <nav class="article-toc" aria-label="Зміст статті" data-toc data-toc-offset="140">
+            <p class="article-toc__label">Зміст</p>
+            {{> media-toc-list}}
+          </nav>
+          <hr class="article__divider" />
+          {{> media-share title="Поділитись" class="article-share--aside"}}
+        </div>
+      </aside>
+
+      <nav class="article-toc-m" aria-label="Зміст статті" data-toc data-toc-offset="80">
+        <div class="toc-acc" data-accordion-item>
+          <button class="toc-acc__head" type="button" data-accordion-trigger aria-expanded="false">Зміст статті{{{icon "chevron-down-20"}}}</button>
+          <div class="toc-acc__body accordion__panel" data-accordion-panel hidden>
+            {{> media-toc-list}}
+          </div>
+        </div>
+      </nav>
+
+      <div class="article__content">
+        <p class="article__lead">Безпека донорського матеріалу й якість гемотрансфузій починається саме з правильно обраних контейнерів для взяття крові та її компонентів. Сучасні вимоги вимагають повної стерильності, інтегрованих фільтрів та максимальної біосумісності матеріалів.</p>
+
+        <section class="article__section" id="article-types" aria-labelledby="article-types-h">
+          <h2 class="article__h2" id="article-types-h">Типи систем контейнерів та їх призначення</h2>
+          <p class="article__text">Для забезпечення високих стандартів заготівлі цільної крові та її подальшого розділення використовуються системи різної комплектації. Вибір залежить від специфічних медичних протоколів і потреб лабораторії:</p>
+          <ul class="article-cards" role="list">
+            <li class="article-cards__item"><p class="article-cards__value">×1</p><p class="article-cards__name">Одинарні системи</p><p class="article-cards__desc">Для простого забору цільної крові або у військово-польових умовах.</p></li>
+            <li class="article-cards__item"><p class="article-cards__value">×1</p><p class="article-cards__name">Подвійні (дуплекс)</p><p class="article-cards__desc">Для швидкого фракціонування плазми та еритроцитарну масу.</p></li>
+            <li class="article-cards__item"><p class="article-cards__value">×1</p><p class="article-cards__name">Потрійні та четверні</p><p class="article-cards__desc">Виділення тромбоцитів закритим циклом без ризику контамінації.</p></li>
+          </ul>
+        </section>
+
+        <figure class="article-quote">
+          {{{icon "quote-red-28" keep=true}}}
+          <blockquote class="article-quote__text"><p>Правильний вибір контейнерної системи — <br class="only-desktop">це перший крок до якісного компонента крові.</p></blockquote>
+          <figcaption class="article-quote__cite">— стандарт GMP для служб крові</figcaption>
+        </figure>
+
+        <section class="article__section" id="article-components" aria-labelledby="article-components-h">
+          <h2 class="article__h2" id="article-components-h">Значення інтегрованих компонентів</h2>
+          <p class="article__text">Інтеграція лейкоцитарних фільтрів безпосередньо у пластикову магістраль дозволяє здійснювати обробку без відкриття системи та вторинної обробки. Це кардинально зменшує частоту фебрильних негемолітичних трансфузійних реакцій у реципієнтів.</p>
+        </section>
+
+        <div class="article-specs">
+          <h3 class="article-specs__title">Основні технічні характеристики при виборі</h3>
+          <dl class="article-specs__list">
+            <div class="article-specs__row"><dt>Матеріал пластику</dt><dd>ПВХ з додаванням пластифікатора DEHP або TOTM для подовження життєздатності</dd></div>
+            <div class="article-specs__row"><dt>Антикоагулянт</dt><dd>Стандартні розчини CPDA-1 або CPD/SAGM для збереження еритроцитів до 42 днів</dd></div>
+            <div class="article-specs__row"><dt>Протектори голки</dt><dd>Наявність систем захисту від випадкового уколу персоналу</dd></div>
+          </dl>
+        </div>
+
+        <section class="article__section" id="article-cert" aria-labelledby="article-cert-h">
+          <h2 class="article__h2" id="article-cert-h">Сертифікація та відповідність стандартам</h2>
+          <p class="article__text">Медичні контейнери для заготівлі крові є медичними виробами високого класу безпеки. Вся продукція повинна суворо відповідати технічним регламентам України, мати декларації про відповідність, маркування CE та підтвердження стандартам серії ISO 3826.</p>
+          <figure class="article-figure">
+            <img class="article-figure__img" src="/src/assets/img/media/article-illustration.jpg" alt="Обладнання для служби крові: сепаратор, центрифуга, термосумка та апарат для аферезу" width="1448" height="1086" loading="lazy" />
+            <figcaption class="article-figure__caption">Маркування контейнера відповідно до ISO 3826</figcaption>
+          </figure>
+        </section>
+
+        <section class="article__section" id="article-storage" aria-labelledby="article-storage-h">
+          <h2 class="article__h2" id="article-storage-h">Рекомендації щодо зберігання та транспортування</h2>
+          <p class="article__text">Отримані фракції вимагають негайного дотримання холодового ланцюга. Еритроцити зберігаються при стабільних +4°C, тоді як тромбоконцентрат потребує постійного перемішування на шейкерах-інкубаторах при +22°C.</p>
+          <ul class="article-temps" role="list">
+            <li class="article-temps__item"><p class="article-temps__value">+4°C</p><p class="article-temps__name">Еритроцитарна маса</p></li>
+            <li class="article-temps__item"><p class="article-temps__value">+22°C</p><p class="article-temps__name">Тромбоконцентрат, з перемішуванням</p></li>
+            <li class="article-temps__item"><p class="article-temps__value">−40°C</p><p class="article-temps__name">Свіжозаморожена плазма</p></li>
+          </ul>
+        </section>
+
+        {{> media-share title="Поділитися статтею" class="article-share--bottom"}}
+      </div>
+
+      <aside class="article__equip" aria-labelledby="article-equip-title">
+        <h2 class="article__equip-title" id="article-equip-title">Обладнання зі статті</h2>
+        {{> card-product href="./product.html" img="/src/assets/img/media/article-product.png" title="Центрифуга для банків крові SIGMA 8KBS на 6 стаканів для 12-ти потрійних/четверних контейнерів з кров’ю" class="article__product"}}
+      </aside>
+    </div>
+  </article>
+
+  <section class="container media-block article-related" aria-labelledby="article-related-title">
+    {{> media-block-head title="Схожі статті" id="article-related-title" href="./media.html?tab=articles" label="Всі статті"}}
+    <div class="slider media-slider" data-slider>
+      <ul class="slider__track media-grid media-grid--slider" role="list" data-slider-track>
+        {{> media-cards tag="Стаття" tagHref="./media.html?tab=articles"}}
+      </ul>
+      <div class="media-slider__nav">
+        {{> nav-slider-arrow dir="prev"}}
+        <div class="slider-pag media-slider__dots" data-slider-dots></div>
+        {{> nav-slider-arrow dir="next"}}
+      </div>
+    </div>
+  </section>
+
+  <div class="container article-subscribe" data-subscribe>
+    {{> banner-subscribe}}
+  </div>
+</div>
+
+{{!-- Поп-ап / шторка «Підписка успішна» --}}
+<div class="modal subscribe-success" id="modal-subscribe-success" aria-hidden="true">
+  <div class="modal__overlay" data-modal-close></div>
+  <div class="modal__window subscribe-success__window" role="dialog" aria-modal="true" aria-labelledby="subscribe-success-title" tabindex="-1">
+    <button class="btn-close subscribe-success__close" type="button" data-modal-close aria-label="Закрити">{{{icon "close-19"}}}</button>
+    <span class="subscribe-success__ring">{{{icon "success-check-44" keep=true}}}</span>
+    <h2 class="subscribe-success__title" id="subscribe-success-title">Ви підписалися <br class="only-mobile">на розсилку</h2>
+    <p class="subscribe-success__text">Ми надіслали лист підтвердження на <b data-subscribe-email>[email]</b>. Перейдіть за посиланням у листі — і перші матеріали надійдуть вже з наступним випуском.</p>
+    <button class="btn btn--fill btn--h51 subscribe-success__btn" type="button" data-modal-close><span class="btn__label">Продовжити</span></button>
+    <p class="subscribe-success__hint">Не отримали лист?<br>Перевірте папку «Спам» або «Промоакції».</p>
+  </div>
+</div>

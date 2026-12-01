@@ -1,0 +1,10 @@
+{{!-- Поділитися статтею. Params: title (підпис), class. JS: [data-share] у src/js/pages/media.js (Instagram — копіювання посилання) --}}
+<div class="article-share {{class}}">
+  <p class="article-share__title">{{title}}</p>
+  <ul class="article-share__list" role="list">
+    <li><a class="article-share__btn" href="viber://forward?text=" target="_blank" rel="noopener" data-share="viber" aria-label="Поділитися у Viber">{{{icon "social-viber"}}}</a></li>
+    <li><button class="article-share__btn" type="button" data-share="copy" aria-label="Скопіювати посилання для Instagram">{{{icon "social-instagram"}}}</button></li>
+    <li><a class="article-share__btn" href="https://t.me/share/url" target="_blank" rel="noopener" data-share="telegram" aria-label="Поділитися в Telegram">{{{icon "social-telegram"}}}</a></li>
+    <li><a class="article-share__btn" href="https://www.facebook.com/sharer/sharer.php" target="_blank" rel="noopener" data-share="facebook" aria-label="Поділитися у Facebook">{{{icon "social-facebook"}}}</a></li>
+  </ul>
+</div>

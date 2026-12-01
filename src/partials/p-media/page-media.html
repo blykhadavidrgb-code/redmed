@@ -1,1 +1,168 @@
-<!-- page-media -->
+{{!-- Сторінка «Медіа» (Figma 765:41649 + стани 773:45708 / 46696 / 48307 / 49295 / 50176; mobile 1173:62498 …).
+  Таби синхронізуються з ?tab=news|articles|donor|specialist, пошук фільтрує картки на клієнті — src/js/pages/media.js --}}
+<div class="media-page" data-media>
+  {{> media-crumbs current="Медіа"}}
+
+  <div class="media-intro">
+    <div class="container media-intro__inner">
+      <div class="media-intro__top">
+        <h1 class="media-intro__title">Медіа</h1>
+        <form class="search-field media-intro__search" role="search" action="./media.html" data-media-search>
+          {{{icon "i-search"}}}
+          <input class="search-field__input" type="search" name="q" placeholder="Пошук товару, бренду, категорії" aria-label="Пошук у медіа" autocomplete="off" data-media-search-input />
+        </form>
+      </div>
+      <p class="media-intro__lead"><b>Професійні матеріали</b> про <b>стандарти обробки крові</b>, вибір холодильного та лабораторного обладнання, новини дистриб'ютора та аналітику ринку.</p>
+      <div class="tabs-product media-tabs" role="tablist" aria-label="Розділи медіа">
+        <button class="tabs-product__tab is-active" type="button" role="tab" id="media-tab-all" aria-controls="media-panel-all" aria-selected="true" data-media-tab="all"><span class="tabs-product__label">Всі</span></button>
+        <button class="tabs-product__tab" type="button" role="tab" id="media-tab-news" aria-controls="media-panel-news" aria-selected="false" tabindex="-1" data-media-tab="news"><span class="tabs-product__label">Новини</span></button>
+        <button class="tabs-product__tab" type="button" role="tab" id="media-tab-articles" aria-controls="media-panel-articles" aria-selected="false" tabindex="-1" data-media-tab="articles"><span class="tabs-product__label">Статті</span></button>
+        <button class="tabs-product__tab" type="button" role="tab" id="media-tab-donor" aria-controls="media-panel-donor" aria-selected="false" tabindex="-1" data-media-tab="donor"><span class="tabs-product__label">Донору</span></button>
+        <button class="tabs-product__tab" type="button" role="tab" id="media-tab-specialist" aria-controls="media-panel-specialist" aria-selected="false" tabindex="-1" data-media-tab="specialist"><span class="tabs-product__label">Спеціалісту</span></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="container media-body">
+    {{!-- ===== Всі ===== --}}
+    <div class="media-panel" id="media-panel-all" role="tabpanel" aria-labelledby="media-tab-all" data-media-panel="all">
+      <section class="media-featured" aria-label="Головні матеріали" data-media-group>
+        <div class="media-featured__main">
+          {{> card-article tag="Спеціалісту" tagHref="./media.html?tab=specialist" href="./article.html" img="/src/assets/img/home/c-art-1.jpg"
+            title="Як правильно обирати контейнери для взяття донорської крові"
+            excerpt="Вибір контейнерів для донорської крові безпосередньо впливає на безпеку заготівлі, якість збереження компонентів та зручність роботи медичного персоналу. У статті розглядаємо, на що звертати увагу при підборі: тип антикоагулянту, наявність лейкофільтра, матеріал і герметичність ПВХ-пакетів."}}
+        </div>
+        <div class="media-featured__side">
+          {{> card-article variant="horizontal" tag="Стаття" tagHref="./media.html?tab=articles" href="./article.html" img="/src/assets/img/home/c-art-2.jpg"
+            title="Температурний режим зберігання крові: що потрібно знати лабораторії"
+            excerpt="Пояснюємо, чому точний контроль температури критично важливий для збереження компонентів крові та як обрати відповідне обладнання."}}
+          {{> card-article variant="horizontal" tag="Донору" tagHref="./media.html?tab=donor" href="./article.html" img="/src/assets/img/home/c-art-3.jpg"
+            title="Що відбувається з кров'ю після здачі: шлях від донора до пацієнта"
+            excerpt="Простими словами пояснюємо етапи обробки, тестування та зберігання донорської крові."}}
+        </div>
+      </section>
+
+      <section class="media-block" aria-labelledby="media-all-news" data-media-group>
+        {{> media-block-head title="Новини" id="media-all-news" tab="news"}}
+        <ul class="media-grid media-grid--preview" role="list">
+          {{> media-cards tag="Новини" tagHref="./media.html?tab=news"}}
+          {{> media-cards-alt tag="Новини" tagHref="./media.html?tab=news"}}
+        </ul>
+      </section>
+
+      <section class="media-block" aria-labelledby="media-all-articles" data-media-group>
+        {{> media-block-head title="Статті" id="media-all-articles" tab="articles"}}
+        <ul class="media-grid media-grid--preview" role="list">
+          {{> media-cards tag="Стаття" tagHref="./media.html?tab=articles"}}
+          {{> media-cards-alt tag="Стаття" tagHref="./media.html?tab=articles"}}
+        </ul>
+      </section>
+
+      <div class="media-banner" data-media-aux>{{> banner-consult modal="request"}}</div>
+
+      <section class="media-block" aria-labelledby="media-all-donor" data-media-group>
+        {{> media-block-head title="Донору" id="media-all-donor" tab="donor"}}
+        <div class="slider media-slider" data-slider>
+          <ul class="slider__track media-grid media-grid--slider" role="list" data-slider-track>
+            {{> media-cards tag="Донору" tagHref="./media.html?tab=donor"}}
+            {{> media-cards-alt tag="Донору" tagHref="./media.html?tab=donor"}}
+          </ul>
+          <div class="media-slider__nav">
+            {{> nav-slider-arrow dir="prev"}}
+            <div class="slider-pag media-slider__dots" data-slider-dots></div>
+            {{> nav-slider-arrow dir="next"}}
+          </div>
+        </div>
+      </section>
+
+      <section class="media-block" aria-labelledby="media-all-specialist" data-media-group>
+        {{> media-block-head title="Спеціалісту" id="media-all-specialist"}}
+        {{> media-specialist}}
+      </section>
+    </div>
+
+    {{!-- ===== Новини / Статті / Донору ===== --}}
+    <div class="media-panel" id="media-panel-news" role="tabpanel" aria-labelledby="media-tab-news" data-media-panel="news" hidden>
+      <ul class="media-grid" role="list" data-media-group>
+        {{> media-cards tag="Новини" tagHref="./media.html?tab=news"}}
+        {{> media-cards-alt tag="Новини" tagHref="./media.html?tab=news"}}
+      </ul>
+      <div class="media-banner" data-media-aux>{{> banner-consult modal="request"}}</div>
+      <ul class="media-grid" role="list" data-media-group>
+        {{> media-cards tag="Новини" tagHref="./media.html?tab=news"}}
+        {{> media-cards-alt tag="Новини" tagHref="./media.html?tab=news"}}
+      </ul>
+      <ul class="media-grid media-grid--more" role="list" data-media-group data-media-more-list hidden>
+        {{> media-cards-alt tag="Новини" tagHref="./media.html?tab=news"}}
+        {{> media-cards tag="Новини" tagHref="./media.html?tab=news"}}
+      </ul>
+      <div class="media-more" data-media-aux><button class="btn btn--outline btn--h52 btn--bc-darken50 media-more__btn" type="button" data-media-more><span class="btn__label">Показати ще</span>{{{icon "chevron-down-14" class="btn__icon-accent"}}}</button></div>
+    </div>
+
+    <div class="media-panel" id="media-panel-articles" role="tabpanel" aria-labelledby="media-tab-articles" data-media-panel="articles" hidden>
+      <div class="media-block media-block--flat" data-media-aux>{{> media-block-head title="Статті" id="media-articles-title" href="./media.html?tab=articles"}}</div>
+      <ul class="media-grid" role="list" data-media-group>
+        {{> media-cards tag="Стаття" tagHref="./media.html?tab=articles"}}
+        {{> media-cards-alt tag="Стаття" tagHref="./media.html?tab=articles"}}
+      </ul>
+      <div class="media-banner" data-media-aux>{{> banner-consult modal="request"}}</div>
+      <ul class="media-grid" role="list" data-media-group>
+        {{> media-cards-alt tag="Стаття" tagHref="./media.html?tab=articles"}}
+        {{> media-cards tag="Стаття" tagHref="./media.html?tab=articles"}}
+      </ul>
+      <ul class="media-grid media-grid--more" role="list" data-media-group data-media-more-list hidden>
+        {{> media-cards tag="Стаття" tagHref="./media.html?tab=articles"}}
+        {{> media-cards-alt tag="Стаття" tagHref="./media.html?tab=articles"}}
+      </ul>
+      <div class="media-more" data-media-aux><button class="btn btn--outline btn--h52 btn--bc-darken50 media-more__btn" type="button" data-media-more><span class="btn__label">Показати ще</span>{{{icon "chevron-down-14" class="btn__icon-accent"}}}</button></div>
+    </div>
+
+    <div class="media-panel" id="media-panel-donor" role="tabpanel" aria-labelledby="media-tab-donor" data-media-panel="donor" hidden>
+      <ul class="media-grid" role="list" data-media-group>
+        {{> media-cards tag="Донору" tagHref="./media.html?tab=donor"}}
+        {{> media-cards-alt tag="Донору" tagHref="./media.html?tab=donor"}}
+      </ul>
+      <div class="media-banner" data-media-aux>{{> banner-consult modal="request"}}</div>
+      <ul class="media-grid" role="list" data-media-group>
+        {{> media-cards-alt tag="Донору" tagHref="./media.html?tab=donor"}}
+        {{> media-cards tag="Донору" tagHref="./media.html?tab=donor"}}
+      </ul>
+      <ul class="media-grid media-grid--more" role="list" data-media-group data-media-more-list hidden>
+        {{> media-cards tag="Донору" tagHref="./media.html?tab=donor"}}
+        {{> media-cards-alt tag="Донору" tagHref="./media.html?tab=donor"}}
+      </ul>
+      <div class="media-more" data-media-aux><button class="btn btn--outline btn--h52 btn--bc-darken50 media-more__btn" type="button" data-media-more><span class="btn__label">Показати ще</span>{{{icon "chevron-down-14" class="btn__icon-accent"}}}</button></div>
+    </div>
+
+    {{!-- ===== Спеціалісту ===== --}}
+    <div class="media-panel" id="media-panel-specialist" role="tabpanel" aria-labelledby="media-tab-specialist" data-media-panel="specialist" hidden>
+      <div data-media-group>{{> media-specialist}}</div>
+    </div>
+
+    {{!-- ===== Пошук: немає результатів (Figma 773:50176 / 1183:1888) ===== --}}
+    <div class="media-empty" data-media-empty hidden>
+      <div class="media-empty__box" role="status" aria-live="polite">
+        <span class="media-empty__icon">{{{icon "media-search-x-30"}}}</span>
+        <h2 class="media-empty__title">За запитом «<span data-media-empty-query></span>» нічого не знайдено</h2>
+        <p class="media-empty__text">Перевірте написання або спробуйте коротший запит.<br class="only-desktop"> Також можна переглянути розділи медіа:</p>
+        <button class="btn btn--outline btn--h55 btn--bc-darken50 media-empty__reset" type="button" data-media-reset><span class="btn__label">Скинути пошук</span></button>
+      </div>
+      <section class="media-block media-block--suggest" aria-labelledby="media-suggest-title">
+        {{> media-block-head title="Можливо, вас зацікавить" id="media-suggest-title"}}
+        <div class="slider media-slider" data-slider>
+          <ul class="slider__track media-grid media-grid--slider" role="list" data-slider-track>
+            {{> media-cards tag="Донору" tagHref="./media.html?tab=donor"}}
+          </ul>
+          <div class="media-slider__nav">
+            {{> nav-slider-arrow dir="prev"}}
+            <div class="slider-pag media-slider__dots" data-slider-dots></div>
+            {{> nav-slider-arrow dir="next"}}
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  {{> home-contact}}
+  {{> home-seo}}
+</div>

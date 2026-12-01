@@ -1,0 +1,6 @@
+{{!-- Заголовок розділу медіа (media-block-head) + «Переглянути всі». Params: title, id, tab, label (деф. «Переглянути всі»), href --}}
+<div class="media-block__head">
+  <h2 class="media-block__title" id="{{id}}">{{title}}</h2>
+  {{#if tab}}<a class="link-arrow link-arrow--circle link-arrow--c22 media-block__all" href="./media.html?tab={{tab}}" data-media-goto="{{tab}}"><span>{{#if label}}{{label}}{{else}}Переглянути всі{{/if}}</span><span class="link-arrow__circle">{{{icon "arrow-up-right-14"}}}</span></a>{{/if}}
+  {{#if href}}<a class="link-arrow link-arrow--circle link-arrow--c22 media-block__all" href="{{href}}"><span>{{#if label}}{{label}}{{else}}Переглянути всі{{/if}}</span><span class="link-arrow__circle">{{{icon "arrow-up-right-14"}}}</span></a>{{/if}}
+</div>
