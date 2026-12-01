@@ -10,12 +10,21 @@ import { readFileSync } from 'fs';
  * {{{icon "name" keep=true}}} — зберегти оригінальні кольори (прапори, лого).
  * {{{icon "name" class="foo"}}} — додати клас.
  */
+let iconUid = 0;
 function iconHelper(name, options) {
   const hash = (options && options.hash) || {};
   let svg = readFileSync(resolve(__dirname, `src/assets/icons/${name}.svg`), 'utf8');
-  svg = svg
-    .replace(/\s(preserveAspectRatio|overflow|style)="[^"]*"/g, '')
-    .replace(/\sid="[^"]*"/g, '');
+  svg = svg.replace(/\s(preserveAspectRatio|overflow|style)="[^"]*"/g, '');
+  if (/url\(#|href="#/.test(svg)) {
+    // Іконка використовує clipPath/mask/gradient — зберігаємо id з унікальним префіксом
+    const prefix = `i${++iconUid}-`;
+    svg = svg
+      .replace(/\sid="([^"]*)"/g, ` id="${prefix}$1"`)
+      .replace(/url\(#([^)]+)\)/g, `url(#${prefix}$1)`)
+      .replace(/href="#([^"]+)"/g, `href="#${prefix}$1"`);
+  } else {
+    svg = svg.replace(/\sid="[^"]*"/g, '');
+  }
   if (!hash.keep) {
     svg = svg.replace(/(stroke|fill)="(?!none)(#[0-9a-fA-F]{3,8}|white|black)"/g, '$1="currentColor"');
   }

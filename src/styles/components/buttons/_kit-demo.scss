@@ -1,0 +1,11 @@
+// Лише для демо на сторінці UI-кіту (src/partials/kit/kit-buttons.html)
+.kit-btn-row {
+  margin: var(--sp-24) 0 var(--sp-10);
+
+  code {
+    font-size: var(--fs-11);
+    color: var(--color-gray-dark);
+  }
+}
+
+.kit-block--dark .kit-btn-row code { color: var(--color-gray-light); }

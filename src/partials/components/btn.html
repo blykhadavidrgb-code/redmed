@@ -4,10 +4,11 @@
     label      текст
     href       якщо задано — рендериться <a>
     iconLeft / iconRight   назва іконки з src/assets/icons
+    iconClass  клас для іконки (btn__icon-accent — червона іконка в контурній кнопці)
     circle     true — червоне коло зі стрілкою після тексту (.btn__circle)
     badge      число-лічильник (.btn__badge)
     aria       aria-label для кнопки-іконки
     disabled   true — неактивна
   {{> btn class="btn--fill btn--h51" label="Кнопка"}}
 --}}
-{{#if href}}<a class="btn {{class}}" href="{{href}}"{{#if aria}} aria-label="{{aria}}"{{/if}}{{#if disabled}} aria-disabled="true" tabindex="-1"{{/if}}>{{else}}<button class="btn {{class}}" type="button"{{#if aria}} aria-label="{{aria}}"{{/if}}{{#if disabled}} disabled{{/if}}>{{/if}}{{#if iconLeft}}{{{icon iconLeft}}}{{/if}}{{#if label}}<span class="btn__label">{{label}}</span>{{/if}}{{#if iconRight}}{{{icon iconRight}}}{{/if}}{{#if circle}}<span class="btn__circle">{{{icon "arrow-up-right-14"}}}</span>{{/if}}{{#if badge}}<span class="btn__badge">{{badge}}</span>{{/if}}{{#if href}}</a>{{else}}</button>{{/if}}
+{{#if href}}<a class="btn {{class}}" href="{{href}}"{{#if aria}} aria-label="{{aria}}"{{/if}}{{#if disabled}} aria-disabled="true" tabindex="-1"{{/if}}>{{else}}<button class="btn {{class}}" type="button"{{#if aria}} aria-label="{{aria}}"{{/if}}{{#if disabled}} disabled{{/if}}>{{/if}}{{#if iconLeft}}{{{icon iconLeft class=iconClass}}}{{/if}}{{#if label}}<span class="btn__label">{{label}}</span>{{/if}}{{#if iconRight}}{{{icon iconRight class=iconClass}}}{{/if}}{{#if circle}}<span class="btn__circle">{{{icon "arrow-up-right-14"}}}</span>{{/if}}{{#if badge}}<span class="btn__badge">{{badge}}</span>{{/if}}{{#if href}}</a>{{else}}</button>{{/if}}

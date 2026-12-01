@@ -82,17 +82,22 @@
 <div class="kit-block">
   <p class="kit-block__title">Текстова область · Textarea · field-textarea</p>
   <p class="kit-block__desc">Desktop — висота 120, Mobile (≤767px) — 194.</p>
-  <div class="kit-forms-states kit-forms-states--wide">
-    <span class="kit-states__label">Default</span><span class="kit-states__label">Hover</span><span class="kit-states__label">Active</span><span class="kit-states__label">Disabled</span><span class="kit-states__label">Error</span>
+  <div class="kit-forms-rows">
+    <span></span><span class="kit-states__label">Порожнє</span><span class="kit-states__label">Заповнене</span>
+    <span class="kit-states__label">Default</span>
     {{> field-textarea}}
-    {{> field-textarea state="is-hover"}}
-    {{> field-textarea state="is-focus"}}
-    {{> field-textarea state="is-disabled"}}
-    {{> field-textarea state="is-error"}}
     {{> field-textarea value="Потрібна доставка до Києва, бажано в першій половині дня. Прошу також надіслати рахунок на e-mail."}}
+    <span class="kit-states__label">Hover</span>
+    {{> field-textarea state="is-hover"}}
     {{> field-textarea state="is-hover" value="Потрібна доставка до Києва, бажано в першій половині дня. Прошу також надіслати рахунок на e-mail."}}
+    <span class="kit-states__label">Active</span>
+    {{> field-textarea state="is-focus"}}
     {{> field-textarea state="is-focus" value="Потрібна доставка до Києва, бажано в першій половині дня. Прошу також надіслати рахунок на e-mail."}}
+    <span class="kit-states__label">Disabled</span>
+    {{> field-textarea state="is-disabled"}}
     {{> field-textarea state="is-disabled" value="Потрібна доставка до Києва, бажано в першій половині дня. Прошу також надіслати рахунок на e-mail."}}
+    <span class="kit-states__label">Error</span>
+    {{> field-textarea state="is-error"}}
     {{> field-textarea state="is-error" value="Потрібна доставка до Києва, бажано в першій половині дня. Прошу також надіслати рахунок на e-mail."}}
   </div>
 </div>
@@ -113,13 +118,17 @@
 <div class="kit-block">
   <p class="kit-block__title">Завантаження файлу · field-upload</p>
   <p class="kit-block__desc">Порожній — пунктир; після вибору файлу (data-upload) показується назва і розмір; Active — під час перетягування.</p>
-  <div class="kit-forms-states kit-forms-states--wide">
-    <span class="kit-states__label">Default</span><span class="kit-states__label">Hover</span><span class="kit-states__label">Active</span><span class="kit-states__label">Disabled</span><span class="kit-states__label">Файл</span>
+  <div class="kit-forms-rows kit-forms-rows--one">
+    <span class="kit-states__label">Default</span>
     {{> field-upload}}
+    <span class="kit-states__label">Hover</span>
     {{> field-upload state="is-hover"}}
+    <span class="kit-states__label">Active</span>
     {{> field-upload state="is-active"}}
+    <span class="kit-states__label">Disabled</span>
     {{> field-upload state="is-disabled"}}
-    <div class="upload upload--file"><span class="upload__icon">{{{icon "file-18"}}}</span><span class="upload__text"><span class="upload__title">qwerty.pdf</span><span class="upload__hint">20 МБ</span></span></div>
+    <span class="kit-states__label">Файл</span>
+    <div><div class="upload upload--file"><span class="upload__icon">{{{icon "file-18"}}}</span><span class="upload__text"><span class="upload__title">qwerty.pdf</span><span class="upload__hint">20 МБ</span></span></div></div>
   </div>
 </div>
 
@@ -288,7 +297,7 @@
     <div class="kit-forms-lang-open">{{> lang-switch state="is-open"}}</div>
     <div>{{> lang-switch mobile=true}}</div>
     <div>{{> lang-switch mobile=true state="is-hover"}}</div>
-    <div>{{> lang-switch mobile=true state="is-open"}}</div>
+    <div class="kit-forms-lang-open">{{> lang-switch mobile=true state="is-open"}}</div>
   </div>
   <div class="kit-states" style="margin-top: var(--sp-28)">
     <span class="kit-states__label">Default</span><span class="kit-states__label">Hover</span><span class="kit-states__label">Active</span><span class="kit-states__label">Disabled</span>
@@ -354,116 +363,116 @@
   <p class="kit-block__title">Іконки · Icon (110 шт., src/assets/icons/ui-*.svg)</p>
   <p class="kit-block__desc">Набір іконок з Figma «Icon» 1778:7193. Вставка: <code>&#123;&#123;&#123;icon "ui-назва"&#125;&#125;&#125;</code> (колір через CSS color).</p>
   <div class="icons-grid">
-    <div class="icons-grid__item"><img src="/src/assets/icons/ui-activity-28.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-activity-28</span></div>
-    <div class="icons-grid__item"><img src="/src/assets/icons/ui-alert-circle-20.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-alert-circle-20</span></div>
-    <div class="icons-grid__item"><img src="/src/assets/icons/ui-arrow-right-16.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-arrow-right-16</span></div>
-    <div class="icons-grid__item"><img src="/src/assets/icons/ui-arrow-up-right-11.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-arrow-up-right-11</span></div>
-    <div class="icons-grid__item"><img src="/src/assets/icons/ui-arrow-up-right-12.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-arrow-up-right-12</span></div>
-    <div class="icons-grid__item"><img src="/src/assets/icons/ui-arrow-up-right-14.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-arrow-up-right-14</span></div>
-    <div class="icons-grid__item"><img src="/src/assets/icons/ui-arrow-up-right-18.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-arrow-up-right-18</span></div>
-    <div class="icons-grid__item"><img src="/src/assets/icons/ui-arrow-up-right-18-v2.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-arrow-up-right-18-v2</span></div>
-    <div class="icons-grid__item"><img src="/src/assets/icons/ui-arrow-up-right-bold-18.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-arrow-up-right-bold-18</span></div>
-    <div class="icons-grid__item"><img src="/src/assets/icons/ui-award-14.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-award-14</span></div>
-    <div class="icons-grid__item"><img src="/src/assets/icons/ui-award-16.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-award-16</span></div>
-    <div class="icons-grid__item"><img src="/src/assets/icons/ui-award-16-v2.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-award-16-v2</span></div>
-    <div class="icons-grid__item"><img src="/src/assets/icons/ui-basket-16.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-basket-16</span></div>
-    <div class="icons-grid__item"><img src="/src/assets/icons/ui-basket-16-v2.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-basket-16-v2</span></div>
-    <div class="icons-grid__item"><img src="/src/assets/icons/ui-basket-18.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-basket-18</span></div>
-    <div class="icons-grid__item"><img src="/src/assets/icons/ui-basket-20.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-basket-20</span></div>
-    <div class="icons-grid__item"><img src="/src/assets/icons/ui-box-12.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-box-12</span></div>
-    <div class="icons-grid__item"><img src="/src/assets/icons/ui-box-14.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-box-14</span></div>
-    <div class="icons-grid__item"><img src="/src/assets/icons/ui-box-16.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-box-16</span></div>
-    <div class="icons-grid__item"><img src="/src/assets/icons/ui-check-12.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-check-12</span></div>
-    <div class="icons-grid__item"><img src="/src/assets/icons/ui-check-circle-16.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-check-circle-16</span></div>
-    <div class="icons-grid__item"><img src="/src/assets/icons/ui-check-circle-18.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-check-circle-18</span></div>
-    <div class="icons-grid__item"><img src="/src/assets/icons/ui-check-circle-20.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-check-circle-20</span></div>
-    <div class="icons-grid__item"><img src="/src/assets/icons/ui-chevron-down-14.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-chevron-down-14</span></div>
-    <div class="icons-grid__item"><img src="/src/assets/icons/ui-chevron-down-14-v2.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-chevron-down-14-v2</span></div>
-    <div class="icons-grid__item"><img src="/src/assets/icons/ui-chevron-down-14-v3.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-chevron-down-14-v3</span></div>
-    <div class="icons-grid__item"><img src="/src/assets/icons/ui-chevron-down-14-v4.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-chevron-down-14-v4</span></div>
-    <div class="icons-grid__item"><img src="/src/assets/icons/ui-chevron-down-19.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-chevron-down-19</span></div>
-    <div class="icons-grid__item"><img src="/src/assets/icons/ui-chevron-down-20.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-chevron-down-20</span></div>
-    <div class="icons-grid__item"><img src="/src/assets/icons/ui-chevron-down-20-v2.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-chevron-down-20-v2</span></div>
-    <div class="icons-grid__item"><img src="/src/assets/icons/ui-chevron-down-20-v3.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-chevron-down-20-v3</span></div>
-    <div class="icons-grid__item"><img src="/src/assets/icons/ui-chevron-down-24.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-chevron-down-24</span></div>
-    <div class="icons-grid__item"><img src="/src/assets/icons/ui-chevron-down-24-v2.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-chevron-down-24-v2</span></div>
-    <div class="icons-grid__item"><img src="/src/assets/icons/ui-chevron-right-16.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-chevron-right-16</span></div>
-    <div class="icons-grid__item"><img src="/src/assets/icons/ui-chevron-right-18.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-chevron-right-18</span></div>
-    <div class="icons-grid__item"><img src="/src/assets/icons/ui-chevron-right-20.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-chevron-right-20</span></div>
-    <div class="icons-grid__item"><img src="/src/assets/icons/ui-chevron-up-18.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-chevron-up-18</span></div>
-    <div class="icons-grid__item"><img src="/src/assets/icons/ui-chevron-up-18-v2.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-chevron-up-18-v2</span></div>
-    <div class="icons-grid__item"><img src="/src/assets/icons/ui-chevron-up-20.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-chevron-up-20</span></div>
-    <div class="icons-grid__item"><img src="/src/assets/icons/ui-clipboard-list-16.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-clipboard-list-16</span></div>
-    <div class="icons-grid__item"><img src="/src/assets/icons/ui-clipboard-list-19.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-clipboard-list-19</span></div>
-    <div class="icons-grid__item"><img src="/src/assets/icons/ui-close-11.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-close-11</span></div>
-    <div class="icons-grid__item"><img src="/src/assets/icons/ui-close-20.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-close-20</span></div>
-    <div class="icons-grid__item"><img src="/src/assets/icons/ui-close-24.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-close-24</span></div>
-    <div class="icons-grid__item"><img src="/src/assets/icons/ui-close-28.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-close-28</span></div>
-    <div class="icons-grid__item"><img src="/src/assets/icons/ui-cursor-24.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-cursor-24</span></div>
-    <div class="icons-grid__item"><img src="/src/assets/icons/ui-cursor-24-v2.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-cursor-24-v2</span></div>
-    <div class="icons-grid__item"><img src="/src/assets/icons/ui-dot-grid-40.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-dot-grid-40</span></div>
-    <div class="icons-grid__item"><img src="/src/assets/icons/ui-download-16.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-download-16</span></div>
-    <div class="icons-grid__item"><img src="/src/assets/icons/ui-drop-16.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-drop-16</span></div>
-    <div class="icons-grid__item"><img src="/src/assets/icons/ui-external-link-16.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-external-link-16</span></div>
-    <div class="icons-grid__item"><img src="/src/assets/icons/ui-external-link-19.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-external-link-19</span></div>
-    <div class="icons-grid__item"><img src="/src/assets/icons/ui-facebook-24.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-facebook-24</span></div>
-    <div class="icons-grid__item"><img src="/src/assets/icons/ui-file-text-14.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-file-text-14</span></div>
-    <div class="icons-grid__item"><img src="/src/assets/icons/ui-file-text-16.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-file-text-16</span></div>
-    <div class="icons-grid__item"><img src="/src/assets/icons/ui-file-text-18.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-file-text-18</span></div>
-    <div class="icons-grid__item"><img src="/src/assets/icons/ui-file-text-18-v2.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-file-text-18-v2</span></div>
-    <div class="icons-grid__item"><img src="/src/assets/icons/ui-flag-de-18.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-flag-de-18</span></div>
-    <div class="icons-grid__item"><img src="/src/assets/icons/ui-flag-ua-dropdown-40.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-flag-ua-dropdown-40</span></div>
-    <div class="icons-grid__item"><img src="/src/assets/icons/ui-flask-16.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-flask-16</span></div>
-    <div class="icons-grid__item"><img src="/src/assets/icons/ui-grid-16.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-grid-16</span></div>
-    <div class="icons-grid__item"><img src="/src/assets/icons/ui-grid-16-v2.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-grid-16-v2</span></div>
-    <div class="icons-grid__item"><img src="/src/assets/icons/ui-grid-24.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-grid-24</span></div>
-    <div class="icons-grid__item"><img src="/src/assets/icons/ui-grid-32.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-grid-32</span></div>
-    <div class="icons-grid__item"><img src="/src/assets/icons/ui-headset-14.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-headset-14</span></div>
-    <div class="icons-grid__item"><img src="/src/assets/icons/ui-headset-16.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-headset-16</span></div>
-    <div class="icons-grid__item"><img src="/src/assets/icons/ui-headset-glow-29.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-headset-glow-29</span></div>
-    <div class="icons-grid__item"><img src="/src/assets/icons/ui-headset-glow-38.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-headset-glow-38</span></div>
-    <div class="icons-grid__item"><img src="/src/assets/icons/ui-heart-16.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-heart-16</span></div>
-    <div class="icons-grid__item"><img src="/src/assets/icons/ui-heart-24.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-heart-24</span></div>
-    <div class="icons-grid__item"><img src="/src/assets/icons/ui-heart-pulse-16.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-heart-pulse-16</span></div>
-    <div class="icons-grid__item"><img src="/src/assets/icons/ui-help-circle-16.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-help-circle-16</span></div>
-    <div class="icons-grid__item"><img src="/src/assets/icons/ui-instagram-24.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-instagram-24</span></div>
-    <div class="icons-grid__item"><img src="/src/assets/icons/ui-linkedin-24.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-linkedin-24</span></div>
-    <div class="icons-grid__item"><img src="/src/assets/icons/ui-list-16.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-list-16</span></div>
-    <div class="icons-grid__item"><img src="/src/assets/icons/ui-list-32.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-list-32</span></div>
-    <div class="icons-grid__item"><img src="/src/assets/icons/ui-mail-12.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-mail-12</span></div>
-    <div class="icons-grid__item"><img src="/src/assets/icons/ui-mail-16.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-mail-16</span></div>
-    <div class="icons-grid__item"><img src="/src/assets/icons/ui-menu-24.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-menu-24</span></div>
-    <div class="icons-grid__item"><img src="/src/assets/icons/ui-phone-12.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-phone-12</span></div>
-    <div class="icons-grid__item"><img src="/src/assets/icons/ui-phone-16.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-phone-16</span></div>
-    <div class="icons-grid__item"><img src="/src/assets/icons/ui-phone-16-v2.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-phone-16-v2</span></div>
-    <div class="icons-grid__item"><img src="/src/assets/icons/ui-phone-18.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-phone-18</span></div>
-    <div class="icons-grid__item"><img src="/src/assets/icons/ui-play-13.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-play-13</span></div>
-    <div class="icons-grid__item"><img src="/src/assets/icons/ui-play-18.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-play-18</span></div>
-    <div class="icons-grid__item"><img src="/src/assets/icons/ui-plus-18.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-plus-18</span></div>
-    <div class="icons-grid__item"><img src="/src/assets/icons/ui-search-32.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-search-32</span></div>
-    <div class="icons-grid__item"><img src="/src/assets/icons/ui-share-16.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-share-16</span></div>
-    <div class="icons-grid__item"><img src="/src/assets/icons/ui-share-16-active.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-share-16-active</span></div>
-    <div class="icons-grid__item"><img src="/src/assets/icons/ui-share-16-disabled.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-share-16-disabled</span></div>
-    <div class="icons-grid__item"><img src="/src/assets/icons/ui-share-16-hover.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-share-16-hover</span></div>
-    <div class="icons-grid__item"><img src="/src/assets/icons/ui-shield-28.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-shield-28</span></div>
-    <div class="icons-grid__item"><img src="/src/assets/icons/ui-shield-plus-16.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-shield-plus-16</span></div>
-    <div class="icons-grid__item"><img src="/src/assets/icons/ui-snowflake-16.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-snowflake-16</span></div>
-    <div class="icons-grid__item"><img src="/src/assets/icons/ui-star-14.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-star-14</span></div>
-    <div class="icons-grid__item"><img src="/src/assets/icons/ui-star-16.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-star-16</span></div>
-    <div class="icons-grid__item"><img src="/src/assets/icons/ui-star-18.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-star-18</span></div>
-    <div class="icons-grid__item"><img src="/src/assets/icons/ui-tag-28.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-tag-28</span></div>
-    <div class="icons-grid__item"><img src="/src/assets/icons/ui-telegram-circle-18.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-telegram-circle-18</span></div>
-    <div class="icons-grid__item"><img src="/src/assets/icons/ui-telegram-fill-24.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-telegram-fill-24</span></div>
-    <div class="icons-grid__item"><img src="/src/assets/icons/ui-thermometer-12.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-thermometer-12</span></div>
-    <div class="icons-grid__item"><img src="/src/assets/icons/ui-thermometer-14.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-thermometer-14</span></div>
-    <div class="icons-grid__item"><img src="/src/assets/icons/ui-trash-17.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-trash-17</span></div>
-    <div class="icons-grid__item"><img src="/src/assets/icons/ui-truck-14.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-truck-14</span></div>
-    <div class="icons-grid__item"><img src="/src/assets/icons/ui-truck-16.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-truck-16</span></div>
-    <div class="icons-grid__item"><img src="/src/assets/icons/ui-viber-fill-24.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-viber-fill-24</span></div>
-    <div class="icons-grid__item"><img src="/src/assets/icons/ui-whatsapp-20.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-whatsapp-20</span></div>
-    <div class="icons-grid__item"><img src="/src/assets/icons/ui-wrench-18.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-wrench-18</span></div>
-    <div class="icons-grid__item"><img src="/src/assets/icons/ui-youtube-24.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-youtube-24</span></div>
-    <div class="icons-grid__item"><img src="/src/assets/icons/ui-zap-16.svg" alt="" loading="lazy" /><span class="icons-grid__name">ui-zap-16</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-activity-28.svg" alt="" /><span class="icons-grid__name">ui-activity-28</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-alert-circle-20.svg" alt="" /><span class="icons-grid__name">ui-alert-circle-20</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-arrow-right-16.svg" alt="" /><span class="icons-grid__name">ui-arrow-right-16</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-arrow-up-right-11.svg" alt="" /><span class="icons-grid__name">ui-arrow-up-right-11</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-arrow-up-right-12.svg" alt="" /><span class="icons-grid__name">ui-arrow-up-right-12</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-arrow-up-right-14.svg" alt="" /><span class="icons-grid__name">ui-arrow-up-right-14</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-arrow-up-right-18.svg" alt="" /><span class="icons-grid__name">ui-arrow-up-right-18</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-arrow-up-right-18-v2.svg" alt="" /><span class="icons-grid__name">ui-arrow-up-right-18-v2</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-arrow-up-right-bold-18.svg" alt="" /><span class="icons-grid__name">ui-arrow-up-right-bold-18</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-award-14.svg" alt="" /><span class="icons-grid__name">ui-award-14</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-award-16.svg" alt="" /><span class="icons-grid__name">ui-award-16</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-award-16-v2.svg" alt="" /><span class="icons-grid__name">ui-award-16-v2</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-basket-16.svg" alt="" /><span class="icons-grid__name">ui-basket-16</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-basket-16-v2.svg" alt="" /><span class="icons-grid__name">ui-basket-16-v2</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-basket-18.svg" alt="" /><span class="icons-grid__name">ui-basket-18</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-basket-20.svg" alt="" /><span class="icons-grid__name">ui-basket-20</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-box-12.svg" alt="" /><span class="icons-grid__name">ui-box-12</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-box-14.svg" alt="" /><span class="icons-grid__name">ui-box-14</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-box-16.svg" alt="" /><span class="icons-grid__name">ui-box-16</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-check-12.svg" alt="" /><span class="icons-grid__name">ui-check-12</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-check-circle-16.svg" alt="" /><span class="icons-grid__name">ui-check-circle-16</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-check-circle-18.svg" alt="" /><span class="icons-grid__name">ui-check-circle-18</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-check-circle-20.svg" alt="" /><span class="icons-grid__name">ui-check-circle-20</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-chevron-down-14.svg" alt="" /><span class="icons-grid__name">ui-chevron-down-14</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-chevron-down-14-v2.svg" alt="" /><span class="icons-grid__name">ui-chevron-down-14-v2</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-chevron-down-14-v3.svg" alt="" /><span class="icons-grid__name">ui-chevron-down-14-v3</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-chevron-down-14-v4.svg" alt="" /><span class="icons-grid__name">ui-chevron-down-14-v4</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-chevron-down-19.svg" alt="" /><span class="icons-grid__name">ui-chevron-down-19</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-chevron-down-20.svg" alt="" /><span class="icons-grid__name">ui-chevron-down-20</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-chevron-down-20-v2.svg" alt="" /><span class="icons-grid__name">ui-chevron-down-20-v2</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-chevron-down-20-v3.svg" alt="" /><span class="icons-grid__name">ui-chevron-down-20-v3</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-chevron-down-24.svg" alt="" /><span class="icons-grid__name">ui-chevron-down-24</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-chevron-down-24-v2.svg" alt="" /><span class="icons-grid__name">ui-chevron-down-24-v2</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-chevron-right-16.svg" alt="" /><span class="icons-grid__name">ui-chevron-right-16</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-chevron-right-18.svg" alt="" /><span class="icons-grid__name">ui-chevron-right-18</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-chevron-right-20.svg" alt="" /><span class="icons-grid__name">ui-chevron-right-20</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-chevron-up-18.svg" alt="" /><span class="icons-grid__name">ui-chevron-up-18</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-chevron-up-18-v2.svg" alt="" /><span class="icons-grid__name">ui-chevron-up-18-v2</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-chevron-up-20.svg" alt="" /><span class="icons-grid__name">ui-chevron-up-20</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-clipboard-list-16.svg" alt="" /><span class="icons-grid__name">ui-clipboard-list-16</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-clipboard-list-19.svg" alt="" /><span class="icons-grid__name">ui-clipboard-list-19</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-close-11.svg" alt="" /><span class="icons-grid__name">ui-close-11</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-close-20.svg" alt="" /><span class="icons-grid__name">ui-close-20</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-close-24.svg" alt="" /><span class="icons-grid__name">ui-close-24</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-close-28.svg" alt="" /><span class="icons-grid__name">ui-close-28</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-cursor-24.svg" alt="" /><span class="icons-grid__name">ui-cursor-24</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-cursor-24-v2.svg" alt="" /><span class="icons-grid__name">ui-cursor-24-v2</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-dot-grid-40.svg" alt="" /><span class="icons-grid__name">ui-dot-grid-40</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-download-16.svg" alt="" /><span class="icons-grid__name">ui-download-16</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-drop-16.svg" alt="" /><span class="icons-grid__name">ui-drop-16</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-external-link-16.svg" alt="" /><span class="icons-grid__name">ui-external-link-16</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-external-link-19.svg" alt="" /><span class="icons-grid__name">ui-external-link-19</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-facebook-24.svg" alt="" /><span class="icons-grid__name">ui-facebook-24</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-file-text-14.svg" alt="" /><span class="icons-grid__name">ui-file-text-14</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-file-text-16.svg" alt="" /><span class="icons-grid__name">ui-file-text-16</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-file-text-18.svg" alt="" /><span class="icons-grid__name">ui-file-text-18</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-file-text-18-v2.svg" alt="" /><span class="icons-grid__name">ui-file-text-18-v2</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-flag-de-18.svg" alt="" /><span class="icons-grid__name">ui-flag-de-18</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-flag-ua-dropdown-40.svg" alt="" /><span class="icons-grid__name">ui-flag-ua-dropdown-40</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-flask-16.svg" alt="" /><span class="icons-grid__name">ui-flask-16</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-grid-16.svg" alt="" /><span class="icons-grid__name">ui-grid-16</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-grid-16-v2.svg" alt="" /><span class="icons-grid__name">ui-grid-16-v2</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-grid-24.svg" alt="" /><span class="icons-grid__name">ui-grid-24</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-grid-32.svg" alt="" /><span class="icons-grid__name">ui-grid-32</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-headset-14.svg" alt="" /><span class="icons-grid__name">ui-headset-14</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-headset-16.svg" alt="" /><span class="icons-grid__name">ui-headset-16</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-headset-glow-29.svg" alt="" /><span class="icons-grid__name">ui-headset-glow-29</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-headset-glow-38.svg" alt="" /><span class="icons-grid__name">ui-headset-glow-38</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-heart-16.svg" alt="" /><span class="icons-grid__name">ui-heart-16</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-heart-24.svg" alt="" /><span class="icons-grid__name">ui-heart-24</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-heart-pulse-16.svg" alt="" /><span class="icons-grid__name">ui-heart-pulse-16</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-help-circle-16.svg" alt="" /><span class="icons-grid__name">ui-help-circle-16</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-instagram-24.svg" alt="" /><span class="icons-grid__name">ui-instagram-24</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-linkedin-24.svg" alt="" /><span class="icons-grid__name">ui-linkedin-24</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-list-16.svg" alt="" /><span class="icons-grid__name">ui-list-16</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-list-32.svg" alt="" /><span class="icons-grid__name">ui-list-32</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-mail-12.svg" alt="" /><span class="icons-grid__name">ui-mail-12</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-mail-16.svg" alt="" /><span class="icons-grid__name">ui-mail-16</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-menu-24.svg" alt="" /><span class="icons-grid__name">ui-menu-24</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-phone-12.svg" alt="" /><span class="icons-grid__name">ui-phone-12</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-phone-16.svg" alt="" /><span class="icons-grid__name">ui-phone-16</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-phone-16-v2.svg" alt="" /><span class="icons-grid__name">ui-phone-16-v2</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-phone-18.svg" alt="" /><span class="icons-grid__name">ui-phone-18</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-play-13.svg" alt="" /><span class="icons-grid__name">ui-play-13</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-play-18.svg" alt="" /><span class="icons-grid__name">ui-play-18</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-plus-18.svg" alt="" /><span class="icons-grid__name">ui-plus-18</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-search-32.svg" alt="" /><span class="icons-grid__name">ui-search-32</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-share-16.svg" alt="" /><span class="icons-grid__name">ui-share-16</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-share-16-active.svg" alt="" /><span class="icons-grid__name">ui-share-16-active</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-share-16-disabled.svg" alt="" /><span class="icons-grid__name">ui-share-16-disabled</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-share-16-hover.svg" alt="" /><span class="icons-grid__name">ui-share-16-hover</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-shield-28.svg" alt="" /><span class="icons-grid__name">ui-shield-28</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-shield-plus-16.svg" alt="" /><span class="icons-grid__name">ui-shield-plus-16</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-snowflake-16.svg" alt="" /><span class="icons-grid__name">ui-snowflake-16</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-star-14.svg" alt="" /><span class="icons-grid__name">ui-star-14</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-star-16.svg" alt="" /><span class="icons-grid__name">ui-star-16</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-star-18.svg" alt="" /><span class="icons-grid__name">ui-star-18</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-tag-28.svg" alt="" /><span class="icons-grid__name">ui-tag-28</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-telegram-circle-18.svg" alt="" /><span class="icons-grid__name">ui-telegram-circle-18</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-telegram-fill-24.svg" alt="" /><span class="icons-grid__name">ui-telegram-fill-24</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-thermometer-12.svg" alt="" /><span class="icons-grid__name">ui-thermometer-12</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-thermometer-14.svg" alt="" /><span class="icons-grid__name">ui-thermometer-14</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-trash-17.svg" alt="" /><span class="icons-grid__name">ui-trash-17</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-truck-14.svg" alt="" /><span class="icons-grid__name">ui-truck-14</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-truck-16.svg" alt="" /><span class="icons-grid__name">ui-truck-16</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-viber-fill-24.svg" alt="" /><span class="icons-grid__name">ui-viber-fill-24</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-whatsapp-20.svg" alt="" /><span class="icons-grid__name">ui-whatsapp-20</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-wrench-18.svg" alt="" /><span class="icons-grid__name">ui-wrench-18</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-youtube-24.svg" alt="" /><span class="icons-grid__name">ui-youtube-24</span></div>
+    <div class="icons-grid__item"><img src="/src/assets/icons/ui-zap-16.svg" alt="" /><span class="icons-grid__name">ui-zap-16</span></div>
   </div>
 </div>
 
@@ -471,14 +480,14 @@
   <p class="kit-block__title">Сітка логотипів брендів · .brand-logo</p>
   <p class="kit-block__desc">Default — сірий 70%, Hover — кольоровий 100% (ліворуч Default, праворуч Hover).</p>
   <div class="kit-forms-brands">
-    <div class="kit-forms-pair"><a class="brand-logo" href="#" aria-label="ALCOR Scientific"><img class="brand-logo__gray" src="/src/assets/img/brands/alcor-gray.png" alt="ALCOR Scientific" width="150" height="78" loading="lazy" /><img class="brand-logo__color" src="/src/assets/img/brands/alcor-color.png" alt="" width="150" height="78" loading="lazy" /></a><a class="brand-logo is-hover" href="#" aria-label="ALCOR Scientific"><img class="brand-logo__gray" src="/src/assets/img/brands/alcor-gray.png" alt="ALCOR Scientific" width="150" height="78" loading="lazy" /><img class="brand-logo__color" src="/src/assets/img/brands/alcor-color.png" alt="" width="150" height="78" loading="lazy" /></a></div>
-    <div class="kit-forms-pair"><a class="brand-logo" href="#" aria-label="DIESSE"><img class="brand-logo__gray" src="/src/assets/img/brands/diesse-gray.png" alt="DIESSE" width="150" height="78" loading="lazy" /><img class="brand-logo__color" src="/src/assets/img/brands/diesse-color.png" alt="" width="150" height="78" loading="lazy" /></a><a class="brand-logo is-hover" href="#" aria-label="DIESSE"><img class="brand-logo__gray" src="/src/assets/img/brands/diesse-gray.png" alt="DIESSE" width="150" height="78" loading="lazy" /><img class="brand-logo__color" src="/src/assets/img/brands/diesse-color.png" alt="" width="150" height="78" loading="lazy" /></a></div>
-    <div class="kit-forms-pair"><a class="brand-logo" href="#" aria-label="SENSACORE"><img class="brand-logo__gray" src="/src/assets/img/brands/sensacore-gray.png" alt="SENSACORE" width="150" height="78" loading="lazy" /><img class="brand-logo__color" src="/src/assets/img/brands/sensacore-color.png" alt="" width="150" height="78" loading="lazy" /></a><a class="brand-logo is-hover" href="#" aria-label="SENSACORE"><img class="brand-logo__gray" src="/src/assets/img/brands/sensacore-gray.png" alt="SENSACORE" width="150" height="78" loading="lazy" /><img class="brand-logo__color" src="/src/assets/img/brands/sensacore-color.png" alt="" width="150" height="78" loading="lazy" /></a></div>
-    <div class="kit-forms-pair"><a class="brand-logo" href="#" aria-label="Dong Duong"><img class="brand-logo__gray" src="/src/assets/img/brands/dong-duong-gray.png" alt="Dong Duong" width="150" height="78" loading="lazy" /><img class="brand-logo__color" src="/src/assets/img/brands/dong-duong-color.png" alt="" width="150" height="78" loading="lazy" /></a><a class="brand-logo is-hover" href="#" aria-label="Dong Duong"><img class="brand-logo__gray" src="/src/assets/img/brands/dong-duong-gray.png" alt="Dong Duong" width="150" height="78" loading="lazy" /><img class="brand-logo__color" src="/src/assets/img/brands/dong-duong-color.png" alt="" width="150" height="78" loading="lazy" /></a></div>
-    <div class="kit-forms-pair"><a class="brand-logo" href="#" aria-label="SMEG"><img class="brand-logo__gray" src="/src/assets/img/brands/smeg-gray.png" alt="SMEG" width="150" height="78" loading="lazy" /><img class="brand-logo__color" src="/src/assets/img/brands/smeg-color.png" alt="" width="150" height="78" loading="lazy" /></a><a class="brand-logo is-hover" href="#" aria-label="SMEG"><img class="brand-logo__gray" src="/src/assets/img/brands/smeg-gray.png" alt="SMEG" width="150" height="78" loading="lazy" /><img class="brand-logo__color" src="/src/assets/img/brands/smeg-color.png" alt="" width="150" height="78" loading="lazy" /></a></div>
-    <div class="kit-forms-pair"><a class="brand-logo" href="#" aria-label="KALTEK"><img class="brand-logo__gray" src="/src/assets/img/brands/kaltek-gray.png" alt="KALTEK" width="150" height="78" loading="lazy" /><img class="brand-logo__color" src="/src/assets/img/brands/kaltek-color.png" alt="" width="150" height="78" loading="lazy" /></a><a class="brand-logo is-hover" href="#" aria-label="KALTEK"><img class="brand-logo__gray" src="/src/assets/img/brands/kaltek-gray.png" alt="KALTEK" width="150" height="78" loading="lazy" /><img class="brand-logo__color" src="/src/assets/img/brands/kaltek-color.png" alt="" width="150" height="78" loading="lazy" /></a></div>
-    <div class="kit-forms-pair"><a class="brand-logo" href="#" aria-label="GILARDONI"><img class="brand-logo__gray" src="/src/assets/img/brands/gilardoni-gray.png" alt="GILARDONI" width="150" height="78" loading="lazy" /><img class="brand-logo__color" src="/src/assets/img/brands/gilardoni-color.png" alt="" width="150" height="78" loading="lazy" /></a><a class="brand-logo is-hover" href="#" aria-label="GILARDONI"><img class="brand-logo__gray" src="/src/assets/img/brands/gilardoni-gray.png" alt="GILARDONI" width="150" height="78" loading="lazy" /><img class="brand-logo__color" src="/src/assets/img/brands/gilardoni-color.png" alt="" width="150" height="78" loading="lazy" /></a></div>
-    <div class="kit-forms-pair"><a class="brand-logo" href="#" aria-label="EBERS"><img class="brand-logo__gray" src="/src/assets/img/brands/ebers-gray.png" alt="EBERS" width="150" height="78" loading="lazy" /><img class="brand-logo__color" src="/src/assets/img/brands/ebers-color.png" alt="" width="150" height="78" loading="lazy" /></a><a class="brand-logo is-hover" href="#" aria-label="EBERS"><img class="brand-logo__gray" src="/src/assets/img/brands/ebers-gray.png" alt="EBERS" width="150" height="78" loading="lazy" /><img class="brand-logo__color" src="/src/assets/img/brands/ebers-color.png" alt="" width="150" height="78" loading="lazy" /></a></div>
-    <div class="kit-forms-pair"><a class="brand-logo" href="#" aria-label="DEKO MedTech"><img class="brand-logo__gray" src="/src/assets/img/brands/deko-gray.png" alt="DEKO MedTech" width="150" height="78" loading="lazy" /><img class="brand-logo__color" src="/src/assets/img/brands/deko-color.png" alt="" width="150" height="78" loading="lazy" /></a><a class="brand-logo is-hover" href="#" aria-label="DEKO MedTech"><img class="brand-logo__gray" src="/src/assets/img/brands/deko-gray.png" alt="DEKO MedTech" width="150" height="78" loading="lazy" /><img class="brand-logo__color" src="/src/assets/img/brands/deko-color.png" alt="" width="150" height="78" loading="lazy" /></a></div>
+    <div class="kit-forms-pair"><a class="brand-logo" href="#" aria-label="ALCOR Scientific"><img class="brand-logo__gray" src="/src/assets/img/brands/alcor-gray.png" alt="ALCOR Scientific" width="150" height="78" /><img class="brand-logo__color" src="/src/assets/img/brands/alcor-color.png" alt="" width="150" height="78" /></a><a class="brand-logo is-hover" href="#" aria-label="ALCOR Scientific"><img class="brand-logo__gray" src="/src/assets/img/brands/alcor-gray.png" alt="ALCOR Scientific" width="150" height="78" /><img class="brand-logo__color" src="/src/assets/img/brands/alcor-color.png" alt="" width="150" height="78" /></a></div>
+    <div class="kit-forms-pair"><a class="brand-logo" href="#" aria-label="DIESSE"><img class="brand-logo__gray" src="/src/assets/img/brands/diesse-gray.png" alt="DIESSE" width="150" height="78" /><img class="brand-logo__color" src="/src/assets/img/brands/diesse-color.png" alt="" width="150" height="78" /></a><a class="brand-logo is-hover" href="#" aria-label="DIESSE"><img class="brand-logo__gray" src="/src/assets/img/brands/diesse-gray.png" alt="DIESSE" width="150" height="78" /><img class="brand-logo__color" src="/src/assets/img/brands/diesse-color.png" alt="" width="150" height="78" /></a></div>
+    <div class="kit-forms-pair"><a class="brand-logo" href="#" aria-label="SENSACORE"><img class="brand-logo__gray" src="/src/assets/img/brands/sensacore-gray.png" alt="SENSACORE" width="150" height="78" /><img class="brand-logo__color" src="/src/assets/img/brands/sensacore-color.png" alt="" width="150" height="78" /></a><a class="brand-logo is-hover" href="#" aria-label="SENSACORE"><img class="brand-logo__gray" src="/src/assets/img/brands/sensacore-gray.png" alt="SENSACORE" width="150" height="78" /><img class="brand-logo__color" src="/src/assets/img/brands/sensacore-color.png" alt="" width="150" height="78" /></a></div>
+    <div class="kit-forms-pair"><a class="brand-logo" href="#" aria-label="Dong Duong"><img class="brand-logo__gray" src="/src/assets/img/brands/dong-duong-gray.png" alt="Dong Duong" width="150" height="78" /><img class="brand-logo__color" src="/src/assets/img/brands/dong-duong-color.png" alt="" width="150" height="78" /></a><a class="brand-logo is-hover" href="#" aria-label="Dong Duong"><img class="brand-logo__gray" src="/src/assets/img/brands/dong-duong-gray.png" alt="Dong Duong" width="150" height="78" /><img class="brand-logo__color" src="/src/assets/img/brands/dong-duong-color.png" alt="" width="150" height="78" /></a></div>
+    <div class="kit-forms-pair"><a class="brand-logo" href="#" aria-label="SMEG"><img class="brand-logo__gray" src="/src/assets/img/brands/smeg-gray.png" alt="SMEG" width="150" height="78" /><img class="brand-logo__color" src="/src/assets/img/brands/smeg-color.png" alt="" width="150" height="78" /></a><a class="brand-logo is-hover" href="#" aria-label="SMEG"><img class="brand-logo__gray" src="/src/assets/img/brands/smeg-gray.png" alt="SMEG" width="150" height="78" /><img class="brand-logo__color" src="/src/assets/img/brands/smeg-color.png" alt="" width="150" height="78" /></a></div>
+    <div class="kit-forms-pair"><a class="brand-logo" href="#" aria-label="KALTEK"><img class="brand-logo__gray" src="/src/assets/img/brands/kaltek-gray.png" alt="KALTEK" width="150" height="78" /><img class="brand-logo__color" src="/src/assets/img/brands/kaltek-color.png" alt="" width="150" height="78" /></a><a class="brand-logo is-hover" href="#" aria-label="KALTEK"><img class="brand-logo__gray" src="/src/assets/img/brands/kaltek-gray.png" alt="KALTEK" width="150" height="78" /><img class="brand-logo__color" src="/src/assets/img/brands/kaltek-color.png" alt="" width="150" height="78" /></a></div>
+    <div class="kit-forms-pair"><a class="brand-logo" href="#" aria-label="GILARDONI"><img class="brand-logo__gray" src="/src/assets/img/brands/gilardoni-gray.png" alt="GILARDONI" width="150" height="78" /><img class="brand-logo__color" src="/src/assets/img/brands/gilardoni-color.png" alt="" width="150" height="78" /></a><a class="brand-logo is-hover" href="#" aria-label="GILARDONI"><img class="brand-logo__gray" src="/src/assets/img/brands/gilardoni-gray.png" alt="GILARDONI" width="150" height="78" /><img class="brand-logo__color" src="/src/assets/img/brands/gilardoni-color.png" alt="" width="150" height="78" /></a></div>
+    <div class="kit-forms-pair"><a class="brand-logo" href="#" aria-label="EBERS"><img class="brand-logo__gray" src="/src/assets/img/brands/ebers-gray.png" alt="EBERS" width="150" height="78" /><img class="brand-logo__color" src="/src/assets/img/brands/ebers-color.png" alt="" width="150" height="78" /></a><a class="brand-logo is-hover" href="#" aria-label="EBERS"><img class="brand-logo__gray" src="/src/assets/img/brands/ebers-gray.png" alt="EBERS" width="150" height="78" /><img class="brand-logo__color" src="/src/assets/img/brands/ebers-color.png" alt="" width="150" height="78" /></a></div>
+    <div class="kit-forms-pair"><a class="brand-logo" href="#" aria-label="DEKO MedTech"><img class="brand-logo__gray" src="/src/assets/img/brands/deko-gray.png" alt="DEKO MedTech" width="150" height="78" /><img class="brand-logo__color" src="/src/assets/img/brands/deko-color.png" alt="" width="150" height="78" /></a><a class="brand-logo is-hover" href="#" aria-label="DEKO MedTech"><img class="brand-logo__gray" src="/src/assets/img/brands/deko-gray.png" alt="DEKO MedTech" width="150" height="78" /><img class="brand-logo__color" src="/src/assets/img/brands/deko-color.png" alt="" width="150" height="78" /></a></div>
   </div>
 </div>

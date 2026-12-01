@@ -51,6 +51,7 @@
     --msg-brand: var(--color-red-dark);
     --msg-tint: var(--color-red-dark-10);
     gap: var(--sp-6);
+    color: var(--color-red);
   }
 
   &--42 { --msg-size: 42px; }

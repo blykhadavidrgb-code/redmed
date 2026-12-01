@@ -3,7 +3,7 @@
 // =====================================================
 // .btn-social — кнопка месенджера / соцмережі з логотипом (Figma «Месенджер / Кнопка»)
 //   40px, біла пігулка, логотип 24 (brand-*-24, keep=true) + Medium 14 Dark.
-//   Desktop (за замовч.): відступ справа 24, gap 8 · .btn-social--mobile: ширина 126.5, по центру, gap 6
+//   Desktop (за замовч.): відступ справа 24, gap 8 · .btn-social--mobile: по центру, gap 6 (Telegram/WhatsApp — 126.5)
 //   Бренд задає колір рамки в Active: --telegram --whatsapp --viber --instagram --facebook --youtube --linkedin
 //   Default: рамка gray-light-80 → Hover: рамка gray → Active: рамка бренду → Disabled 50%
 // =====================================================
@@ -31,9 +31,11 @@
   &--mobile {
     justify-content: center;
     gap: var(--sp-6);
-    min-width: 126.5px;
     padding: 0 var(--sp-14) 0 var(--sp-12);
   }
+
+  &--mobile.btn-social--telegram,
+  &--mobile.btn-social--whatsapp { width: 126.5px; }
 
   &--telegram { --social-brand: var(--color-blue); }
   &--whatsapp { --social-brand: var(--color-green); }
