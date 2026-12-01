@@ -336,7 +336,7 @@
 
 .search-page {
   padding-bottom: var(--sp-120);
-  &.is-empty { padding-bottom: 0; }
+  &.is-empty { padding-bottom: var(--sp-64); }
 
   &__inner {
     display: flex;
@@ -379,6 +379,7 @@
 
   @media (max-width: 767px) {
     padding-bottom: var(--sp-60);
+    &.is-empty { padding-bottom: 0; }
     &__inner { gap: var(--sp-32); margin-top: var(--sp-16); }
     &__head { gap: var(--sp-6); }
     &__title {
