@@ -1,0 +1,21 @@
+// Типографічні класи з UI-кіту. Розміри адаптуються через токени (--fs-*) в _tokens.scss
+.t-h1 { font-size: var(--fs-h1); font-weight: var(--fw-medium); line-height: var(--lh-tight); }
+.t-h2 { font-size: var(--fs-h2); font-weight: var(--fw-medium); line-height: var(--lh-tight); }
+.t-h3 { font-size: var(--fs-h3); font-weight: var(--fw-medium); line-height: var(--lh-tight); }
+.t-h4 { font-size: var(--fs-h4); font-weight: var(--fw-medium); line-height: var(--lh-tight); }
+.t-h5 { font-size: var(--fs-h4-s); font-weight: var(--fw-medium); line-height: var(--lh-tight); }
+.t-h6 { font-size: var(--fs-h6); font-weight: var(--fw-medium); line-height: var(--lh-tight); }
+.t-subtitle { font-size: var(--fs-subtitle); line-height: var(--lh-text); }
+.t-subtitle-m { font-size: var(--fs-subtitle); font-weight: var(--fw-medium); line-height: var(--lh-tight); }
+.t-text { font-size: var(--fs-text); line-height: var(--lh-text); }
+.t-text-m { font-size: var(--fs-text); font-weight: var(--fw-medium); line-height: var(--lh-tight); }
+.t-small { font-size: var(--fs-small); line-height: var(--lh-text); }
+.t-small-m { font-size: var(--fs-small); font-weight: var(--fw-medium); line-height: var(--lh-tight); }
+.t-caption { font-size: var(--fs-caption); line-height: var(--lh-tight); }
+.t-caption-m { font-size: var(--fs-caption); font-weight: var(--fw-medium); line-height: var(--lh-tight); }
+.t-micro { font-size: var(--fs-micro); line-height: var(--lh-tight); }
+.fw-light { font-weight: var(--fw-light); }
+.fw-medium { font-weight: var(--fw-medium); }
+.c-gray { color: var(--color-gray); }
+.c-gray-dark { color: var(--color-gray-dark); }
+.c-red { color: var(--color-red); }

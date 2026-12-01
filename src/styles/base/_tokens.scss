@@ -1,0 +1,132 @@
+// =====================================================
+// RedMed — дизайн-токени з UI-кіту (Figma «Ui-kit — RedMed»)
+// Усі кольори / шрифти / відступи / радіуси / тіні — лише через var(--…)
+// =====================================================
+:root {
+  // ---------- Кольори ----------
+  --color-red: #e30813;
+  --color-red-dark: #ce181f;
+  --color-red-light: #ffa3a8;
+  --color-red-lighter: #ffeeef;
+  --color-red-lighter-3: #fff5f5;
+  --color-red-14: rgba(227, 8, 18, 0.14);
+  --color-red-6: rgba(227, 8, 19, 0.06);
+
+  --color-black: #000000;
+  --color-dark: #1b1b1b;
+  --color-gray-darkest: #2e2929;
+  --color-gray-darken: #4b4b4b;
+  --color-gray-dark: #666666;
+  --color-gray: #808080;
+  --color-gray-medium: #d9d9d9;
+  --color-gray-light: #e5e5e5;
+  --color-gray-lighter-1: #fafafa;
+  --color-gray-lighter-2: #f6f6f6;
+  --color-gray-lighter-5: #f7f7f7;
+  --color-white: #ffffff;
+  --color-white-80: rgba(255, 255, 255, 0.8);
+  --color-white-40: rgba(255, 255, 255, 0.4);
+  --color-white-16: rgba(255, 255, 255, 0.16);
+  --color-white-12: rgba(255, 255, 255, 0.12);
+
+  --color-yellow: #ffbc00;
+  --color-blue: #0f9fd3;
+  --color-green: #1db355;
+
+  // ---------- Шрифт ----------
+  --font-base: 'Roboto', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+  --fw-light: 300;
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --lh-tight: 1.2;
+  --lh-text: 1.5;
+
+  // Типографіка — Desktop
+  --fs-h1: 64px;
+  --fs-h2: 56px;
+  --fs-h2-s: 52px;
+  --fs-h3: 42px;
+  --fs-h4: 36px;
+  --fs-h4-s: 32px;
+  --fs-h6: 24px;
+  --fs-subtitle-l: 20px;
+  --fs-subtitle: 18px;
+  --fs-text: 16px;
+  --fs-small: 14px;
+  --fs-caption-l: 13px;
+  --fs-caption: 12px;
+  --fs-micro: 11px;
+  --fs-micro-s: 10px;
+
+  // ---------- Відступи ----------
+  --sp-2: 2px;
+  --sp-4: 4px;
+  --sp-6: 6px;
+  --sp-8: 8px;
+  --sp-10: 10px;
+  --sp-12: 12px;
+  --sp-14: 14px;
+  --sp-16: 16px;
+  --sp-18: 18px;
+  --sp-20: 20px;
+  --sp-24: 24px;
+  --sp-28: 28px;
+  --sp-32: 32px;
+  --sp-36: 36px;
+  --sp-40: 40px;
+  --sp-48: 48px;
+  --sp-60: 60px;
+  --sp-64: 64px;
+  --sp-80: 80px;
+  --sp-120: 120px;
+
+  // ---------- Радіуси ----------
+  --r-12: 12px;
+  --r-14: 14px;
+  --r-16: 16px;
+  --r-20: 20px;
+  --r-24: 24px;
+  --r-28: 28px;
+  --r-32: 32px;
+  --r-64: 64px;
+  --r-round: 100px;
+
+  // ---------- Ефекти ----------
+  --shadow-12: 0 0 12px rgba(0, 0, 0, 0.04);
+  --shadow-12-3: 0 0 12px rgba(0, 0, 0, 0.03);
+  --shadow-16: 0 0 16px rgba(0, 0, 0, 0.02);
+  --shadow-32: 0 0 32px rgba(0, 0, 0, 0.03);
+  --shadow-nav: 0 0 18px rgba(0, 0, 0, 0.08);
+  --shadow-red: 0 0 28px -6px rgba(227, 8, 18, 0.45);
+  --blur-4: blur(4px);
+
+  // ---------- Layout ----------
+  --container: 1320px;
+  --gutter: 60px;
+  --section-gap: 120px;
+  --header-h: 93px;
+  --transition: 0.25s ease;
+
+  @media (max-width: 1023px) {
+    --gutter: 32px;
+    --section-gap: 80px;
+  }
+
+  @media (max-width: 767px) {
+    // Типографіка — Mobile
+    --fs-h1: 42px;
+    --fs-h2: 30px;
+    --fs-h2-s: 28px;
+    --fs-h3: 28px;
+    --fs-h4: 22px;
+    --fs-h4-s: 20px;
+    --fs-h6: 20px;
+    --fs-subtitle-l: 18px;
+    --fs-subtitle: 18px;
+    --fs-small: 13px;
+    --gutter: 12px;
+    --section-gap: 60px;
+    --header-h: 63px;
+  }
+}

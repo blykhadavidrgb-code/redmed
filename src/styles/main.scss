@@ -1,0 +1,16 @@
+// ===== Base =====
+@use 'base/tokens';
+@use 'base/reset';
+@use 'base/typography';
+@use 'base/layout';
+
+// ===== UI-kit компоненти (кожна група — окремий index) =====
+@use 'kit/buttons';
+@use 'kit/forms';
+@use 'kit/cards';
+@use 'kit/navigation';
+@use 'kit/modals';
+@use 'kit/solutions';
+
+// ===== Сторінка UI-кіту (демо) =====
+@use 'kit/kit-page';

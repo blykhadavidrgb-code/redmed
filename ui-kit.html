@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    {{> head }}
+    <title>UI-кіт — RedMed</title>
+  </head>
+  <body class="kit-page">
+    <header class="kit-top">
+      <div class="kit-top__inner">
+        <a class="kit-top__logo" href="./index.html"><img src="/src/assets/img/logo.svg" alt="RedMed" width="154" height="32" /></a>
+        <span class="kit-top__title">UI-кіт · бібліотека компонентів</span>
+      </div>
+      <nav class="kit-nav" aria-label="Розділи UI-кіту">
+        <a href="#foundations">Основи</a>
+        <a href="#buttons">Кнопки</a>
+        <a href="#forms">Поля, теги, хедер, іконки</a>
+        <a href="#cards">Картки</a>
+        <a href="#navigation">Навігація і меню</a>
+        <a href="#modals">Модалки, футер, банери</a>
+        <a href="#solutions">Рішення і сервіс</a>
+      </nav>
+    </header>
+    <main class="kit-main">
+      <section class="kit-group" id="foundations">
+        <h2 class="kit-group__title">Основи: кольори, типографіка, ефекти, відступи</h2>
+        {{> kit-solutions-foundations }}
+      </section>
+      <section class="kit-group" id="buttons">
+        <h2 class="kit-group__title">Кнопки і посилання</h2>
+        {{> kit-buttons }}
+      </section>
+      <section class="kit-group" id="forms">
+        <h2 class="kit-group__title">Поля форм, теги, хедер, мобільні блоки, іконки, логотипи</h2>
+        {{> kit-forms }}
+      </section>
+      <section class="kit-group" id="cards">
+        <h2 class="kit-group__title">Картки</h2>
+        {{> kit-cards }}
+      </section>
+      <section class="kit-group" id="navigation">
+        <h2 class="kit-group__title">Навігація, меню, таби, пагінація, акордеони</h2>
+        {{> kit-navigation }}
+      </section>
+      <section class="kit-group" id="modals">
+        <h2 class="kit-group__title">Модалки, футер, соцмережі, банери, рядки</h2>
+        {{> kit-modals }}
+      </section>
+      <section class="kit-group" id="solutions">
+        <h2 class="kit-group__title">Рішення, сервіс, схеми</h2>
+        {{> kit-solutions }}
+      </section>
+    </main>
+    <script type="module" src="/src/js/main.js"></script>
+  </body>
+</html>
