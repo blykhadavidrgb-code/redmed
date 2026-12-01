@@ -1,1 +1,536 @@
-// Сторінкові стилі: menus
+// =====================================================
+// Меню хедера (Figma «Home page»): desktop mega-menu, телефони, мобільне меню з підменю
+// Партіали: src/partials/menus/*.html · JS: src/js/pages/menus.js
+// Блоки з UI-кіту: .dir-link, .dir-card, .menu-desc, .service-card, .media-section, .category-tag,
+// .card-maker, .link-dept, .link-arrow, .mmenu-catalog, .mmenu-item, .mhead, .chip, .social
+// =====================================================
+
+// ---------- Затемнення сторінки під хедером (Rectangle 24) ----------
+.menu-overlay {
+  position: fixed;
+  z-index: 98;
+  top: var(--menu-top, var(--header-h));
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background: linear-gradient(180deg, transparent 0%, var(--color-black-25) 100%);
+  backdrop-filter: var(--blur-4);
+  -webkit-backdrop-filter: var(--blur-4);
+  opacity: 0;
+  transition: opacity var(--transition);
+
+  &[hidden] { display: none; }
+  &.is-open { opacity: 1; }
+
+  @media (max-width: 1023px) { background: var(--color-black-25); }
+}
+
+// ---------- Desktop: випадаюча панель ----------
+.mega {
+  position: fixed;
+  z-index: 99;
+  top: calc(var(--menu-top, var(--header-h)) + var(--sp-13));
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-32);
+  width: min(1306px, calc(100vw - var(--gutter) * 2));
+  max-height: calc(100vh - var(--menu-top, var(--header-h)) - var(--sp-13) - var(--sp-24));
+  padding: var(--sp-24);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--color-white);
+  border: 1px solid var(--color-gray-light-50);
+  border-radius: var(--r-18);
+  box-shadow: var(--shadow-24);
+  opacity: 0;
+  transform: translate(-50%, calc(var(--sp-6) * -1));
+  transition: opacity 0.2s ease, transform 0.2s ease;
+
+  &[hidden] { display: none; }
+  &.is-open { opacity: 1; transform: translate(-50%, 0); }
+
+  // Заголовок панелі (Виробники / Рішення)
+  &__head { display: flex; align-items: center; gap: var(--sp-16); }
+  &__head-text { display: flex; flex: 1 1 0; flex-direction: column; gap: var(--sp-4); min-width: 0; }
+  &__title { font-size: var(--fs-24); font-weight: var(--fw-medium); line-height: var(--lh-120); color: var(--color-dark); }
+  &__subtitle { font-size: var(--fs-14); line-height: var(--lh-150); color: var(--color-gray-dark); }
+
+  // Вертикальний роздільник з затуханням (Сервіс)
+  &__vsep {
+    flex-shrink: 0;
+    align-self: flex-start;
+    width: 1px;
+    height: 179px;
+    background: linear-gradient(180deg, var(--color-gray-lighter-3) 0%, transparent 100%);
+  }
+
+  @media (max-width: 1023px) { display: none !important; }
+}
+
+// Header: активна кнопка «Каталог»
+.header__catalog.is-open { background: var(--color-red-dark); }
+
+// ---------- Каталог ----------
+.menu-cat {
+  &__list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: repeat(var(--rows, 9), auto);
+    grid-auto-flow: column;
+    column-gap: var(--sp-18);
+  }
+  // До 12 напрямів — картки з фото (.dir-card) рядами
+  &__list--cards {
+    grid-template-rows: none;
+    grid-auto-flow: row;
+    gap: var(--sp-8) var(--sp-18);
+  }
+  &__item.is-col-end .dir-link { border-bottom-color: transparent; }
+
+  &--mobile &__list { display: block; }
+}
+
+.menu-cat-banner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-24);
+  padding: var(--sp-30) var(--sp-32);
+  overflow: hidden;
+  background: var(--color-gray-lighter-7-20);
+  border: 1px solid var(--color-gray-light);
+  border-radius: var(--r-22);
+
+  &__decor {
+    position: absolute;
+    right: -1px;
+    bottom: -86px;
+    width: 255px;
+    height: 266px;
+    pointer-events: none;
+  }
+  &__text { position: relative; display: flex; flex: 1 1 0; flex-direction: column; gap: var(--sp-6); min-width: 0; }
+  &__title {
+    font-size: var(--fs-24);
+    font-weight: var(--fw-medium);
+    line-height: var(--lh-120);
+    color: var(--color-black);
+    span { color: var(--color-red); }
+  }
+  &__desc {
+    font-size: var(--fs-14);
+    line-height: var(--lh-150);
+    color: var(--color-gray-dark);
+    b { font-weight: var(--fw-medium); color: var(--color-dark); }
+  }
+  &__btn { position: relative; flex-shrink: 0; }
+
+  @media (max-width: 1023px) {
+    flex-direction: column;
+    gap: var(--sp-20);
+    margin-top: var(--sp-24);
+    padding: var(--sp-24) var(--sp-16) var(--sp-16);
+    text-align: center;
+    border-radius: var(--r-24);
+
+    &__text { flex: none; gap: var(--sp-12); }
+    &__title { font-size: var(--fs-20); }
+    &__br { display: none; }
+    &__btn { width: 100%; }
+  }
+}
+
+// ---------- Про компанію ----------
+.mega--about {
+  left: var(--menu-left, 50%);
+  gap: var(--sp-4);
+  width: 300px;
+  padding: var(--sp-8);
+  border: 0;
+  transform: translateY(calc(var(--sp-6) * -1));
+
+  &.is-open { transform: none; }
+}
+
+// ---------- Виробники ----------
+.mega--makers { gap: var(--sp-20); border: 0; }
+
+.menu-makers {
+  display: flex;
+  align-items: stretch;
+  gap: var(--sp-24);
+
+  &__tabs { display: flex; flex-shrink: 0; flex-direction: column; gap: var(--sp-4); width: 280px; }
+  &__tabs .menu-desc { text-align: left; }
+  &__sep { flex-shrink: 0; width: 1px; background: var(--color-gray-light-60); }
+
+  &__scroll {
+    flex: 1 1 0;
+    min-width: 0;
+    height: min(454px, calc(100vh - var(--menu-top, var(--header-h)) - 190px));
+    min-height: 260px;
+    padding-right: var(--sp-20);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-gray) var(--color-gray-lighter-2);
+    -webkit-mask-image: linear-gradient(180deg, var(--color-black) calc(100% - 59px), transparent 100%);
+    mask-image: linear-gradient(180deg, var(--color-black) calc(100% - 59px), transparent 100%);
+
+    &::-webkit-scrollbar { width: 4px; }
+    &::-webkit-scrollbar-track { background: var(--color-gray-lighter-2); border-radius: var(--r-100); }
+    &::-webkit-scrollbar-thumb { background: var(--color-gray); border-radius: var(--r-100); }
+    &.is-end { -webkit-mask-image: none; mask-image: none; }
+  }
+
+  &__list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--sp-16);
+    li[hidden] { display: none; }
+  }
+
+  @media (max-width: 1279px) {
+    &__tabs { width: 240px; }
+    &__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  // Мобільний варіант (2166:62206): чипи-напрями + список
+  &--mobile { display: block; }
+  &__chips {
+    display: flex;
+    gap: var(--sp-8);
+    margin: 0 calc(var(--gutter) * -1) var(--sp-16);
+    padding: 0 var(--gutter);
+    overflow-x: auto;
+    scrollbar-width: none;
+    &::-webkit-scrollbar { display: none; }
+
+    .chip {
+      flex-shrink: 0;
+      padding: var(--sp-12) var(--sp-16);
+      font-size: var(--fs-14);
+      color: var(--color-dark);
+      span { color: var(--color-gray); }
+      &.is-active { color: var(--color-dark); span { color: var(--color-red); } }
+    }
+  }
+  &--mobile &__list { grid-template-columns: minmax(0, 1fr); gap: var(--sp-12); }
+}
+
+// ---------- Рішення ----------
+.menu-solutions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sp-12);
+
+  &--mobile { display: block; }
+}
+
+.dir-card--solution:not(.is-mobile) {
+  height: 100%;
+  padding: var(--sp-12) var(--sp-14);
+  border-radius: var(--r-16);
+
+  .dir-card__body { gap: var(--sp-4); }
+  .dir-card__title { font-size: var(--fs-18); }
+  .dir-card__desc { font-size: var(--fs-14); line-height: var(--lh-150); }
+}
+
+// ---------- Сервіс та послуги ----------
+.mega--service {
+  flex-direction: row;
+  align-items: flex-start;
+  gap: var(--sp-24);
+  width: min(980px, calc(100vw - var(--gutter) * 2));
+
+  .service-card { flex: 1 1 0; min-width: 0; }
+  .service-card__title { white-space: normal; }
+}
+
+// ---------- Медіа ----------
+.mega--media {
+  flex-direction: row;
+  gap: var(--sp-24);
+  width: min(1200px, calc(100vw - var(--gutter) * 2));
+}
+
+.menu-media {
+  display: grid;
+  flex: 1 1 0;
+  grid-template-columns: minmax(0, 230fr) minmax(0, 277fr);
+  align-content: start;
+  gap: var(--sp-32) 57px;
+  min-width: 0;
+  max-width: 564px;
+
+  &__cell { position: relative; }
+  &__cell:nth-child(even)::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -29px;
+    width: 1px;
+    background: var(--color-gray-light);
+  }
+}
+
+.menu-article {
+  display: flex;
+  flex: 1 1 0;
+  gap: var(--sp-16);
+  min-width: 0;
+  max-width: 564px;
+  color: var(--color-black);
+
+  &__photo {
+    position: relative;
+    flex-shrink: 0;
+    width: 230px;
+    min-height: 257px;
+    padding: var(--sp-8);
+    overflow: hidden;
+    border-radius: var(--r-16);
+    img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .category-tag { position: relative; }
+  }
+  &__body {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--sp-16);
+    min-width: 0;
+    padding: var(--sp-12) 0;
+  }
+  &__text { display: flex; flex-direction: column; gap: var(--sp-12); }
+  &__title {
+    font-size: var(--fs-20);
+    font-weight: var(--fw-medium);
+    line-height: var(--lh-120);
+    transition: color var(--transition);
+  }
+  &__excerpt {
+    display: -webkit-box;
+    overflow: hidden;
+    font-size: var(--fs-14);
+    line-height: var(--lh-120);
+    opacity: 0.7;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+  &__link { align-self: flex-end; }
+
+  &:hover &__title { color: var(--color-red); }
+  &:hover .link-arrow { color: var(--color-red); }
+
+  // Мобільний — компактна картка
+  &--mobile {
+    gap: var(--sp-14);
+    max-width: none;
+    margin-top: var(--sp-24);
+    padding: var(--sp-6);
+    border: 1px solid var(--color-gray-light);
+    border-radius: var(--r-18);
+
+    .menu-article__photo { width: 42%; max-width: 160px; min-height: 140px; border-radius: var(--r-12); }
+    .menu-article__body { padding: var(--sp-6) var(--sp-6) var(--sp-6) 0; gap: var(--sp-10); }
+    .menu-article__text { gap: var(--sp-8); }
+    .menu-article__title { font-size: var(--fs-16); }
+    .menu-article__excerpt { font-size: var(--fs-12); line-height: var(--lh-130); }
+    .menu-article__link { font-size: var(--fs-14); font-weight: var(--fw-medium); color: var(--color-black); }
+  }
+}
+
+// ---------- Телефони відділів («Зв'язок») ----------
+.phones {
+  position: fixed;
+  z-index: 99;
+  top: calc(var(--menu-top, var(--header-h)) + var(--sp-12));
+  right: var(--menu-right, var(--gutter));
+  width: 280px;
+  padding: var(--sp-24);
+  background: var(--color-white);
+  border: 1px solid var(--color-gray-light-50);
+  border-radius: var(--r-18);
+  box-shadow: var(--shadow-24);
+  opacity: 0;
+  transform: translateY(calc(var(--sp-6) * -1));
+  transition: opacity 0.2s ease, transform 0.2s ease;
+
+  &[hidden] { display: none; }
+  &.is-open { opacity: 1; transform: none; }
+
+  .link-dept { width: 100%; }
+
+  &__desk { display: flex; flex-direction: column; gap: var(--sp-12); }
+  &__sep {
+    height: 1px;
+    background: linear-gradient(90deg, var(--color-gray-border) 64.4%, transparent 100%);
+  }
+  &__mob { display: none; }
+
+  @media (max-width: 1023px) {
+    top: calc(var(--menu-top, var(--header-h-mobile)) + var(--sp-8));
+    right: var(--gutter);
+    width: min(366px, calc(100vw - var(--gutter) * 2));
+    padding: 0;
+    overflow: hidden;
+    border-radius: var(--r-20);
+
+    &__desk { display: none; }
+    &__mob { display: flex; flex-direction: column; max-height: calc(100vh - var(--menu-top, var(--header-h-mobile)) - var(--sp-24)); }
+  }
+
+  &__hot {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-12);
+    min-height: 76px;
+    margin: var(--sp-4) var(--sp-4) var(--sp-16);
+    padding: var(--sp-14) var(--sp-14) var(--sp-14) var(--sp-16);
+    background: var(--color-red-lighter);
+    border-radius: var(--r-16);
+  }
+  &__hot-text { display: flex; flex-direction: column; gap: var(--sp-2); min-width: 0; line-height: var(--lh-120); }
+  &__hot-label { font-size: var(--fs-12); color: var(--color-gray-darken); }
+  &__hot-phone { font-size: var(--fs-18); font-weight: var(--fw-medium); color: var(--color-dark); }
+  &__hot-call {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: var(--r-22);
+    background: var(--color-red);
+    color: var(--color-white);
+    transition: background var(--transition);
+  }
+  &__hot:hover &__hot-call { background: var(--color-red-dark); }
+
+  &__scroll {
+    flex: 1 1 auto;
+    min-height: 0;
+    max-height: 360px;
+    padding: 0 var(--sp-20);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-gray-light) transparent;
+    -webkit-mask-image: linear-gradient(180deg, var(--color-black) calc(100% - 38px), transparent 100%);
+    mask-image: linear-gradient(180deg, var(--color-black) calc(100% - 38px), transparent 100%);
+  }
+  &__list li {
+    padding: var(--sp-12) 0;
+    border-bottom: 1px solid var(--color-gray-border);
+    &:first-child { padding-top: var(--sp-4); }
+  }
+  &__foot {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-12);
+    padding: var(--sp-14) var(--sp-20) var(--sp-16);
+    border-top: 1px solid var(--color-gray-light);
+    font-size: var(--fs-14);
+    line-height: var(--lh-120);
+    color: var(--color-gray-dark);
+  }
+}
+
+// ---------- Мобільне меню ----------
+.mmenu {
+  position: fixed;
+  z-index: 110;
+  inset: 0;
+  overflow: hidden;
+  background: var(--color-white);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+
+  &[hidden] { display: none; }
+  &.is-open { opacity: 1; }
+
+  @media (min-width: 1024px) { display: none !important; }
+
+  &__panel {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    background: var(--color-white);
+    visibility: hidden;
+    transform: translateX(100%);
+    transition: transform 0.3s ease, visibility 0.3s;
+
+    &.is-current, &.is-behind { visibility: visible; }
+    &.is-current { transform: none; }
+    &.is-behind { transform: translateX(-25%); }
+    .mhead { flex-shrink: 0; }
+  }
+
+  &__body {
+    flex: 1 1 auto;
+    min-height: 0;
+    padding: var(--sp-16) var(--gutter);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+
+    @media (max-width: 767px) { padding-bottom: calc(var(--sp-110) + env(safe-area-inset-bottom, 0px)); }
+
+    .mmenu-catalog, .mmenu-item { max-width: none; }
+    .dir-link:last-child { border-bottom: 0; }
+  }
+  &__body--main {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-28);
+  }
+  &__body--cards { display: flex; flex-direction: column; gap: var(--sp-16); }
+
+  &__nav { display: flex; flex-direction: column; gap: var(--sp-16); margin-bottom: auto; }
+  &__items { display: flex; flex-direction: column; }
+
+  &__contacts { display: flex; flex-direction: column; gap: var(--sp-28); }
+  &__contact {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--sp-4);
+    font-size: var(--fs-18);
+    font-weight: var(--fw-medium);
+    line-height: normal;
+    color: var(--color-black);
+    transition: color var(--transition);
+    span { font-size: var(--fs-12); font-weight: var(--fw-regular); line-height: var(--lh-120); color: var(--color-gray-dark); }
+    &:hover { color: var(--color-red); }
+  }
+  &__social { justify-content: center; gap: var(--sp-16); }
+  &__copy { font-size: var(--fs-12); line-height: var(--lh-120); text-align: center; color: var(--color-gray-darken); }
+
+  &__makers-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-12);
+    margin-bottom: var(--sp-16);
+    font-size: var(--fs-14);
+    color: var(--color-gray-dark);
+  }
+  &__more { display: flex; justify-content: center; padding-top: var(--sp-24); }
+}
+
+// Мобільне меню відкрите: блокування прокрутки, нижня навігація поверх меню
+body.is-mmenu-open {
+  overflow: hidden;
+  .bottom-nav { z-index: 120; }
+  .menu-overlay { z-index: 111; }
+  .phones { z-index: 112; }
+}

@@ -211,6 +211,11 @@
   &__chip--scene-volume { left: 180.98px; top: 120.37px; }
   &__chip--scene-temp { left: 50%; top: 231.34px; transform: translateX(-50%); }
 
+  @media (max-width: 1279px) {
+    &__stat + &__stat { margin-left: var(--sp-20); padding-left: calc(var(--sp-20) + 1px); }
+    &__rating { zoom: 0.68; }
+  }
+
   // =====================================================
   // ≤1023 — мобільна композиція (центр, сцена замість колажу)
   // =====================================================
@@ -250,11 +255,8 @@
       font-size: clamp(var(--fs-32), 5vw, var(--fs-48));
       font-weight: var(--fw-medium);
       white-space: normal;
-
-      > span { display: inline; }
     }
     &__title-accent {
-      display: block !important;
       font-size: clamp(var(--fs-42), 6vw, var(--fs-56));
       font-weight: var(--fw-semibold);
     }
