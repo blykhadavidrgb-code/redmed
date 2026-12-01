@@ -2,13 +2,28 @@
 <html lang="uk">
   <head>
     {{> head }}
-    <title>RedMed — офіційний дистриб'ютор медичного обладнання</title>
+    <title>RedMed — офіційний дистриб’ютор медичного обладнання в Україні</title>
+    <meta name="description" content="ТОВ «РЕДМЕД» — офіційний дистриб’ютор медичного обладнання: холодильне й лабораторне обладнання, техніка для служби крові, стерилізації та трансплантації. Доставка по всій Україні." />
   </head>
-  <body>
-    <main class="container" style="padding-block: 80px">
-      <h1 class="t-h2">RedMed</h1>
-      <p class="t-text c-gray-dark">Сайт у розробці. <a class="c-red" href="./ui-kit.html">UI-кіт →</a></p>
+  <body class="page-home">
+    {{> header }}
+    {{> header-menus }}
+    {{> search-overlay }}
+    <main class="main">
+      {{> home-hero }}
+      {{> home-equipment }}
+      {{> home-about }}
+      {{> home-why }}
+      {{> home-consult }}
+      {{> home-reviews }}
+      {{> home-articles }}
+      {{> home-faq }}
+      {{> home-contact }}
+      {{> home-seo }}
     </main>
+    {{> footer }}
+    {{> bottom-nav }}
+    {{> modal-request }}
     <script type="module" src="/src/js/main.js"></script>
   </body>
 </html>

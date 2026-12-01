@@ -12,5 +12,13 @@
 @use 'kit/modals';
 @use 'kit/solutions';
 
+// ===== Сторінки =====
+@use 'pages/home-a';
+@use 'pages/home-b';
+@use 'pages/home-c';
+@use 'pages/menus';
+@use 'pages/search';
+@use 'pages/popup';
+
 // ===== Сторінка UI-кіту (демо) =====
 @use 'kit/kit-page';
