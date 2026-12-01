@@ -1,0 +1,209 @@
+// Секції сторінки «Сервіс» (спільні й для «Послуг»): картки послуг, «Чому обирають», обладнання, кроки, файли
+.svc-cards,
+.svc-why,
+.svc-equip,
+.svc-steps,
+.svc-files { margin-top: var(--section-gap); }
+
+// ---------- Картки послуг (card-service) ----------
+.svc-cards {
+  padding-inline: var(--sp-12);
+
+  &__grid {
+    display: grid;
+    gap: var(--sp-16);
+    max-width: 1416px;
+    margin-inline: auto;
+    &--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    &--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    & + & { margin-top: var(--sp-16); }
+  }
+  .svc-heading + &__grid { margin-top: var(--sp-56); }
+}
+
+// ---------- Чому обирають (колаж + переваги sol-adv) ----------
+// Колаж/картинки секцій не дають горизонтального скролу
+.svc-why, .svc-training { overflow-x: clip; }
+
+.svc-why {
+  &__inner { display: flex; align-items: center; gap: var(--sp-48); }
+  &__visual { flex: 0 1 508px; min-width: 0; }
+  &__collage { display: block; width: 100%; height: auto; }
+  &__content { flex: 0 1 764px; min-width: 0; display: flex; flex-direction: column; gap: var(--sp-48); }
+
+  &__list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--sp-36);
+    align-items: center;
+    &--desc { align-items: start; }
+    .sol-adv { max-width: none; }
+  }
+}
+
+// ---------- Яке обладнання обслуговуємо (теги) ----------
+.svc-equip {
+  &__scroll { margin-top: var(--sp-48); }
+  &__tags {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--sp-10);
+    max-width: calc(var(--container) + var(--gutter) * 2);
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+  &__tag {
+    transition: border-color var(--transition), color var(--transition), background-color var(--transition);
+    &.tag--neutral:hover { border-color: var(--color-red); color: var(--color-red); }
+    &.tag--red:hover { background: var(--color-red-lighter); }
+  }
+}
+
+// ---------- Як ми працюємо (card-step) ----------
+.svc-steps {
+  padding-inline: var(--sp-12);
+  .svc-equip + & { margin-top: var(--sp-80); }
+
+  &__panel {
+    max-width: 1416px;
+    margin-inline: auto;
+    padding: var(--sp-60) calc(var(--gutter) - var(--sp-12));
+    border-radius: var(--r-64);
+    background: var(--color-gray-lighter-2-90);
+  }
+  &__head { display: flex; flex-direction: column; gap: 0; margin-bottom: var(--sp-48); }
+
+  &__list { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--sp-12); }
+  &__item { position: relative; display: flex; }
+  // У першого кроку немає лівого вирізу «квитка»
+  &__item:first-child::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 9.3%;
+    width: 9%;
+    height: 15.4%;
+    background: var(--color-white);
+    pointer-events: none;
+  }
+  .card-step { height: 100%; }
+
+  &__link { color: var(--color-dark); transition: color var(--transition); &:hover { color: var(--color-red); } }
+
+  // Коло-з’єднання між кроками (виріз «квитка»)
+  &__conn {
+    position: absolute;
+    top: 36px;
+    right: -32px;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    border: 6px solid var(--color-gray-lighter-2);
+    border-radius: var(--r-round);
+    background: var(--color-white);
+    color: var(--color-red);
+    .icon { width: 16px; height: 16px; }
+  }
+
+  // Останній крок — червоний
+  &__item--final .card-step {
+    border-radius: var(--r-28);
+    background: var(--color-red);
+    &::before, &::after, .card-step__arcs, .card-step__glow { display: none; }
+    .card-step__num, .card-step__num span, .card-step__title, .card-step__text, .card-step__text b { color: var(--color-white); }
+    .card-step__text { opacity: 0.9; }
+  }
+}
+
+// ---------- Файли для завантаження (row-request) ----------
+.svc-files {
+  position: relative;
+  padding-bottom: var(--sp-60);
+  overflow: hidden;
+  isolation: isolate;
+
+  &__decor { position: absolute; top: -120px; left: 50%; z-index: -1; width: 1440px; max-width: none; height: auto; transform: translateX(-50%); pointer-events: none; }
+  &__head { display: flex; flex-direction: column; align-items: center; gap: var(--sp-8); max-width: 634px; margin: 0 auto var(--sp-48); text-align: center; }
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--sp-12);
+    .row-request { max-width: none; }
+  }
+  &--short &__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 876px; margin-inline: auto; }
+}
+
+.svc-contact { margin-top: var(--sp-60); }
+
+// ---------- Адаптив ----------
+@media (max-width: 1279px) {
+  .svc-cards__grid--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .svc-cards .card-service { aspect-ratio: auto; height: 460px; }
+  .svc-cards .card-service--narrow .card-service__media { width: 60%; }
+  .svc-why__list { column-gap: var(--sp-24); }
+  .svc-steps {
+    &__list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .card-step { aspect-ratio: auto; min-height: 320px; }
+    &__item:nth-child(3) .svc-steps__conn { display: none; }
+  }
+}
+
+@media (max-width: 1023px) {
+  .svc-cards__grid--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .svc-why {
+    &__inner { flex-direction: column; }
+    &__visual { width: min(100%, 508px); flex-basis: auto; }
+    &__content { flex-basis: auto; width: 100%; }
+  }
+  .svc-steps__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .svc-steps__item:nth-child(3) .svc-steps__conn { display: flex; }
+  .svc-steps__item:nth-child(even) .svc-steps__conn { display: none; }
+  .svc-files__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 767px) {
+  .svc-cards {
+    &__grid--3, &__grid--4 { grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); }
+    &__grid + &__grid { margin-top: var(--sp-8); }
+    .svc-heading + .svc-cards__grid { margin-top: var(--sp-24); }
+    .card-service { height: auto; }
+    .card-service--narrow .card-service__media { width: 129px; }
+  }
+
+  .svc-why {
+    &__inner { display: flex; flex-direction: column; align-items: stretch; gap: var(--sp-24); }
+    &__content { display: contents; }
+    .svc-title { order: 1; text-align: center; }
+    &__visual { order: 2; align-self: center; width: min(100%, 320px); }
+    &__list { order: 3; grid-template-columns: minmax(0, 1fr); gap: var(--sp-16); }
+  }
+
+  .svc-equip {
+    &__scroll { margin-top: var(--sp-24); overflow-x: auto; scrollbar-width: none; &::-webkit-scrollbar { display: none; } }
+    &__tags { justify-content: flex-start; width: 900px; max-width: none; gap: var(--sp-8); padding-inline: var(--sp-12); }
+  }
+
+  .svc-steps {
+    padding-inline: var(--sp-6);
+    .svc-equip + & { margin-top: var(--sp-40); }
+    &__panel { padding: var(--sp-40) var(--sp-6) var(--sp-6); border-radius: var(--r-32); }
+    &__head { align-items: center; margin-bottom: var(--sp-24); text-align: center; .svc-lead { max-width: 300px; } }
+    &__list { grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); }
+    .card-step { min-height: 0; }
+    &__conn, &__item:first-child::after { display: none !important; }
+    &__item--final .card-step { border-color: var(--color-red); border-radius: var(--r-20); }
+  }
+
+  .svc-files {
+    padding-bottom: var(--sp-20);
+    &__decor { display: none; }
+    &__head { margin-bottom: var(--sp-24); padding-inline: var(--sp-12); }
+    &__grid, &--short &__grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .row-request { border-radius: 0; border-bottom-color: var(--color-gray-light); padding-block: var(--sp-14); }
+  }
+  .svc-contact { margin-top: var(--sp-40); }
+}

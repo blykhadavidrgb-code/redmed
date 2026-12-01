@@ -1,1 +1,136 @@
-<!-- page-service -->
+{{!-- Сторінка «Сервіс» (Figma 1270:86448 · mobile 1393:79963) --}}
+{{> service-crumbs current="Сервіс"}}
+
+<!-- Hero -->
+<section class="svc-hero" aria-labelledby="svc-hero-title">
+  <div class="container">
+    <div class="svc-hero__row">
+      <div class="svc-hero__card">
+        <img class="svc-hero__decor" src="/src/assets/img/service/hero-decor-service.svg" alt="" aria-hidden="true" width="228" height="284" />
+        <div class="svc-hero__text">
+          {{> tag-dot label="Сервісний центр"}}
+          <h1 class="svc-hero__title" id="svc-hero-title"><span class="svc-hero__title-line"><b>Сервісний</b> центр</span> <span class="svc-hero__title-accent">RM-SERVICE</span></h1>
+          <p class="svc-hero__lead"><b>Власний сервісний центр RM-Service</b> забезпечує професійний ремонт і комплексне обслуговування медичного обладнання для лікарень, клінік та лабораторій</p>
+        </div>
+        <div class="svc-hero__bottom">
+          <div class="svc-hero__actions">
+            <button class="btn btn--fill btn--h55 svc-hero__btn" type="button" data-modal-open="request"><span class="btn__label">Залишити заявку</span></button>
+            <div class="svc-hero__phone">
+              <span class="svc-hero__phone-label">Безкоштовно в межах України</span>
+              <a class="svc-hero__phone-link" href="tel:0800301080">0 (800) 30-10-80</a>
+            </div>
+          </div>
+          <div class="svc-hero__fact">
+            <p class="svc-hero__fact-num">7 <span>днів</span></p>
+            <p class="svc-hero__fact-text">для повної<br><b>діагностики</b></p>
+          </div>
+        </div>
+      </div>
+      <div class="svc-hero__photo">
+        <img class="svc-hero__img svc-hero__img--service" src="/src/assets/img/service/hero-service-wide.jpg" alt="Сервісний інженер RM-Service налаштовує лабораторну центрифугу" width="1536" height="864" />
+        <span class="svc-hero__chip">{{{icon "ui-award-16-v2"}}}<span><b>Сертифіковані</b> сервісні інженери</span></span>
+        <span class="svc-hero__chip svc-hero__chip--bottom">{{{icon "ui-truck-16"}}}<span>Виїзд спеціаліста <b>на місце</b></span></span>
+      </div>
+    </div>
+    {{> service-stats}}
+  </div>
+</section>
+
+<!-- Послуги -->
+<section class="svc-cards" aria-labelledby="svc-cards-title">
+  <h2 class="svc-heading" id="svc-cards-title">Сервісне обслуговування <br class="only-desktop">медичного обладнання включає</h2>
+  <div class="svc-cards__grid svc-cards__grid--3">
+    {{> card-service accent="Діагностика" title="та профілактика" text="<b>Планові огляди</b> та тестування медичного обладнання" img="/src/assets/img/service/card-1.webp" modal="request"}}
+    {{> card-service accent="Кваліфікований" title="ремонт обладнання" text="Усунення поломок з <b>оригінальними</b> запчастинами" img="/src/assets/img/service/card-2.webp" modal="request"}}
+    {{> card-service accent="Передпродажне" title="налаштування обладнання" text="<b>Повна готовність</b> медичної техніки до експлуатації" img="/src/assets/img/service/card-3.webp" modal="request"}}
+  </div>
+  <div class="svc-cards__grid svc-cards__grid--4">
+    {{> card-service narrow=true accent="Гарантійне" title="обслуговування" text="<b>Ремонт</b> та <b>заміна компонентів</b> протягом гарантії" img="/src/assets/img/service/card-4.webp" modal="request"}}
+    {{> card-service narrow=true accent="Післягарантійне" title="обслуговування" text="Перевірки та ремонт <b>після закінчення гарантії</b>" img="/src/assets/img/service/card-5.webp" modal="request"}}
+    {{> card-service narrow=true accent="Екстрена" title="підтримка наших клієнтів" text="<b>Швидкий виїзд</b> для відновлення роботи обладнання" img="/src/assets/img/service/card-6.webp" modal="request"}}
+    {{> card-service narrow=true accent="Оновлення" title="ПЗ для обладнання" text="<b>Оновлення</b> програмного забезпечення та навчання" img="/src/assets/img/service/card-7.webp" modal="request"}}
+  </div>
+</section>
+
+<!-- Чому обирають -->
+<section class="svc-why" aria-labelledby="svc-why-title">
+  <div class="container svc-why__inner">
+    <div class="svc-why__visual">
+      <img class="svc-why__collage" src="/src/assets/img/service/why-collage.webp" alt="Інженер RM-Service з планшетом і робоче місце з розібраним монітором пацієнта" width="1016" height="1024" loading="lazy" />
+    </div>
+    <div class="svc-why__content">
+      <h2 class="svc-title" id="svc-why-title">Чому клієнти <span class="svc-title__accent">обирають наш сервісний</span></h2>
+      <ul class="svc-why__list">
+        <li>{{> sol-adv ico="sol-adv-engineers" icoM="sol-adv-engineers-18" title="Сертифіковані" text="сервісні інженери"}}</li>
+        <li>{{> sol-adv ico="sol-adv-software" icoM="sol-adv-software-18" title="Інсталяція" text="програмного забезпечення"}}</li>
+        <li>{{> sol-adv ico="sol-adv-consult" icoM="sol-adv-consult-18" title="Інформаційна" text="підтримка та консультація"}}</li>
+        <li>{{> sol-adv ico="sol-adv-parts" icoM="sol-adv-parts-18" title="Деталі для ремонту" text="від виробника"}}</li>
+        <li>{{> sol-adv ico="sol-adv-delivery" icoM="sol-adv-delivery-18" title="Виїзд спеціаліста" text="на місце"}}</li>
+        <li>{{> sol-adv ico="sol-adv-install" icoM="sol-adv-install-18" title="Професійний монтаж" text="системи"}}</li>
+        <li>{{> sol-adv ico="sol-adv-warranty" icoM="sol-adv-warranty-18" title="Гарантійне" text="та післягарантійне обслуговування"}}</li>
+        <li>{{> sol-adv ico="sol-adv-training" icoM="sol-adv-training-18" title="Навчання персоналу" text="за потребою"}}</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+{{> home-consult}}
+
+<!-- Обладнання -->
+<section class="svc-equip" aria-labelledby="svc-equip-title">
+  <div class="container">
+    <h2 class="svc-title svc-title--center" id="svc-equip-title">Яке медичне обладнання <span class="svc-title__accent">ми обслуговуємо?</span></h2>
+  </div>
+  <div class="svc-equip__scroll">
+  <ul class="svc-equip__tags">
+    <li><a class="tag tag--neutral svc-equip__tag" href="./solution-cold.html"><span class="tag__dot">{{{icon "dot-6"}}}</span>Лабораторні та фармацевтичні холодильники</a></li>
+    <li><a class="tag tag--neutral svc-equip__tag" href="./solution-cold.html"><span class="tag__dot">{{{icon "dot-6"}}}</span>Медичні морозильні камери</a></li>
+    <li><a class="tag tag--neutral svc-equip__tag" href="./solution-lab.html"><span class="tag__dot">{{{icon "dot-6"}}}</span>Центрифуги лабораторні</a></li>
+    <li><a class="tag tag--neutral svc-equip__tag" href="./solution-sterilization.html"><span class="tag__dot">{{{icon "dot-6"}}}</span>Мийно-дезінфекційні машини</a></li>
+    <li><a class="tag tag--neutral svc-equip__tag" href="./solution-sterilization.html"><span class="tag__dot">{{{icon "dot-6"}}}</span>Медичні парові стерилізатори</a></li>
+    <li><a class="tag tag--neutral svc-equip__tag" href="./solution-blood.html"><span class="tag__dot">{{{icon "dot-6"}}}</span>Швидкозаморожувачі плазми крові</a></li>
+    <li><a class="tag tag--neutral svc-equip__tag" href="./solution-blood.html"><span class="tag__dot">{{{icon "dot-6"}}}</span>Запаювачі ПВХ трубок</a></li>
+    <li><a class="tag tag--neutral svc-equip__tag" href="./solution-blood.html"><span class="tag__dot">{{{icon "dot-6"}}}</span>Плазмоекстрактори</a></li>
+    <li><a class="tag tag--neutral svc-equip__tag" href="./solution-blood.html"><span class="tag__dot">{{{icon "dot-6"}}}</span>Шейкери та інкубатори для тромбоцитів</a></li>
+    <li><a class="tag tag--neutral svc-equip__tag" href="./solution-blood.html"><span class="tag__dot">{{{icon "dot-6"}}}</span>Міксери-помішувачі для крові</a></li>
+    <li><a class="tag tag--neutral svc-equip__tag" href="./solution-blood.html"><span class="tag__dot">{{{icon "dot-6"}}}</span>Портативні венозні сканери</a></li>
+    <li><a class="tag tag--red svc-equip__tag" href="./catalog.html"><span class="tag__dot">{{{icon "dot-6"}}}</span>Інше медичне обладнання</a></li>
+  </ul>
+  </div>
+</section>
+
+<!-- Як ми працюємо -->
+<section class="svc-steps" aria-labelledby="svc-steps-title">
+  <div class="svc-steps__panel">
+    <div class="svc-steps__head">
+      <h2 class="svc-title" id="svc-steps-title">Як ми <span class="text-red">працюємо</span></h2>
+      <p class="svc-lead">Від заявки до повернення обладнання — <b>5 зрозумілих кроків</b></p>
+    </div>
+    <ol class="svc-steps__list">
+      <li class="svc-steps__item">{{> card-step num="1" title="Заявка" text="Надішліть заявку на ремонт на <a class='svc-steps__link' href='mailto:service@redmedua.com'>service@redmedua.com</a> або зателефонуйте <a class='svc-steps__link' href='tel:0800301080'>0 800 301 080</a>" more="Консультація" moreModal="request"}}<span class="svc-steps__conn" aria-hidden="true">{{{icon "ui-arrow-right-16"}}}</span></li>
+      <li class="svc-steps__item">{{> card-step num="2" title="Діагностика" text="Протягом <b>7 днів</b> проводимо діагностику обладнання"}}<span class="svc-steps__conn" aria-hidden="true">{{{icon "ui-arrow-right-16"}}}</span></li>
+      <li class="svc-steps__item">{{> card-step num="3" title="Узгодження" text="Надсилаємо <b>акт обстеження</b> з висновками та вартістю робіт"}}<span class="svc-steps__conn" aria-hidden="true">{{{icon "ui-arrow-right-16"}}}</span></li>
+      <li class="svc-steps__item">{{> card-step num="4" title="Ремонт" text="Виконуємо роботи протягом <b>30-60 днів</b> залежно від наявності запчастин"}}<span class="svc-steps__conn" aria-hidden="true">{{{icon "ui-arrow-right-16"}}}</span></li>
+      <li class="svc-steps__item svc-steps__item--final">{{> card-step num="5" title="Готово" text="Повідомляємо про готовність та <b>передаємо обладнання</b>"}}</li>
+    </ol>
+  </div>
+</section>
+
+{{#> service-files decor="/src/assets/img/service/files-decor-service.webp"}}
+  {{> row-request title="Заявка на ремонт" href="#"}}
+  {{> row-request title="Заявка на ремонт" href="#"}}
+  {{> row-request title="Заявка на ремонт" href="#"}}
+  {{> row-request title="Заявка на сервісне обслуговування" href="#"}}
+  {{> row-request title="Заявка на сервісне обслуговування" href="#"}}
+  {{> row-request title="Заявка на сервісне обслуговування" href="#"}}
+  {{> row-request title="Журнал сервісного обслуговування" href="#"}}
+  {{> row-request title="Журнал сервісного обслуговування" href="#"}}
+  {{> row-request title="Журнал сервісного обслуговування" href="#"}}
+  {{> row-request title="Заявка на ремонт" href="#"}}
+  {{> row-request title="Заявка на ремонт" href="#"}}
+  {{> row-request title="Заявка на ремонт" href="#"}}
+{{/service-files}}
+
+{{> service-contact source="Сервіс — «Підберемо обладнання»" form="service"}}
+
+{{> home-seo}}

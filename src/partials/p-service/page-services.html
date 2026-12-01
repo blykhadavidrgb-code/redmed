@@ -1,1 +1,149 @@
-<!-- page-services -->
+{{!-- Сторінка «Послуги (Валідація)» (Figma 1259:85001 · mobile 1401:79317) --}}
+{{> service-crumbs current="Валідація та калібрування"}}
+
+<!-- Hero -->
+<section class="svc-hero svc-hero--end" aria-labelledby="svc-hero-title">
+  <div class="container">
+    <div class="svc-hero__row">
+      <div class="svc-hero__card">
+        <img class="svc-hero__decor" src="/src/assets/img/service/hero-decor-services.svg" alt="" aria-hidden="true" width="228" height="284" />
+        <div class="svc-hero__text">
+          {{> tag-dot label="Послуги"}}
+          <h1 class="svc-hero__title" id="svc-hero-title"><span class="svc-hero__title-line"><b>Валідація,</b></span> <span class="svc-hero__title-line">кваліфікація</span> <span class="svc-hero__title-accent">та калібрування</span></h1>
+          <p class="svc-hero__lead">Підтверджуємо, що холодильне обладнання <b>відповідає вимогам GMP</b> — від монтажу до звіту з калібрування</p>
+        </div>
+        <div class="svc-hero__bottom">
+          <div class="svc-hero__actions">
+            <button class="btn btn--fill btn--h55 svc-hero__btn" type="button" data-modal-open="request"><span class="btn__label">Замовити послугу</span></button>
+            <div class="svc-hero__phone">
+              <span class="svc-hero__phone-label">Відділ сервісу та калібрування</span>
+              <a class="svc-hero__phone-link" href="tel:+380673638010">+38 067 363 80 10</a>
+            </div>
+          </div>
+          <div class="svc-hero__fact">
+            <p class="svc-hero__fact-num">7 <span>днів</span></p>
+            <p class="svc-hero__fact-text">для повної<br><b>діагностики</b></p>
+          </div>
+        </div>
+      </div>
+      <div class="svc-hero__photo">
+        <img class="svc-hero__img" src="/src/assets/img/service/hero-services.jpg" alt="Монітор пацієнта на калібруванні та набір інструментів сервісного інженера" width="864" height="1536" />
+        <span class="svc-hero__chip">{{{icon "ui-award-16-v2"}}}<span><b>Сертифіковані</b> сервісні інженери</span></span>
+        <span class="svc-hero__chip svc-hero__chip--bottom">{{{icon "ui-truck-16"}}}<span>Виїзд спеціаліста <b>на місце</b></span></span>
+      </div>
+    </div>
+    {{> service-stats}}
+  </div>
+</section>
+
+<!-- Що включає -->
+<section class="svc-cards" aria-labelledby="svc-cards-title">
+  <h2 class="svc-heading" id="svc-cards-title">Що включає валідація <br class="only-desktop">та кваліфікація</h2>
+  <div class="svc-cards__grid svc-cards__grid--4">
+    {{> card-service narrow=true accent="Кваліфікація" title="монтажу (IQ)" text="<b>Перевіряємо монтаж</b> за вимогами виробника й нормами безпеки" img="/src/assets/img/service/valid-1.webp" modal="request"}}
+    {{> card-service narrow=true accent="Кваліфікація" title="функціонування (OQ)" text="<b>Оцінюємо працездатність</b> у штатних умовах експлуатації" img="/src/assets/img/service/valid-2.webp" modal="request"}}
+    {{> card-service narrow=true accent="Кваліфікація" title="продуктивності (PQ)" text="Тестуємо обладнання в <b>реальних умовах</b> тривалого використання" img="/src/assets/img/service/valid-3.webp" modal="request"}}
+    {{> card-service narrow=true accent="Документація" title="та звітність за GMP" text="Готуємо <b>повний пакет документів</b> про відповідність усім стандартам" img="/src/assets/img/service/valid-4.webp" modal="request"}}
+  </div>
+</section>
+
+<!-- Навчання персоналу -->
+<section class="svc-training" aria-labelledby="svc-training-title">
+  <div class="container svc-training__inner">
+    <div class="svc-training__visual" aria-hidden="true">
+      <img class="svc-training__decor" src="/src/assets/img/service/training-decor.svg" alt="" width="540" height="600" />
+      <img class="svc-training__photo" src="/src/assets/img/service/training.jpg" alt="" width="640" height="640" loading="lazy" />
+      <span class="svc-bubble svc-training__bubble svc-training__bubble--cap">{{{icon "svc-cap-20" keep=true}}}</span>
+      <span class="svc-bubble svc-training__bubble svc-training__bubble--users">{{{icon "svc-users-20" keep=true}}}</span>
+      <span class="svc-bubble svc-training__bubble svc-training__bubble--book">{{{icon "svc-book-20" keep=true}}}</span>
+    </div>
+    <div class="svc-training__content">
+      <div class="svc-training__head">
+        {{> tag-dot label="Додаткова послуга"}}
+        <h2 class="svc-title" id="svc-training-title">Навчання <span class="text-red">персоналу</span></h2>
+        <p class="svc-lead">Навчимо ваш персонал під час <b>введення обладнання в експлуатацію</b>, а за потреби — проведемо <b>повторне навчання</b>.</p>
+      </div>
+      <ol class="svc-training__list">
+        <li class="svc-training__item"><span class="svc-training__num">01</span><div><p class="svc-training__name">Первинне навчання</p><p class="svc-training__desc">Під час введення обладнання в експлуатацію або відповідно до умов постачання</p></div></li>
+        <li class="svc-training__item"><span class="svc-training__num">02</span><div><p class="svc-training__name">Повторне навчання</p><p class="svc-training__desc">Якщо персонал змінився або виникла потреба оновити знання</p></div></li>
+        <li class="svc-training__item"><span class="svc-training__num">03</span><div><p class="svc-training__name">Запит на зворотний дзвінок</p><p class="svc-training__desc">Залиште заявку — фахівець RM-Service зв’яжеться з вами та узгодить деталі</p></div></li>
+      </ol>
+      <button class="btn btn--fill btn--h55 svc-training__btn" type="button" data-modal-open="request"><span class="btn__label">Замовити навчання персоналу</span></button>
+    </div>
+  </div>
+</section>
+
+<!-- Що таке валідація -->
+<section class="svc-terms" aria-labelledby="svc-terms-title">
+  <div class="svc-terms__panel">
+    <div class="svc-terms__head">
+      <h2 class="svc-title" id="svc-terms-title">Що таке валідація, <br class="only-desktop">кваліфікація та <span class="text-red">калібрування?</span></h2>
+      <p class="svc-lead"><b>Три процедури</b>, які разом підтверджують: обладнання встановлене правильно, працює стабільно й вимірює точно</p>
+    </div>
+    <ul class="svc-terms__list">
+      <li class="svc-terms__item">{{{icon "svc-shield-check-32" class="svc-terms__icon"}}}<h3 class="svc-terms__name">Валідація</h3><p class="svc-terms__text">Дії, які доводять, що методика, процес чи обладнання справді дають <b>очікуваний результат</b></p></li>
+      <li class="svc-terms__item">{{{icon "svc-clipboard-check-32" class="svc-terms__icon"}}}<h3 class="svc-terms__name">Кваліфікація</h3><p class="svc-terms__text">Дії, що підтверджують: конкретне обладнання <b>працює правильно</b> та стабільно</p></li>
+      <li class="svc-terms__item">{{{icon "svc-gauge-32" class="svc-terms__icon"}}}<h3 class="svc-terms__name">Калібрування</h3><p class="svc-terms__text">Налаштування вимірювального приладу на <b>точність</b> відповідно до <b>стандартів</b> та <b>еталонів</b></p></li>
+    </ul>
+  </div>
+</section>
+
+{{> home-consult}}
+
+<!-- Чому важливі -->
+<section class="svc-why svc-why--reverse" aria-labelledby="svc-why-title">
+  <div class="container svc-why__inner">
+    <div class="svc-why__content">
+      <h2 class="svc-title" id="svc-why-title">Чому важливі <span class="svc-title__accent-line"><span class="text-red">валідація</span> та кваліфікація</span></h2>
+      <ul class="svc-why__list svc-why__list--desc">
+        <li>{{> sol-adv ico="sol-adv-standards" icoM="sol-adv-standards-18" head="Відповідність нормативам" desc="Обов’язкова умова для сертифікації за <b>стандартами FDA, CE, ISO, GMP</b>"}}</li>
+        <li>{{> sol-adv ico="sol-adv-safety" icoM="sol-adv-safety-18" head="Безпека та якість" desc="<b>Мінімум ризиків</b> для пацієнтів завдяки збереженню властивостей препаратів"}}</li>
+        <li>{{> sol-adv ico="sol-adv-lifetime" icoM="sol-adv-lifetime-18" head="Довший термін служби" desc="Вчасно виявляємо <b>приховані відхилення</b> та запобігаємо серйозним поломкам"}}</li>
+        <li>{{> sol-adv ico="sol-adv-efficiency" icoM="sol-adv-efficiency-18" head="Вища ефективність" desc="Обладнання працює точніше та споживає <b>оптимальну кількість</b> енергії"}}</li>
+      </ul>
+    </div>
+    <div class="svc-caps" aria-hidden="true">
+      <img class="svc-caps__decor" src="/src/assets/img/service/why-decor-services.svg" alt="" width="540" height="642" loading="lazy" />
+      <img class="svc-caps__photo svc-caps__photo--1" src="/src/assets/img/service/why-services-1.jpg" alt="" loading="lazy" />
+      <img class="svc-caps__photo svc-caps__photo--2" src="/src/assets/img/service/why-services-2.jpg" alt="" loading="lazy" />
+      <span class="svc-bubble svc-caps__bubble svc-caps__bubble--shield">{{{icon "svc-shield-22" keep=true}}}</span>
+      <span class="svc-bubble svc-caps__bubble svc-caps__bubble--gear">{{{icon "svc-gear-22" keep=true}}}</span>
+      <span class="svc-bubble svc-caps__bubble svc-caps__bubble--pulse">{{{icon "svc-pulse-22" keep=true}}}</span>
+      <div class="svc-caps__plate">
+        <p class="svc-caps__plate-title">{{{icon "svc-file-20"}}}<span><b>4 документів</b> для аудиту та інспекції</span></p>
+        <ul class="svc-caps__badges">
+          <li class="badge badge--icon">{{{icon "svc-check-14" keep=true}}}IQ</li>
+          <li class="badge badge--icon">{{{icon "svc-check-14" keep=true}}}OQ</li>
+          <li class="badge badge--icon">{{{icon "svc-check-14" keep=true}}}PQ</li>
+          <li class="badge badge--icon">{{{icon "svc-check-14" keep=true}}}GMP</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Як ми працюємо -->
+<section class="svc-steps" aria-labelledby="svc-steps-title">
+  <div class="svc-steps__panel">
+    <div class="svc-steps__head">
+      <h2 class="svc-title" id="svc-steps-title">Як ми <span class="text-red">працюємо</span></h2>
+      <p class="svc-lead">Від заявки до готового протоколу — <b>5 зрозумілих кроків</b></p>
+    </div>
+    <ol class="svc-steps__list">
+      <li class="svc-steps__item">{{> card-step num="1" title="Заявка" text="Надішліть заявку на ремонт на <a class='svc-steps__link' href='mailto:service@redmedua.com'>service@redmedua.com</a> або зателефонуйте <a class='svc-steps__link' href='tel:0800301080'>0 800 301 080</a>" more="Консультація" moreModal="request"}}<span class="svc-steps__conn" aria-hidden="true">{{{icon "ui-arrow-right-16"}}}</span></li>
+      <li class="svc-steps__item">{{> card-step num="2" title="Перевірка" text="Вимірюємо <b>параметри обладнання</b> за зразком або еталоном"}}<span class="svc-steps__conn" aria-hidden="true">{{{icon "ui-arrow-right-16"}}}</span></li>
+      <li class="svc-steps__item">{{> card-step num="3" title="Порівняння" text="Порівнюємо результати з відомими <b>еталонними значеннями</b>"}}<span class="svc-steps__conn" aria-hidden="true">{{{icon "ui-arrow-right-16"}}}</span></li>
+      <li class="svc-steps__item">{{> card-step num="4" title="Коригування" text="Налаштовуємо прилад і усуваємо <b>виявлені відхилення</b>"}}<span class="svc-steps__conn" aria-hidden="true">{{{icon "ui-arrow-right-16"}}}</span></li>
+      <li class="svc-steps__item svc-steps__item--final">{{> card-step num="5" title="Документування" text="Фіксуємо результати та <b>видаємо протокол</b> калібрування"}}</li>
+    </ol>
+  </div>
+</section>
+
+{{#> service-files decor="/src/assets/img/service/files-decor-services.webp" mod="short"}}
+  {{> row-request title="Заявка на валідацію (кваліфікацію)" href="#"}}
+  {{> row-request title="Заявка на калібрування" href="#"}}
+{{/service-files}}
+
+{{> service-contact source="Послуги (валідація) — «Підберемо обладнання»" form="services"}}
+
+{{> home-seo}}

@@ -1,5 +1,6 @@
-{{!-- Крок / Картка. Params: num (напр. «2» → 02), title, text (HTML з <b>), class (is-hover) --}}
-<article class="card-step {{class}}">
+{{!-- Крок / Картка. Params: num (напр. «2» → 02), title, text (HTML з <b>), class (is-hover),
+     more (текст посилання «Консультація» з колом), moreHref, moreModal (id модалки) --}}
+<article class="card-step{{#if more}} card-step--more{{/if}} {{class}}">
   <img class="card-step__arcs" src="/src/assets/img/cards/step-arcs.svg" alt="" aria-hidden="true" />
   <img class="card-step__glow" src="/src/assets/img/cards/step-glow.svg" alt="" aria-hidden="true" />
   <p class="card-step__num">0<span>{{num}}</span></p>
@@ -7,4 +8,5 @@
     <h3 class="card-step__title">{{title}}</h3>
     <p class="card-step__text">{{{text}}}</p>
   </div>
+  {{#if more}}<a class="card-step__more link-arrow link-arrow--circle link-arrow--16" href="{{#if moreHref}}{{moreHref}}{{else}}#{{/if}}"{{#if moreModal}} data-modal-open="{{moreModal}}"{{/if}}><span>{{more}}</span><span class="link-arrow__circle">{{{icon "arrow-up-right"}}}</span></a>{{/if}}
 </article>

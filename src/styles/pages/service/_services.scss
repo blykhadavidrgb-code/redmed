@@ -1,0 +1,204 @@
+// Секції сторінки «Послуги (валідація)»: навчання персоналу, «Що таке валідація», капсули-колаж
+.svc-training,
+.svc-terms { margin-top: var(--section-gap); }
+.svc-training { margin-top: var(--sp-60); }
+
+// ---------- Навчання персоналу ----------
+.svc-training {
+  &__inner { display: flex; align-items: center; gap: var(--sp-64); }
+
+  &__visual { position: relative; flex: 0 0 540px; aspect-ratio: 540 / 600; }
+  &__decor { position: absolute; inset: 0; width: 100%; height: 100%; }
+  &__photo {
+    position: absolute;
+    left: 11.11%;
+    top: 5%;
+    width: 59.26%;
+    height: 83.33%;
+    object-fit: cover;
+    border-radius: 160px 160px var(--r-32) var(--r-32);
+  }
+  &__bubble--cap { left: 1.48%; top: 20%; }
+  &__bubble--users { left: 81.48%; top: 15%; }
+  &__bubble--book { left: 1.48%; top: 55%; }
+
+  &__content { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; }
+  &__head { display: flex; flex-direction: column; align-items: flex-start; gap: var(--sp-12); .svc-lead { max-width: 560px; } }
+  &__list { width: 100%; margin-top: var(--sp-32); }
+  &__item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--sp-8);
+    padding-block: var(--sp-18);
+    &:first-child { padding-top: 0; }
+    & + &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, var(--color-gray-light) 0%, var(--color-gray-light-40) 100%);
+    }
+  }
+  &__num {
+    flex-shrink: 0;
+    width: 44px;
+    text-align: center;
+    font-size: var(--fs-24);
+    font-weight: var(--fw-light);
+    line-height: var(--lh-120);
+    color: var(--color-gray-medium);
+  }
+  &__name { font-size: var(--fs-18); font-weight: var(--fw-medium); line-height: var(--lh-120); color: var(--color-dark); }
+  &__desc { margin-top: var(--sp-4); font-size: var(--fs-16); line-height: var(--lh-150); color: var(--color-gray-darken); }
+  &__btn { margin-top: var(--sp-48); }
+}
+
+// ---------- Що таке валідація, кваліфікація та калібрування ----------
+.svc-terms {
+  padding-inline: var(--sp-12);
+
+  &__panel {
+    max-width: 1416px;
+    margin-inline: auto;
+    padding: var(--sp-60);
+    border-radius: var(--r-64);
+    background: var(--color-gray-lighter-2-90);
+  }
+  &__head { display: flex; flex-direction: column; gap: var(--sp-20); margin-bottom: var(--sp-48); .svc-lead { max-width: 526px; font-size: var(--fs-16); } }
+  &__list { display: flex; }
+  &__item {
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--sp-12);
+    & + & { margin-left: var(--sp-64); padding-left: var(--sp-64); border-left: 1px solid var(--color-gray-light); }
+  }
+  &__icon { width: 32px; height: 32px; color: var(--color-red); }
+  &__name { font-size: var(--fs-24); font-weight: var(--fw-medium); line-height: var(--lh-120); color: var(--color-dark); }
+  &__text {
+    max-width: 346px;
+    font-size: var(--fs-16);
+    line-height: var(--lh-150);
+    color: var(--color-gray-darken);
+    b { font-weight: var(--fw-medium); color: var(--color-dark); }
+  }
+
+  & + .home-consult { margin-top: var(--sp-80); }
+  .svc-training + & { margin-top: var(--sp-60); }
+}
+
+// ---------- Чому важливі (зеркальний svc-why + капсули) ----------
+.svc-why--reverse {
+  .svc-why__inner { justify-content: space-between; }
+  .svc-why__content { flex-basis: 684px; }
+  .svc-why__list { column-gap: var(--sp-36); }
+}
+
+.svc-caps {
+  position: relative;
+  flex: 0 0 540px;
+  aspect-ratio: 540 / 642;
+
+  &__decor { position: absolute; left: 0; top: 0; width: 112.11%; max-width: none; height: auto; pointer-events: none; }
+  &__photo {
+    position: absolute;
+    object-fit: cover;
+    border: 6px solid var(--color-white);
+    &--1 { left: 8.15%; top: 6.23%; width: 42.6%; height: 77.88%; border-radius: 115px; }
+    &--2 { left: 55.19%; top: 23.36%; width: 37.04%; height: 66.98%; border-radius: var(--r-100); }
+  }
+  &__bubble--shield { left: 1.11%; top: 23.36%; }
+  &__bubble--gear { left: 87.04%; top: 14.95%; }
+  &__bubble--pulse { left: 88.52%; top: 73.21%; }
+
+  &__plate {
+    position: absolute;
+    left: 22.22%;
+    top: 77.88%;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-10);
+    padding: var(--sp-14) var(--sp-16);
+    border-radius: var(--r-18);
+    background: var(--color-white-90);
+    backdrop-filter: var(--blur-12);
+    box-shadow: var(--shadow-plate);
+  }
+  &__plate-title {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-8);
+    font-size: var(--fs-14);
+    line-height: var(--lh-120);
+    color: var(--color-gray-darken);
+    white-space: nowrap;
+    b { font-weight: var(--fw-medium); color: var(--color-dark); }
+    .icon { flex-shrink: 0; width: 20px; height: 20px; color: var(--color-dark); }
+  }
+  &__badges { display: flex; gap: var(--sp-6); .icon { width: 14px; height: 14px; } }
+}
+
+// ---------- Адаптив ----------
+@media (max-width: 1279px) {
+  .svc-training {
+    &__inner { gap: var(--sp-40); }
+    &__visual { flex-basis: 42%; }
+  }
+  .svc-caps { flex-basis: 44%; }
+  .svc-caps__plate { left: 10%; }
+}
+
+@media (max-width: 1023px) {
+  .svc-training {
+    &__inner { flex-direction: column; align-items: stretch; }
+    &__visual { align-self: center; width: min(100%, 480px); flex-basis: auto; }
+  }
+  .svc-terms {
+    &__list { flex-direction: column; }
+    &__item + .svc-terms__item { margin: var(--sp-32) 0 0; padding: var(--sp-32) 0 0; border-left: 0; border-top: 1px solid var(--color-gray-light); }
+    &__text { max-width: none; }
+  }
+  .svc-why--reverse .svc-why__content { flex-basis: auto; }
+  .svc-caps { flex-basis: auto; align-self: center; width: min(100%, 480px); }
+}
+
+@media (max-width: 767px) {
+  .svc-training {
+    margin-top: var(--sp-60);
+    &__inner { display: flex; flex-direction: column; gap: var(--sp-24); }
+    &__content { display: contents; }
+    &__head { order: 1; align-items: center; text-align: center; }
+    &__visual { order: 2; width: min(100%, 340px); }
+    &__list { order: 3; margin-top: 0; }
+    &__btn { order: 4; width: 100%; justify-content: center; margin-top: 0; }
+    &__name { font-size: var(--fs-16); }
+    &__desc { font-size: var(--fs-14); }
+    &__photo { border-radius: 100px 100px var(--r-24) var(--r-24); }
+  }
+
+  .svc-terms {
+    padding-inline: var(--sp-6);
+    &__panel { padding: var(--sp-40) var(--sp-16); border-radius: var(--r-32); text-align: center; }
+    &__head { align-items: center; margin-bottom: var(--sp-28); }
+    &__item { align-items: center; }
+    &__item + .svc-terms__item { margin-top: var(--sp-24); padding-top: var(--sp-24); }
+    &__name { font-size: var(--fs-20); }
+    &__text { font-size: var(--fs-14); }
+    & + .home-consult { margin-top: var(--sp-60); }
+  }
+
+  .svc-why--reverse .svc-why__list { row-gap: var(--sp-20); }
+  .svc-caps {
+    order: 2;
+    width: min(100%, 320px);
+    &__plate { padding: var(--sp-6) var(--sp-8); gap: var(--sp-4); border-radius: var(--r-10); }
+    &__plate-title { gap: var(--sp-4); font-size: var(--fs-9); .icon { width: 12px; height: 12px; } }
+    &__badges { gap: var(--sp-4); .badge { padding: var(--sp-2) var(--sp-6) var(--sp-2) var(--sp-4); font-size: var(--fs-9); } .icon { width: 10px; height: 10px; } }
+  }
+}

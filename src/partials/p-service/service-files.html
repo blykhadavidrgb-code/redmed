@@ -1,0 +1,13 @@
+{{!-- Сервіс / Послуги: «Файли для завантаження». Params: decor (шлях до фону), mod (модифікатор). Рядки — через partial-block (row-request) --}}
+<section class="svc-files{{#if mod}} svc-files--{{mod}}{{/if}}" aria-labelledby="svc-files-title">
+  <img class="svc-files__decor" src="{{decor}}" alt="" aria-hidden="true" loading="lazy" />
+  <div class="container svc-files__inner">
+    <div class="svc-files__head">
+      <h2 class="svc-title svc-title--center" id="svc-files-title">Файли для <span class="text-red">завантаження</span></h2>
+      <p class="svc-lead">Завантажте <b>необхідні бланки</b> для оформлення сервісного обслуговування</p>
+    </div>
+    <div class="svc-files__grid">
+      {{> @partial-block}}
+    </div>
+  </div>
+</section>

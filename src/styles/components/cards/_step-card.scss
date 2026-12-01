@@ -61,6 +61,9 @@
     b { font-weight: var(--fw-medium); color: var(--color-dark); }
   }
 
+  // Посилання внизу картки (параметр more)
+  &__more { margin-top: auto; }
+
   &:hover,
   &.is-hover {
     &::before { opacity: 0; }
@@ -84,5 +87,13 @@
     &__body { flex: 1 1 0; min-width: 0; max-width: none; gap: var(--sp-8); }
     &__title { font-size: var(--fs-subtitle); }
     &__text { font-size: var(--fs-small-d); }
+
+    &--more {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      row-gap: var(--sp-12);
+      .card-step__num { grid-row: span 2; }
+      .card-step__more { margin-top: 0; grid-column: 2; justify-self: start; font-size: var(--fs-14); }
+    }
   }
 }
