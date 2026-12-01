@@ -19,6 +19,18 @@
 @use 'pages/menus';
 @use 'pages/search';
 @use 'pages/popup';
+@use 'pages/catalog';
+@use 'pages/product';
+@use 'pages/product2';
+@use 'pages/cart';
+@use 'pages/media';
+@use 'pages/system';
+@use 'pages/contacts';
+@use 'pages/about';
+@use 'pages/service';
+@use 'pages/makers';
+@use 'pages/solution';
+
 
 // ===== Сторінка UI-кіту (демо) =====
 @use 'kit/kit-page';

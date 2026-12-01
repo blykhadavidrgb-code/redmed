@@ -1,1 +1,88 @@
-<!-- modal-request: поп-ап з формою заявки -->
+{{!--
+  Поп-ап «Отримайте безкоштовну консультацію» (Figma 1215:64792) + «Запит успішно надіслано» (1055:69549 / 1196:64758).
+  Відкриття: будь-який елемент з data-modal-open="request".
+  Логіка форм — src/js/pages/popup.js: будь-яка form[data-request-form] на сайті
+  (валідація, відправка, після успіху — модалка "request-success").
+--}}
+<div class="modal popup" id="modal-request" aria-hidden="true">
+  <div class="modal__overlay" data-modal-close></div>
+  <div class="modal__window popup__window" role="dialog" aria-modal="true" aria-labelledby="popup-request-title">
+    <button class="modal__close popup__close" type="button" data-modal-close aria-label="Закрити">{{{icon "close"}}}</button>
+    <div class="popup__scroll">
+      <div class="popup__head">
+        <h2 class="popup__title" id="popup-request-title">Отримайте <span class="popup__accent">БЕЗКОШТОВНУ</span><br> консультацію</h2>
+        <p class="popup__subtitle">Залишіть заявку, а <b>ми підберемо рішення</b> під ваш запит</p>
+      </div>
+
+      <form class="popup-form" data-request-form="popup" novalidate>
+        <input type="hidden" name="source" value="Поп-ап «Безкоштовна консультація»">
+        <div class="popup-form__fields">
+          <div class="popup-form__row">
+            {{> field-input label="Ім'я" name="name" placeholder="Ваше ім'я" required=true}}
+            {{> field-phone name="phone" required=true}}
+          </div>
+          <div class="popup-form__row popup-form__row--end">
+            {{> field-input label="Email" name="email" type="email" placeholder="Ваш email" required=true}}
+            <div class="popup-form__group popup-form__group--messenger" role="group" aria-labelledby="popup-messenger-label">
+              <p class="popup-form__label" id="popup-messenger-label">Зручний канал зв’язку</p>
+              <div class="popup-form__messengers" data-messenger-group data-name="messenger">
+                {{> btn-messenger type="telegram" size="32" pressed=true}}
+                {{> btn-messenger type="whatsapp" size="32"}}
+                {{> btn-messenger type="email" size="32"}}
+              </div>
+            </div>
+          </div>
+          <div class="popup-form__group popup-form__group--interest" role="group" aria-labelledby="popup-interest-label">
+            <p class="popup-form__label" id="popup-interest-label">Що вас цікавить?</p>
+            <div class="popup-form__chips" data-chip-group data-name="interest">
+              <button class="chip" type="button" data-chip aria-pressed="false">Підбір обладнання</button>
+              <button class="chip" type="button" data-chip aria-pressed="false">Сервіс та діагностика</button>
+              <button class="chip" type="button" data-chip aria-pressed="false">Консультація</button>
+              <button class="chip" type="button" data-chip aria-pressed="false">Інше</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="popup-form__submit">
+          <button class="btn btn--fill btn--h55 popup-form__btn" type="submit"><span class="btn__label">Надіслати заявку</span></button>
+          <p class="popup-form__consent">Надсилаючи нам свої дані, ви погоджуєтесь<br> з <a href="#" class="popup-form__link">політикою конфіденційності</a></p>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div class="modal popup popup--success" id="modal-request-success" aria-hidden="true">
+  <div class="modal__overlay" data-modal-close></div>
+  <div class="modal__window popup__window popup-success" role="dialog" aria-modal="true" aria-labelledby="popup-success-title">
+    <button class="modal__close popup__close" type="button" data-modal-close aria-label="Закрити">{{{icon "close"}}}</button>
+    <div class="popup__scroll popup-success__body">
+      <div class="popup-success__head">
+        <span class="popup-success__ring">{{{icon "success-check-44" keep=true}}}</span>
+        <div class="popup-success__text">
+          <h2 class="popup-success__title" id="popup-success-title">Запит успішно надіслано!</h2>
+          <p class="popup-success__desc">Наш менеджер зв'яжеться з вами <b>протягом робочого дня</b><br class="popup-success__br"> для <b>уточнення деталей</b> замовлення та <b>узгодження цін</b></p>
+        </div>
+      </div>
+
+      <div class="popup-success__details">
+        <div class="popup-success__caption">
+          <p class="popup-success__caption-title">Деталі Вашого запиту:</p>
+          {{> btn-copy code="#RM-2026-0847" class="popup-success__code"}}
+        </div>
+        <ol class="popup-success__summary" data-success-summary></ol>
+      </div>
+
+      <div class="popup-success__actions">
+        <div class="popup-success__secondary">
+          <p class="popup-success__hint"><b>На вибір:</b> роздрукуйте запит або надішліть на пошту</p>
+          <div class="popup-success__btns">
+            <button class="btn btn--outline btn--h52 btn--bc-darken50 popup-success__btn" type="button" data-success-print>{{{icon "printer-18" class="btn__icon-accent"}}}<span class="btn__label">Роздрукувати</span></button>
+            <button class="btn btn--outline btn--h52 btn--bc-darken50 popup-success__btn" type="button" data-success-mail>{{{icon "mail-18" class="btn__icon-accent"}}}<span class="btn__label">Надіслати на пошту</span></button>
+          </div>
+        </div>
+        <button class="btn btn--fill btn--h51 popup-success__catalog" type="button" data-success-catalog><span class="btn__label">Перейти до каталогу</span></button>
+      </div>
+    </div>
+  </div>
+</div>
