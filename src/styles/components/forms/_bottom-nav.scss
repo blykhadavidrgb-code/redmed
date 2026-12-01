@@ -1,0 +1,76 @@
+// =====================================================
+// Bottom Nav (мобайл) — Figma 1766:52486
+// Фіксована нижня навігація ≤767px; .bottom-nav--static — для демо в UI-кіті
+// =====================================================
+.bottom-nav {
+  display: none;
+
+  @media (max-width: 767px) {
+    display: flex;
+    position: fixed;
+    z-index: 90;
+    left: var(--gutter);
+    right: var(--gutter);
+    bottom: calc(var(--sp-12) + env(safe-area-inset-bottom, 0px));
+  }
+
+  align-items: center;
+  gap: var(--sp-12);
+  padding: var(--sp-12) var(--sp-24);
+  overflow: hidden;
+  background: var(--color-white-80);
+  border: 1px solid var(--color-gray-light);
+  border-radius: var(--r-round);
+  box-shadow: var(--shadow-nav);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+
+  &--static {
+    display: flex;
+    position: static;
+    width: 378px;
+    max-width: 100%;
+  }
+
+  &__item {
+    flex: 1 0 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--sp-3);
+    padding: 0 var(--sp-8);
+    font-size: var(--fs-11);
+    font-weight: var(--fw-medium);
+    line-height: var(--lh-tight);
+    color: var(--color-gray-darken);
+    white-space: nowrap;
+    transition: color var(--transition);
+
+    &.is-active { color: var(--color-dark); .bottom-nav__icon { color: var(--color-red); } }
+  }
+
+  &__icon {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    color: var(--color-dark);
+    transition: color var(--transition);
+    .counter--fill { bottom: 14px; right: -6px; line-height: var(--lh-tight); }
+  }
+
+  &__sep {
+    flex-shrink: 0;
+    width: 1px;
+    height: 22px;
+    background: var(--color-gray-light);
+  }
+}
+
+// Відступ під фіксовану панель, щоб вона не перекривала контент
+@media (max-width: 767px) {
+  body:has(.bottom-nav:not(.bottom-nav--static)) { padding-bottom: calc(var(--sp-80) + var(--sp-12)); }
+}

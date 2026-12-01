@@ -1,0 +1,23 @@
+// =====================================================
+// Селект / чип — Figma «Select» 646:14401
+// Кнопка-перемикач для вибору опцій (data-chip). Активний = .is-active / aria-pressed="true"
+// =====================================================
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-6);
+  padding: var(--sp-10) var(--sp-16);
+  background: var(--color-white);
+  border: 1px solid var(--color-gray-light);
+  border-radius: var(--r-round);
+  font-size: var(--fs-caption-l);
+  line-height: var(--lh-tight);
+  color: var(--color-black);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color var(--transition), color var(--transition), opacity var(--transition);
+
+  &:hover, &.is-hover { border-color: var(--color-gray); }
+  &.is-active, &[aria-pressed='true'] { border-color: var(--color-red); color: var(--color-red); }
+  &:disabled, &.is-disabled { opacity: 0.5; border-color: var(--color-gray-light); color: var(--color-black); pointer-events: none; }
+}

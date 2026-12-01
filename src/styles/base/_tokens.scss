@@ -306,6 +306,7 @@
   --color-linkedin: #0a66c2;
   --shadow-12-8: 0 0 12px rgba(0, 0, 0, 0.08); // Btn round / Call
   --shadow-10-3: 0 0 10px rgba(0, 0, 0, 0.03); // Btn border / Small
+  --sp-27: 27px; // Button Fill 47px — горизонтальний відступ
 }
 
 // ---------- cards group: картки ----------
@@ -333,6 +334,7 @@
 :root {
   --color-red-border: #ffd9db; // Tag / Red — рамка
   --header-h-mobile: 63px; // Header / Mobile
+  --r-2: 2px; // Прапор країни
   --shadow-buy: 0 -4px 24px rgba(0, 0, 0, 0.08); // Покупка / Панель
   --shadow-tooltip: 0 0 12px rgba(0, 0, 0, 0.08);
 }

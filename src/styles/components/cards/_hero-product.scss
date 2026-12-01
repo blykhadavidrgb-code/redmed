@@ -30,8 +30,8 @@
 
   &__arrow {
     position: absolute;
-    right: 17px;
-    bottom: 17px;
+    right: var(--sp-16);
+    bottom: var(--sp-16);
     display: flex;
     align-items: center;
     justify-content: center;

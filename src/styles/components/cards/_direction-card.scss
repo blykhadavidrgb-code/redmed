@@ -120,7 +120,7 @@
       display: flex;
       justify-content: center;
       height: 180px;
-      padding: 9px 16% 0;
+      padding: var(--sp-8) 16% 0;
       border: 1px solid var(--color-gray-light-50);
       border-radius: var(--r-16);
       background: var(--color-white);

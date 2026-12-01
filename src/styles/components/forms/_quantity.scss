@@ -1,0 +1,53 @@
+// =====================================================
+// Лічильник кількості — Figma «Quantity» 1888:44477, «Quantity / Button» 1812:50
+// JS: [data-qty] з кнопками [data-qty-minus] / [data-qty-plus] і input [data-qty-input]
+// =====================================================
+.qty {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-12);
+  padding: var(--sp-4) var(--sp-6);
+  background: var(--color-white);
+  border: 1px solid var(--color-gray-light);
+  border-radius: var(--r-round);
+
+  &__input {
+    width: 2ch;
+    min-width: 9px;
+    padding: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    text-align: center;
+    font-size: var(--fs-15);
+    font-weight: var(--fw-medium);
+    line-height: var(--lh-text);
+    color: var(--color-black);
+    -moz-appearance: textfield;
+    &::-webkit-outer-spin-button,
+    &::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  }
+
+  // Кнопка «−» / «+» 28×28
+  &__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    border-radius: var(--r-14);
+    background: var(--color-gray-lighter-6);
+    font-size: var(--fs-16);
+    font-weight: var(--fw-semibold);
+    line-height: 1;
+    color: var(--color-black);
+    transition: background var(--transition), color var(--transition), opacity var(--transition);
+
+    &--minus { color: var(--color-gray-dark); }
+
+    &:hover, &.is-hover { color: var(--color-red); }
+    &:active, &.is-active { background: var(--color-red-6); color: var(--color-red); }
+    &:disabled, &.is-disabled { opacity: 0.5; color: var(--color-gray-dark); background: var(--color-gray-lighter-6); pointer-events: none; }
+  }
+}

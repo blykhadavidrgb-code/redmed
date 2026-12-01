@@ -1,1 +1,23 @@
 // Група компонентів: cards — @use окремих файлів src/styles/components/cards/*
+@use '../components/cards/section-title';
+@use '../components/cards/doc-row';
+@use '../components/cards/doc-card';
+@use '../components/cards/product-info';
+@use '../components/cards/cart-item';
+@use '../components/cards/contact-card';
+@use '../components/cards/stat-card';
+@use '../components/cards/product-card';
+@use '../components/cards/review-card';
+@use '../components/cards/hero-product';
+@use '../components/cards/specialist-card';
+@use '../components/cards/article-card';
+@use '../components/cards/direction-card';
+@use '../components/cards/advantage-card';
+@use '../components/cards/fav-item';
+@use '../components/cards/dept-card';
+@use '../components/cards/service-card';
+@use '../components/cards/step-card';
+@use '../components/cards/maker-card';
+@use '../components/cards/equipment-card';
+@use '../components/cards/google-rating';
+@use '../components/cards/kit-cards';

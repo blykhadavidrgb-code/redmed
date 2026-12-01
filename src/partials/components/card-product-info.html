@@ -1,0 +1,57 @@
+{{!-- Інформація про товар (сторінка товару). Params: title, price, sku, country, countryFlag (назва іконки, деф. flag-de), model, container, minOrder, status.
+     Опції моделей / контейнерів демонструються статично; на сторінці підставляються з даних. --}}
+<section class="card-product-info" data-product-info>
+  <div class="card-product-info__inner">
+    <div class="card-product-info__head">
+      <div class="card-product-info__top">
+        <div class="card-product-info__badges">
+          <span class="card-status">{{#if status}}{{status}}{{else}}В наявності{{/if}}</span>
+          <span class="card-chip-min">Мін. замовлення для обладнання: <b>{{#if minOrder}}{{minOrder}}{{else}}1шт.{{/if}}</b></span>
+        </div>
+        <div class="card-product-info__meta">
+          <span>#{{sku}}</span>
+          <button class="card-product-info__share" type="button" aria-label="Поділитися" data-share>{{{icon "share"}}}</button>
+        </div>
+      </div>
+      <h1 class="card-product-info__title">{{title}}</h1>
+      <div class="card-product-info__marks-row">
+        <div class="card-product-info__marks">
+          <img class="card-product-info__mark-img card-product-info__mark-img--ce" src="/src/assets/img/cards/ce-mark.png" alt="CE" />
+          <img class="card-product-info__mark-img" src="/src/assets/img/cards/cert-ua.png" alt="Знак відповідності" />
+          <span class="card-product-info__mark-md">MD</span>
+          <span class="card-product-info__prop card-product-info__prop--risk">Клас ризику: <b>IIa</b></span>
+        </div>
+        <span class="card-product-info__country">{{#if countryFlag}}{{{icon countryFlag keep=true}}}{{else}}{{{icon "flag-de" keep=true}}}{{/if}}{{country}}</span>
+      </div>
+    </div>
+    <div class="card-product-info__options">
+      <div class="card-product-info__option" data-option-group>
+        <p class="card-product-info__prop">Модель: <b data-option-value>{{model}}</b></p>
+        <div class="card-option-list">
+          <button class="card-option" type="button" data-option>6-16КS</button>
+          <button class="card-option is-active" type="button" data-option>8KBS</button>
+        </div>
+      </div>
+      <div class="card-product-info__option" data-option-group>
+        <p class="card-product-info__prop">Контейнери: <b data-option-value>{{container}}</b></p>
+        <div class="card-option-list">
+          <button class="card-option is-active" type="button" data-option>Потрійні/четверні</button>
+          <button class="card-option" type="button" data-option>Подвійні/Потрійні</button>
+        </div>
+      </div>
+    </div>
+    <div class="card-product-info__price-row">
+      <p class="card-product-info__price">{{price}}</p>
+      <div class="card-product-info__cart">
+        <span class="card-product-info__cart-icon" aria-hidden="true">{{{icon "basket-22"}}}</span>
+        <button class="card-product-info__cart-btn" type="button" data-request-toggle>Додати кошика</button>
+      </div>
+    </div>
+    <div class="card-product-info__actions">
+      <a class="card-product-info__action" href="#">{{{icon "clipboard-list"}}}Прайс-лист</a>
+      <a class="card-product-info__action" href="#">Prozorro&nbsp;<span class="card-product-info__action-accent">Market</span></a>
+      <button class="card-product-info__icon-btn" type="button" aria-label="В обране" aria-pressed="false" data-fav-toggle>{{{icon "heart-23"}}}</button>
+      <a class="card-product-info__icon-btn" href="#" aria-label="Завантажити" download>{{{icon "download-23"}}}</a>
+    </div>
+  </div>
+</section>

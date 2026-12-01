@@ -1,0 +1,13 @@
+// Лише для демо на ui-kit.html: сітки карток на їхній дизайн-ширині
+.kit-cards-grid {
+  --kit-card-w: 300px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--kit-card-w)), var(--kit-card-w)));
+  gap: var(--sp-24);
+  align-items: start;
+
+  &__cell { display: flex; flex-direction: column; gap: var(--sp-8); min-width: 0; }
+  &__label { font-size: var(--fs-caption); color: var(--color-gray); }
+  &--dark { padding: var(--sp-20); border-radius: var(--r-16); background: var(--color-black); }
+  &--gray { padding: var(--sp-20); border-radius: var(--r-16); background: var(--color-gray-lighter-2); }
+}

@@ -1,0 +1,55 @@
+// =====================================================
+// Тултіп — Figma 1982:50483 (Короткий / Детальний)
+// Розмітка: [data-tooltip] > .tooltip; показ при :hover / :focus-within або .is-open
+// =====================================================
+.tooltip {
+  position: relative;
+  display: inline-block;
+  padding: var(--sp-6) var(--sp-14);
+  background: var(--color-white);
+  border: 1px solid var(--color-gray-light);
+  border-radius: var(--r-10);
+  box-shadow: var(--shadow-tooltip);
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-text);
+  color: var(--color-gray-darken);
+  white-space: nowrap;
+
+  // Стрілка вниз
+  &::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: -5px;
+    width: 8px;
+    height: 8px;
+    background: var(--color-white);
+    border-right: 1px solid var(--color-gray-light);
+    border-bottom: 1px solid var(--color-gray-light);
+    transform: translateX(-50%) rotate(45deg);
+  }
+
+  &--detailed { font-weight: var(--fw-regular); white-space: normal; max-width: 260px; }
+
+  // Спливаюча підказка над елементом
+  &--float {
+    position: absolute;
+    z-index: 40;
+    left: 50%;
+    bottom: calc(100% + var(--sp-10));
+    transform: translate(-50%, var(--sp-4));
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity var(--transition), transform var(--transition), visibility var(--transition);
+  }
+}
+[data-tooltip] { position: relative; }
+[data-tooltip]:hover > .tooltip--float,
+[data-tooltip]:focus-within > .tooltip--float,
+[data-tooltip].is-open > .tooltip--float {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
