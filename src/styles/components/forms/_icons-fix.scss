@@ -1,0 +1,7 @@
+// SVG-іконки у flex-контейнерах компонентів групи forms: не стискати
+// (reset задає svg { max-width: 100% }, що у flex-кнопках дає ширину 0)
+:where(.header, .mhead, .lang, .lang-item, .field, .search-field, .search-article, .upload,
+  .bottom-nav, .mmenu-catalog, .mmenu-item, .buy-panel, .tag, .badge, .country, .flag, .chip) .icon {
+  flex-shrink: 0;
+  max-width: none;
+}
